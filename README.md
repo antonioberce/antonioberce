@@ -10,7 +10,7 @@
 
 - 💼 Trabajo en **factoring para pymes**, entre negocio, operaciones y datos. He elevado un 60 % el saldo vivo de una cartera de más de 100 M€.
 - 🤖 Convierto procesos manuales en herramientas con **IA (Claude Code)**: un panel de control de la operativa de factoring que ahorra unas **3 horas diarias** y **más de 20 conciliaciones automáticas de cobros al día**.
-- 🧭 Ahora mismo: monto una **oficina de agentes de IA** para gestionar mis objetivos, lanzo **Bercexls** (finanzas y tesorería con IA para pymes) y preparo la certificación **Microsoft AB-731 · AI Transformation Leader**.
+- 🧭 Ahora mismo: desarrollo un proyecto de **orquestación de agentes de IA** para uso personal, lanzo **Bercexls** (finanzas y tesorería con IA para pymes) y preparo la certificación **Microsoft AB-731 · AI Transformation Leader**.
 
 ## 🛠️ Con qué trabajo
 
@@ -24,7 +24,7 @@
 
 ## 🚀 En qué estoy trabajando
 
-- **Oficina de agentes de IA**: mi sistema personal de objetivos. Agentes que planifican, preparan borradores y siguen mis OKR junto con la agenda. *(Repositorio público en preparación.)*
+- **Orquestación de agentes de IA**: proyecto de uso personal en el que varios agentes se coordinan para planificar, preparar borradores y hacer seguimiento del trabajo. *(Repositorio público en preparación.)*
 - **Demo de un panel de factoring**: control de la operativa (saldo vivo, inversores, impagados y conciliación) con datos ficticios. *(En preparación.)*
 - **Bercexls**: finanzas, tesorería y reporting con IA para pymes. *(En preparación.)*
 
