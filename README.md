@@ -25,8 +25,15 @@
 ## 🚀 En qué estoy trabajando
 
 - **Orquestación de agentes de IA**: proyecto de uso personal en el que varios agentes se coordinan para planificar, preparar borradores y hacer seguimiento del trabajo. *(Repositorio público en preparación.)*
-- **Demo de un panel de factoring**: control de la operativa (saldo vivo, inversores, impagados y conciliación) con datos ficticios. *(En preparación.)*
+- **Demo de un panel de factoring**: saldo vivo, impagados y conciliación automática de cobros, con datos ficticios.
+  <a href="https://antonioberce.github.io/antonioberce/demo/"><img src="https://img.shields.io/badge/▶%20Pruébalo-1F4E79?style=for-the-badge" alt="Pruébalo"/></a>
 - **Bercexls**: finanzas, tesorería y reporting con IA para pymes. *(En preparación.)*
+
+## 🕒 Lo último en GitHub
+
+<!-- recientes:inicio -->
+_Los primeros proyectos públicos llegan pronto._
+<!-- recientes:fin -->
 
 ## 📫 Hablemos
 

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de factoring · Demo con datos ficticios</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--ink:#1b2430;--muted:#667085;--line:#e4e7ec;--brand:#1f4e79;--ok:#1a7f4b;--warn:#b54708;--bad:#b42318;--soft:#eef4fb}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--brand);color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;opacity:.85;font-size:14px}
+  .aviso{background:#fff7e6;border:1px solid #f5d491;color:#7a4a00;padding:8px 12px;border-radius:8px;font-size:13px;margin:16px 24px 0}
+  main{padding:16px 24px 40px;max-width:1200px;margin:auto}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .kpi b{display:block;font-size:24px;margin-top:6px}
+  .fila{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:860px){.fila{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  select,button{font:inherit;font-size:13px;border-radius:8px;border:1px solid var(--line);padding:6px 10px;background:#fff}
+  button.prim{background:var(--brand);color:#fff;border-color:var(--brand);cursor:pointer}
+  button.prim:disabled{opacity:.5;cursor:default}
+  button.sec{cursor:pointer}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+  .t-viva{background:var(--soft);color:var(--brand)}
+  .t-cobrada{background:#e7f6ee;color:var(--ok)}
+  .t-impagada{background:#fdecea;color:var(--bad)}
+  .t-vencida{background:#fff4e5;color:var(--warn)}
+  tr.flash{animation:flash 1.2s ease}
+  @keyframes flash{0%{background:#d9f2e4}100%{background:transparent}}
+  .bar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}
+  .bar span{width:90px;color:var(--muted)}
+  .bar div{flex:1;background:var(--soft);border-radius:6px;height:14px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--bad);border-radius:6px;transition:width .6s}
+  .bar em{width:80px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums}
+  .log{font-size:13px;max-height:220px;overflow:auto;margin:0;padding-left:18px}
+  .log li{margin:4px 0}
+  .scroll{max-height:360px;overflow:auto}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+  a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Panel de factoring · Demo</h1>
+  <p>Saldo vivo, impagados y conciliación automática de cobros, en una sola pantalla.</p>
+</header>
+<div class="aviso">⚠️ Todos los datos son <b>ficticios</b> y se generan en tu navegador. No hay ninguna empresa ni cliente real detrás.</div>
+<main>
+  <section class="kpis">
+    <div class="kpi"><small>Saldo vivo</small><b id="k-saldo">–</b></div>
+    <div class="kpi"><small>Facturas vivas</small><b id="k-vivas">–</b></div>
+    <div class="kpi"><small>Impagado</small><b id="k-imp">–</b></div>
+    <div class="kpi"><small>Cobros por conciliar</small><b id="k-pend">–</b></div>
+  </section>
+
+  <section class="fila">
+    <div class="card">
+      <h2>Facturas
+        <span>
+          <select id="f-cedente"><option value="">Todos los cedentes</option></select>
+          <select id="f-estado">
+            <option value="">Todos los estados</option>
+            <option value="viva">Viva</option><option value="vencida">Vencida</option>
+            <option value="impagada">Impagada</option><option value="cobrada">Cobrada</option>
+          </select>
+        </span>
+      </h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Factura</th><th>Cedente</th><th>Deudor</th><th>Vence</th><th class="num">Importe</th><th>Estado</th></tr></thead>
+          <tbody id="t-facturas"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Conciliación de cobros
+        <span>
+          <button class="sec" id="b-nuevos">+ Llegan cobros</button>
+          <button class="prim" id="b-conciliar">Conciliar</button>
+        </span>
+      </h2>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 8px">Cada cobro del banco se asocia solo a su factura, por referencia y por importe. Los que no casan quedan para revisarlos a mano.</p>
+      <ol class="log" id="log"></ol>
+    </div>
+  </section>
+
+  <section class="fila">
+    <div class="card">
+      <h2>Vencido sin cobrar, por antigüedad</h2>
+      <div id="aging"></div>
+    </div>
+    <div class="card">
+      <h2>Saldo vivo por cedente</h2>
+      <div id="porCedente"></div>
+    </div>
+  </section>
+</main>
+<footer>Demo hecha por <a href="https://github.com/antonioberce">Antonio Rodríguez Berceruelo</a> · Datos ficticios generados al azar</footer>
+
+<script>
+(() => {
+  // Generador con semilla: los mismos datos ficticios en cada visita
+  let s = 731;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const eur = n => n.toLocaleString('es-ES', {style:'currency', currency:'EUR', maximumFractionDigits:0});
+
+  const cedentes = ['Nortex Demo SL','Ibérica Envases Demo SA','Talleres Ficticios SL','Agro Ejemplo SCoop','Logística Prueba SL'];
+  const deudores = ['Cliente Uno Demo','Cliente Dos Demo','Grupo Ejemplo','Distribuciones Test','Comercial Muestra','Industrias Ficción'];
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const dia = 864e5;
+
+  const facturas = [];
+  for (let i = 1; i <= 60; i++) {
+    const vence = new Date(hoy.getTime() + Math.round((rnd() * 150 - 60)) * dia);
+    const importe = Math.round((2000 + rnd() * 48000) / 10) * 10;
+    let estado = vence >= hoy ? 'viva' : (rnd() < 0.55 ? 'cobrada' : (rnd() < 0.6 ? 'vencida' : 'impagada'));
+    facturas.push({ id: 'F-' + String(1000 + i), cedente: pick(cedentes), deudor: pick(deudores), vence, importe, estado });
+  }
+
+  let cobros = [];
+  let nCobro = 1;
+  const log = document.getElementById('log');
+  const nota = (t) => { const li = document.createElement('li'); li.innerHTML = t; log.prepend(li); };
+
+  function llegan() {
+    const abiertas = facturas.filter(f => f.estado !== 'cobrada');
+    const n = Math.min(abiertas.length, 6 + Math.floor(rnd() * 6));
+    for (let i = 0; i < n; i++) {
+      const f = abiertas.splice(Math.floor(rnd() * abiertas.length), 1)[0];
+      const raro = rnd() < 0.2; // algunos cobros llegan sin referencia o con otro importe
+      cobros.push({ id: 'C-' + nCobro++, ref: raro && rnd() < 0.5 ? '' : f.id, importe: raro ? f.importe - 150 : f.importe });
+    }
+    nota(`Llegan <b>${n}</b> cobros del extracto bancario.`);
+    pintar();
+  }
+
+  function conciliar() {
+    let ok = 0; const quedan = [];
+    for (const c of cobros) {
+      const f = facturas.find(x => x.estado !== 'cobrada' && (x.id === c.ref) && x.importe === c.importe)
+             || (!c.ref && facturas.find(x => x.estado !== 'cobrada' && x.importe === c.importe));
+      if (f) { f.estado = 'cobrada'; f.flash = true; ok++; }
+      else quedan.push(c);
+    }
+    nota(`✅ <b>${ok}</b> cobros conciliados solos${quedan.length ? ` · ⚠️ <b>${quedan.length}</b> para revisar a mano (sin referencia o con otro importe)` : ''}.`);
+    cobros = quedan;
+    pintar();
+  }
+
+  function pintar() {
+    const vivas = facturas.filter(f => f.estado !== 'cobrada');
+    const imp = facturas.filter(f => f.estado === 'impagada');
+    document.getElementById('k-saldo').textContent = eur(vivas.reduce((a, f) => a + f.importe, 0));
+    document.getElementById('k-vivas').textContent = vivas.length;
+    document.getElementById('k-imp').textContent = eur(imp.reduce((a, f) => a + f.importe, 0));
+    document.getElementById('k-pend').textContent = cobros.length;
+    document.getElementById('b-conciliar').disabled = !cobros.length;
+
+    const fc = document.getElementById('f-cedente').value, fe = document.getElementById('f-estado').value;
+    const tb = document.getElementById('t-facturas');
+    tb.innerHTML = '';
+    facturas.filter(f => (!fc || f.cedente === fc) && (!fe || f.estado === fe))
+      .sort((a, b) => a.vence - b.vence)
+      .forEach(f => {
+        const tr = document.createElement('tr');
+        if (f.flash) { tr.className = 'flash'; f.flash = false; }
+        tr.innerHTML = `<td>${f.id}</td><td>${f.cedente}</td><td>${f.deudor}</td><td>${f.vence.toLocaleDateString('es-ES')}</td><td class="num">${eur(f.importe)}</td><td><span class="tag t-${f.estado}">${f.estado}</span></td>`;
+        tb.appendChild(tr);
+      });
+
+    const tramos = [['0–30 días', 0, 30], ['31–60 días', 31, 60], ['+60 días', 61, 1e9]];
+    const atras = facturas.filter(f => f.estado === 'impagada' || f.estado === 'vencida');
+    const tot = tramos.map(([n, a, b]) => [n, atras.filter(f => { const d = (hoy - f.vence) / dia; return d >= a && d <= b; }).reduce((x, f) => x + f.importe, 0)]);
+    const max = Math.max(1, ...tot.map(t => t[1]));
+    document.getElementById('aging').innerHTML = tot.map(([n, v]) => `<div class="bar"><span>${n}</span><div><i style="width:${v / max * 100}%"></i></div><em>${eur(v)}</em></div>`).join('');
+
+    const porC = cedentes.map(c => [c, vivas.filter(f => f.cedente === c).reduce((x, f) => x + f.importe, 0)]).sort((a, b) => b[1] - a[1]);
+    const maxC = Math.max(1, ...porC.map(t => t[1]));
+    document.getElementById('porCedente').innerHTML = porC.map(([n, v]) => `<div class="bar"><span style="width:150px">${n}</span><div><i style="width:${v / maxC * 100}%;background:var(--brand)"></i></div><em>${eur(v)}</em></div>`).join('');
+  }
+
+  const sel = document.getElementById('f-cedente');
+  cedentes.forEach(c => sel.add(new Option(c, c)));
+  sel.onchange = pintar;
+  document.getElementById('f-estado').onchange = pintar;
+  document.getElementById('b-nuevos').onclick = llegan;
+  document.getElementById('b-conciliar').onclick = conciliar;
+
+  nota('Pulsa <b>+ Llegan cobros</b> y luego <b>Conciliar</b> para ver la conciliación automática.');
+  llegan();
+})();
+</script>
+</body>
+</html>
