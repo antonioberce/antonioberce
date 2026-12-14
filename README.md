@@ -30,4 +30,4 @@
 
 ## 📫 Hablemos
 
-Me interesan los puestos de **Operaciones en fintech** donde se junten negocio, datos e IA. Escríbeme por [LinkedIn](https://linkedin.com/in/antonio-rodriguez-berceruelo) o a **antonioberce@gmail.com**.
+Escríbeme por [LinkedIn](https://linkedin.com/in/antonio-rodriguez-berceruelo) o a **antonioberce@gmail.com**.
