@@ -8,7 +8,7 @@
 
 ---
 
-- 💼 Trabajo en **factoring para pymes**, entre negocio, operaciones y datos. He elevado un 60 % el saldo vivo de una cartera de más de 100 M€.
+- 💼 Trabajo en **factoring**, entre negocio, operaciones y datos. 
 - 🤖 Convierto procesos manuales en herramientas con **IA (Claude Code)**: un panel de control de la operativa de factoring que ahorra unas **3 horas diarias** y **más de 20 conciliaciones automáticas de cobros al día**.
 - 🧭 Ahora mismo: desarrollo un proyecto de **orquestación de agentes de IA** para uso personal y lanzo **Bercexls** (finanzas y tesorería con IA para pymes).
 
