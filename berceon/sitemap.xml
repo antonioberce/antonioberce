@@ -1,2 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://berceon.es/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://berceon.es/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/"/></url>
+<url><loc>https://berceon.es/productos/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/"/></url>
+<url><loc>https://berceon.es/productos/desk/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/desk/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/desk/"/></url>
+<url><loc>https://berceon.es/productos/core/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/core/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/core/"/></url>
+<url><loc>https://berceon.es/productos/docs/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/docs/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/docs/"/></url>
+<url><loc>https://berceon.es/casos-de-estudio/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/casos-de-estudio/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/case-studies/"/></url>
+<url><loc>https://berceon.es/sobre-berceon/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/sobre-berceon/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/about/"/></url>
+<url><loc>https://berceon.es/contacto/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/contacto/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/contact/"/></url>
+<url><loc>https://berceon.es/legal/aviso-legal/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/legal/aviso-legal/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/legal/legal-notice/"/></url>
+<url><loc>https://berceon.es/legal/privacidad/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/legal/privacidad/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/legal/privacy/"/></url>
+<url><loc>https://berceon.es/journal/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/journal/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/journal/"/></url>
+<url><loc>https://berceon.es/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/"/></url>
+<url><loc>https://berceon.es/en/products/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/"/></url>
+<url><loc>https://berceon.es/en/products/desk/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/desk/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/desk/"/></url>
+<url><loc>https://berceon.es/en/products/core/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/core/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/core/"/></url>
+<url><loc>https://berceon.es/en/products/docs/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/productos/docs/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/products/docs/"/></url>
+<url><loc>https://berceon.es/en/case-studies/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/casos-de-estudio/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/case-studies/"/></url>
+<url><loc>https://berceon.es/en/about/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/sobre-berceon/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/about/"/></url>
+<url><loc>https://berceon.es/en/contact/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/contacto/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/contact/"/></url>
+<url><loc>https://berceon.es/en/legal/legal-notice/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/legal/aviso-legal/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/legal/legal-notice/"/></url>
+<url><loc>https://berceon.es/en/legal/privacy/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/legal/privacidad/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/legal/privacy/"/></url>
+<url><loc>https://berceon.es/en/journal/</loc><xhtml:link rel="alternate" hreflang="es" href="https://berceon.es/journal/"/><xhtml:link rel="alternate" hreflang="en" href="https://berceon.es/en/journal/"/></url>
+</urlset>

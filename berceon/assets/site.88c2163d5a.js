@@ -1,0 +1,98 @@
+// Berceon · interacciones mínimas. Sin dependencias, sin cookies, sin terceros.
+(() => {
+  const doc = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // Cabecera: filete al desplazarse
+  const header = $('.site-header');
+  if (header) {
+    const onScroll = () => header.classList.toggle('stuck', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Menú de productos (escritorio)
+  const trigger = $('[data-mega-trigger]');
+  const mega = $('#mega');
+  if (trigger && mega) {
+    let timer;
+    const set = (open) => {
+      mega.classList.toggle('open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+    };
+    const item = trigger.parentElement;
+    let hoveredAt = 0;
+    trigger.addEventListener('click', () => {
+      // Si acaba de abrirse al pasar el cursor, el clic no debe cerrarlo.
+      if (Date.now() - hoveredAt < 400) { set(true); return; }
+      set(trigger.getAttribute('aria-expanded') !== 'true');
+    });
+    item.addEventListener('mouseenter', () => { clearTimeout(timer); if (matchMedia('(hover: hover)').matches) { if (trigger.getAttribute('aria-expanded') !== 'true') hoveredAt = Date.now(); set(true); } });
+    item.addEventListener('mouseleave', () => { timer = setTimeout(() => set(false), 140); });
+    item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') { set(false); trigger.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!item.contains(e.target)) set(false); });
+  }
+
+  // Menú móvil
+  const burger = $('.burger');
+  const drawer = $('#drawer');
+  if (burger && drawer) {
+    const set = (open) => {
+      drawer.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('locked', open);
+      if (open) drawer.removeAttribute('inert'); else drawer.setAttribute('inert', '');
+    };
+    set(false);
+    burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { set(false); burger.focus(); }
+    });
+    matchMedia('(min-width: 60.01rem)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  }
+
+  // Aparición al entrar en pantalla
+  const items = $$('.reveal');
+  if (items.length) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      items.forEach((el) => io.observe(el));
+    }
+  }
+
+  // Buscador del Journal
+  const input = $('#journal-search');
+  if (input) {
+    const list = $('#search-results');
+    const status = $('#search-status');
+    const normal = $('#journal-list');
+    let index = null;
+    const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const run = async () => {
+      const q = norm(input.value.trim());
+      if (q.length < 2) { list.hidden = true; status.textContent = ''; if (normal) normal.hidden = false; return; }
+      if (!index) {
+        try { index = await (await fetch(input.dataset.index)).json(); } catch { index = []; }
+      }
+      const words = q.split(/\s+/);
+      const hits = index.filter((p) => words.every((w) => p.k.includes(w)));
+      list.innerHTML = hits.map((p) => `<li><a href="${esc(p.u)}"><strong>${esc(p.t)}</strong><span>${esc(p.c)} · ${esc(p.d)}</span></a></li>`).join('');
+      list.hidden = false;
+      if (normal) normal.hidden = true;
+      status.textContent = hits.length ? input.dataset.found.replace('{n}', hits.length) : input.dataset.none;
+    };
+    input.addEventListener('input', run);
+  }
+
+  doc.classList.add('ready');
+})();
