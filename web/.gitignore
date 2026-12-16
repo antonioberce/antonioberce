@@ -1,0 +1,4 @@
+node_modules/
+.preview/
+tests/shots/
+content-borradores/
