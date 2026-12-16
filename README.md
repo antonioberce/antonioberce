@@ -24,11 +24,11 @@
 
 ## 🚀 En qué estoy trabajando
 
-- **Berceon** — portfolio independiente de innovación empresarial, automatización, datos e IA aplicada. [Explorar Berceon](https://berceon.onrender.com/).
+- **Berceon** — portfolio independiente de innovación empresarial, automatización, datos e IA aplicada. [Explorar Berceon](https://berceon.es/).
 
 - **Orquestación de agentes de IA**: proyecto de uso personal en el que varios agentes se coordinan para planificar, preparar borradores y hacer seguimiento del trabajo. *(Repositorio público en preparación.)*
-- **Demo de un panel de factoring**: saldo vivo, conciliación automática de cobros, riesgo por deudor, promesas de pago y embudo comercial, con datos ficticios.
-  <a href="https://antonioberce.github.io/antonioberce/demo/"><img src="https://img.shields.io/badge/▶%20Pruébalo-1F4E79?style=for-the-badge" alt="Pruébalo"/></a>
+- **Berceon Core — demo de factoring**: saldo vivo, conciliación automática de cobros, riesgo por deudor, promesas de pago y embudo comercial, con datos ficticios.
+  <a href="https://core.berceon.es/"><img src="https://img.shields.io/badge/▶%20Pruébalo-1F4E79?style=for-the-badge" alt="Pruébalo"/></a>
 - **Bercexls**: finanzas, tesorería y reporting con IA para pymes. *(En preparación.)*
 
 ## 🕒 Lo último en GitHub
