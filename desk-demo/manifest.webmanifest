@@ -1,0 +1,20 @@
+{
+  "name": "Berceon Desk",
+  "short_name": "Desk",
+  "description": "Berceon Desk: escritorio personal para tareas, notas, agenda, listas y objetivos.",
+  "lang": "es",
+  "start_url": "/#/hoy",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E343A",
+  "theme_color": "#0E343A",
+  "icons": [
+    { "src": "/icons/icon-192.png?v=3", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png?v=3", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Apuntar", "url": "/#/apuntar" },
+    { "name": "La oficina", "url": "/#/oficina" }
+  ]
+}

@@ -51,3 +51,14 @@ Las referencias `[1]`, `[2]` del texto enlazan con la lista de fuentes. **Para p
 - Tres estados de producto y solo tres: Funcional, Prototipo, Línea futura.
 - Ningún enlace a demostraciones históricas ni datos que no sean ficticios.
 - Objetivos medidos en cada cambio: Lighthouse ≥ 95, sin incidencias de axe, sin desbordamiento horizontal a 390, 768 y 1440 px.
+
+## Demo de Berceon Desk (`desk-demo/`)
+
+`desk-demo/` contiene la demostración pública de Berceon Desk ya compilada: datos ficticios y un servidor simulado en el navegador, sin cuentas ni conexiones. **No se edita a mano** y berceon.es no la publica, porque Render publica solo `berceon/`. Se sirve en su propio subdominio, como un segundo sitio estático de Render con directorio de publicación `desk-demo`.
+
+Para regenerarla desde el repositorio de Desk (rama del modo demostración):
+
+```bash
+npm run test:demo                       # compila y prueba (incluye la búsqueda de nombres reales)
+rm -rf ../antonioberce/desk-demo && cp -r dist-demo ../antonioberce/desk-demo
+```
