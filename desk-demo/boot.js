@@ -1,7 +1,8 @@
 // Apariencia (Ajustes › Aspecto): se aplica antes de que se pinte nada, para que no parpadee al abrir.
 (function () {
   try {
-    var t = (JSON.parse(localStorage.getItem('oficina-prefs') || '{}') || {}).theme;
+    // Sin preferencia guardada, Desk arranca en claro (como la maqueta de berceon.es).
+    var t = (JSON.parse(localStorage.getItem('oficina-prefs') || '{}') || {}).theme || 'claro';
     var root = document.documentElement;
     if (t === 'claro') root.setAttribute('data-theme', 'light');
     else if (t === 'oscuro') root.setAttribute('data-theme', 'dark');
