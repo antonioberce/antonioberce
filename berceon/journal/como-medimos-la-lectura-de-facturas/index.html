@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo medimos la lectura de facturas · Berceon</title>
+<meta name="description" content="El método del banco de pruebas de Berceon Docs: 50 facturas inventadas, 8 campos, errores graves contados uno a uno y lo que las cifras no dicen.">
+
+<link rel="canonical" href="https://berceon.es/journal/como-medimos-la-lectura-de-facturas/">
+
+<meta name="theme-color" content="#F7F5F0">
+<meta property="og:site_name" content="Berceon">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo medimos la lectura de facturas">
+<meta property="og:description" content="El método del banco de pruebas de Berceon Docs: 50 facturas inventadas, 8 campos, errores graves contados uno a uno y lo que las cifras no dicen.">
+<meta property="og:url" content="https://berceon.es/journal/como-medimos-la-lectura-de-facturas/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://berceon.es/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Berceon Journal" href="/journal/feed.xml">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.1c595d860b.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cómo medimos la lectura de facturas","description":"El método del banco de pruebas de Berceon Docs: 50 facturas inventadas, 8 campos, errores graves contados uno a uno y lo que las cifras no dicen.","datePublished":"2026-12-17","inLanguage":"es","mainEntityOfPage":"https://berceon.es/journal/como-medimos-la-lectura-de-facturas/","author":{"@type":"Person","@id":"https://berceon.es/#creador","name":"Antonio Rodríguez Berceruelo","url":"https://berceon.es/sobre-berceon/","sameAs":["https://www.linkedin.com/in/antonio-rodriguez-berceruelo","https://github.com/antonioberce"]},"publisher":{"@type":"Person","@id":"https://berceon.es/#creador","name":"Antonio Rodríguez Berceruelo","url":"https://berceon.es/sobre-berceon/","sameAs":["https://www.linkedin.com/in/antonio-rodriguez-berceruelo","https://github.com/antonioberce"]},"keywords":"berceon-docs, facturas, ocr, medicion","wordCount":1151,"citation":["https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696","https://www.rfc-editor.org/rfc/rfc2606","https://github.com/tesseract-ocr/tesseract"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Journal","item":"https://berceon.es/journal/"},{"@type":"ListItem","position":2,"name":"Producto y tecnología","item":"https://berceon.es/journal/categoria/producto-tecnologia/"},{"@type":"ListItem","position":3,"name":"Cómo medimos la lectura de facturas","item":"https://berceon.es/journal/como-medimos-la-lectura-de-facturas/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="wordmark" href="/" aria-label="Berceon, inicio"><svg viewBox="0 0 116 119" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 73 L43 33 Q57 19 74 19 H111 Q113 19 112 22 Q104 43 84 44 H73 Q55 44 43 57 L32 68 Q25 75 14 75 H4 Q2 75 3 73Z"/><path fill="#157F83" d="M15 99 L58 58 Q70 47 86 47 H111 Q113 47 111 50 L82 84 Q68 100 48 100 H16 Q14 100 15 99Z"/><path fill="#F1E9DD" d="M42 75 L58 59 Q70 47 86 47 H111 Q106 56 94 58 H79 Q62 58 51 68Z"/></svg><span>Berceon</span></a>
+    <nav aria-label="Principal">
+      <ul class="nav-links">
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega" data-mega-trigger>Productos<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button>
+          <div class="mega" id="mega">
+            <div class="mega-main">
+              <a class="mega-item" href="/productos/desk/"><span class="mono " aria-hidden="true">D</span><span><strong>Berceon Desk <span class="pill functional">Funcional</span></strong><span class="d">Productividad y organización inteligente.</span></span></a><a class="mega-item" href="/productos/core/"><span class="mono " aria-hidden="true">C</span><span><strong>Berceon Core <span class="pill future">Línea futura</span></strong><span class="d">Control, automatización e inteligencia financiera.</span></span></a><a class="mega-item" href="/productos/docs/"><span class="mono " aria-hidden="true">D</span><span><strong>Berceon Docs <span class="pill prototype">Prototipo</span></strong><span class="d">Inteligencia documental con revisión humana.</span></span></a>
+            </div>
+            <div class="mega-side">
+              <h3>Líneas futuras</h3>
+              <ul><li><strong>Flow</strong><span>Automatización de procesos.</span></li><li><strong>Insights</strong><span>Analítica y datos.</span></li><li><strong>Labs</strong><span>Investigación y experimentación.</span></li></ul>
+              <a class="link" href="/productos/">Ver todos los productos<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/journal/" aria-current="page">Journal</a></li>
+        <li><a class="nav-link" href="/casos-de-estudio/">Casos de estudio</a></li>
+        <li><a class="nav-link" href="/sobre-berceon/">Sobre Berceon</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      
+      <a class="btn" href="/contacto/">Contacto<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Menú"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <nav aria-label="Menú">
+    <h2>Productos</h2>
+    <div class="drawer-products">
+      <a href="/productos/desk/"><span class="mono " aria-hidden="true">D</span><span><strong>Berceon Desk</strong><span class="d">Productividad y organización inteligente.</span></span><span class="pill functional">Funcional</span></a><a href="/productos/core/"><span class="mono " aria-hidden="true">C</span><span><strong>Berceon Core</strong><span class="d">Control, automatización e inteligencia financiera.</span></span><span class="pill future">Línea futura</span></a><a href="/productos/docs/"><span class="mono " aria-hidden="true">D</span><span><strong>Berceon Docs</strong><span class="d">Inteligencia documental con revisión humana.</span></span><span class="pill prototype">Prototipo</span></a>
+    </div>
+    <div class="drawer-links">
+      <a href="/productos/">Ver todos los productos<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="/journal/">Journal<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="/casos-de-estudio/">Casos de estudio<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <a href="/sobre-berceon/">Sobre Berceon<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <a class="btn" href="/contacto/">Contacto<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+  </nav>
+</div>
+<main id="contenido">
+
+<article>
+  <header class="article-head">
+    <div class="wrap">
+      <nav aria-label="breadcrumb"><ol class="crumbs"><li><a href="/journal/">Journal</a></li><li><a href="/journal/categoria/producto-tecnologia/">Producto y tecnología</a></li></ol></nav>
+      <h1>Cómo medimos la lectura de facturas</h1>
+      <p class="lead">Antes de decir que un sistema «lee facturas» hay que saber cuánto acierta, cuándo se equivoca y si avisa al hacerlo. Este es el método con el que lo medimos en Berceon Docs, y sus primeros resultados.</p>
+      <p class="byline"><span>Por <strong>Antonio Rodríguez Berceruelo</strong></span><time datetime="2026-12-17">17 de diciembre de 2026</time><span>5 min de lectura</span></p>
+      
+    </div>
+  </header>
+  <div class="wrap prose-wrap">
+    <div class="prose"><p>Berceon Docs es la línea de Berceon que lee documentos de negocio. Hoy no es una aplicación: es un banco de pruebas. Su objetivo es medir, con un método que otra persona pueda repetir, cuánto acierta un extractor de facturas y cuándo falla.</p>
+<h2>Qué se mide y qué no</h2>
+<p>Se mide cuántos de <strong>8 campos</strong> de una factura española lee bien un extractor automático, y si marca para revisar lo que no tiene claro.</p>
+<ul>
+<li>Las facturas son <strong>inventadas</strong>, generadas por programa. No se ha usado ninguna factura real.</li>
+<li>Por eso las cifras <strong>no predicen</strong> lo que pasará con facturas reales, que tienen maquetaciones, calidades y errores que este banco no contiene.</li>
+<li>No se mide el tiempo que tarda una persona en corregir, ni las líneas de detalle, los vencimientos o la forma de pago.</li>
+</ul>
+<h2>Los ocho campos</h2>
+<p>NIF del emisor, razón social del emisor, NIF del destinatario, número de factura, fecha de expedición, base imponible, cuota de IVA e importe total.</p>
+<p>El artículo 6.1 del Reglamento de facturación exige, entre otros datos, el número y la serie, la fecha de expedición, la razón social y el NIF de quien emite, los datos para determinar la base imponible y la cuota repercutida por separado. El NIF del destinatario solo es obligatorio en algunos supuestos <sup><a class="ref" href="#fuente-1">[1]</a></sup>. El importe total se añade porque es la cifra con la que se concilia un pago.</p>
+<p>Cada campo se compara <strong>exactamente</strong>, tras normalizar la escritura: el NIF sin guiones ni prefijo de país, la razón social sin tildes y con la forma societaria unificada («S. L.» y «SL» cuentan igual), la fecha en formato AAAA-MM-DD y los importes con dos decimales.</p>
+<h2>Las facturas</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla: Las facturas"><table>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cantidad</td>
+<td>50 facturas de una página por conjunto</td>
+</tr>
+<tr>
+<td>Formatos</td>
+<td>30 PDF con texto, 10 PDF escaneados (sin capa de texto) y 10 fotografías simuladas, con perspectiva, giro, sombra y desenfoque</td>
+</tr>
+<tr>
+<td>Diseños</td>
+<td>5 plantillas propias, con etiquetas distintas («NIF», «CIF», «Total», «Importe total»…)</td>
+</tr>
+<tr>
+<td>Dificultades</td>
+<td>De 0 a 2 por factura: varios tipos de IVA, retención, rectificativas con importes negativos, fechas en formato largo, varias fechas en la página, números de factura con barras, emisor y destinatario en posiciones invertidas, importes sin separador de miles, razones sociales en dos líneas y texto pequeño</td>
+</tr>
+<tr>
+<td>Repetibilidad</td>
+<td>El mismo número de semilla produce las mismas facturas, byte a byte</td>
+</tr>
+</tbody></table></div>
+<p>Para que ninguna pueda confundirse con una factura real, todas las razones sociales llevan la palabra «Ejemplo», todos los NIF e IBAN fallan su dígito de control a propósito, los correos usan dominios reservados para ejemplos <sup><a class="ref" href="#fuente-2">[2]</a></sup> y cada página lleva la marca «DOCUMENTO FICTICIO · SIN VALOR». Unas pruebas automáticas lo comprueban en cada conjunto.</p>
+<h2>El extractor medido</h2>
+<p>Todo es local, de código abierto y sin servicios de pago:</p>
+<ol>
+<li>Si el PDF tiene texto, se lee directamente.</li>
+<li>Si no lo tiene, o es una foto, se recorta la hoja, se corrige la perspectiva, se iguala la luz, se endereza y se pasa por el reconocimiento de caracteres de Tesseract en español <sup><a class="ref" href="#fuente-3">[3]</a></sup>.</li>
+<li>Unas reglas propias localizan cada campo por sus etiquetas, su forma y su posición.</li>
+<li>Se cruzan los datos: base más cuota, menos la retención si la hay, debe dar el total.</li>
+<li>Cada campo sale con un valor, una puntuación de confianza y un estado: <strong>leído</strong> o <strong>revisar</strong>, con el motivo.</li>
+</ol>
+<h2>Qué contamos</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla: Qué contamos"><table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Qué responde</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Precisión por campo y formato</td>
+<td>¿Cuánto acierta?</td>
+</tr>
+<tr>
+<td>Facturas con los 8 campos correctos</td>
+<td>¿Cuántas no necesitarían ninguna corrección?</td>
+</tr>
+<tr>
+<td><strong>Errores graves</strong></td>
+<td>¿Cuántas veces da por bueno un dato mal leído? Se listan uno a uno</td>
+</tr>
+<tr>
+<td>Detección de errores</td>
+<td>Cuando se equivoca, ¿lo manda a revisar?</td>
+</tr>
+<tr>
+<td>Carga de revisión</td>
+<td>¿Qué parte de los datos acaba mirando una persona?</td>
+</tr>
+</tbody></table></div>
+<p>Cada porcentaje se publica con su recuento y con un intervalo de confianza al 95 % (de Wilson). Con 50 facturas, y solo 10 por formato en imagen y foto, los intervalos son anchos: sirven para ver fallos sistemáticos, no diferencias pequeñas.</p>
+<h2>Sin ajustar sobre el examen</h2>
+<p>El error más fácil en una medición así es ajustar las reglas mirando los mismos documentos con los que luego se mide. Para evitarlo, separamos los conjuntos:</p>
+<ul>
+<li>Con dos conjuntos <strong>de desarrollo</strong> se escribieron las reglas y se eligió el umbral de confianza.</li>
+<li>La versión 0.1 se midió sobre un conjunto que no se había usado para ajustar. Después se miraron sus errores para decidir la 0.2, así que ese conjunto ya no cuenta como limpio.</li>
+<li>La versión 0.2 se midió sobre un conjunto <strong>reservado</strong>, que no se generó hasta el momento de medir.</li>
+</ul>
+<p>El umbral entre «leído» y «revisar» se fijó con una regla decidida antes de ver los datos: el más bajo que dejara el mínimo de errores graves en los conjuntos de desarrollo. Salió 0,85.</p>
+<h2>Resultados</h2>
+<p>Medidos el 17 de diciembre de 2026, sobre facturas inventadas.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabla: Resultados"><table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Facturas con los 8 campos correctos</th>
+<th>Errores graves</th>
+<th>Datos enviados a revisión</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.1</td>
+<td>34 de 50 (intervalo 54–79 %)</td>
+<td>11</td>
+<td>17 %</td>
+</tr>
+<tr>
+<td>0.2, conjunto reservado</td>
+<td>38 de 50 (intervalo 63–86 %)</td>
+<td>0</td>
+<td>19,5 %</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Con <strong>PDF con texto</strong>, las 30 facturas de cada medición salen con los 8 campos correctos. Es lo esperable con plantillas conocidas; con diseños nuevos fallará hasta que haya reglas para ellos.</li>
+<li>Las <strong>fotografías</strong> y los <strong>escaneados</strong> concentran los fallos: en la versión 0.2, entre el 60 % y el 100 % de acierto según el campo, con 10 documentos de cada tipo.</li>
+<li>La mejora clara de la 0.2 está en los <strong>errores graves</strong>: pasan de 11 a 0. Lo que no sabe leer, ahora lo manda a revisar. Que sean 0 en este conjunto es una comprobación, no una garantía.</li>
+<li>La subida de 34 a 38 facturas perfectas <strong>no es concluyente</strong>: los intervalos se solapan y son conjuntos distintos.</li>
+</ul>
+<h2>Lo que estas cifras no dicen</h2>
+<ul>
+<li>Cómo funcionará con facturas reales. Eso exige otra medición, con documentos reales y permiso para usarlos.</li>
+<li>Si un modelo de IA alojado lo haría mejor. No lo hemos medido: cuesta dinero y requiere decidir un tope de gasto antes de empezar.</li>
+<li>Cuánto tiempo ahorra. Sin cronometrar a personas corrigiendo, cualquier cifra de ahorro sería inventada.</li>
+</ul>
+<p>El banco se repite con cada versión. El código no es público todavía; quien quiera repetir la medición puede escribir desde la página de contacto.</p>
+<p><em>Medición y texto preparados con asistencia de IA (Claude Code), con las decisiones de método tomadas antes de ver los resultados.</em></p>
+</div>
+    
+    <section class="sources" aria-labelledby="fuentes">
+      <h2 id="fuentes">Fuentes</h2>
+      <ol><li id="fuente-1">Boletín Oficial del Estado. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696" rel="noopener">Real Decreto 1619/2012, de 30 de noviembre, por el que se aprueba el Reglamento por el que se regulan las obligaciones de facturación (texto consolidado), artículo 6</a> (consultado el 17 de diciembre de 2026).</li><li id="fuente-2">IETF (RFC Editor). <a href="https://www.rfc-editor.org/rfc/rfc2606" rel="noopener">RFC 2606: Reserved Top Level DNS Names</a> (consultado el 17 de diciembre de 2026).</li><li id="fuente-3">Proyecto Tesseract (GitHub). <a href="https://github.com/tesseract-ocr/tesseract" rel="noopener">Tesseract Open Source OCR Engine</a> (consultado el 17 de diciembre de 2026).</li></ol>
+    </section>
+    <div class="tags" aria-label="Etiquetas"><a class="chip" href="/journal/etiqueta/berceon-docs/">#berceon-docs</a><a class="chip" href="/journal/etiqueta/facturas/">#facturas</a><a class="chip" href="/journal/etiqueta/ocr/">#ocr</a><a class="chip" href="/journal/etiqueta/medicion/">#medicion</a></div>
+  </div>
+</article>
+<div style="height:var(--section)"></div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="wordmark"><svg viewBox="0 0 116 119" aria-hidden="true" focusable="false"><path fill="#F7F5F0" d="M3 73 L43 33 Q57 19 74 19 H111 Q113 19 112 22 Q104 43 84 44 H73 Q55 44 43 57 L32 68 Q25 75 14 75 H4 Q2 75 3 73Z"/><path fill="#157F83" d="M15 99 L58 58 Q70 47 86 47 H111 Q113 47 111 50 L82 84 Q68 100 48 100 H16 Q14 100 15 99Z"/><path fill="#F1E9DD" d="M42 75 L58 59 Q70 47 86 47 H111 Q106 56 94 58 H79 Q62 58 51 68Z"/></svg><span>Berceon</span></span>
+        <p>La tecnología al servicio del negocio. Herramientas de inteligencia financiera, productividad, datos y automatización.</p>
+      </div>
+      <nav aria-label="Productos">
+        <h2>Productos</h2>
+        <ul>
+          <li><a href="/productos/desk/">Berceon Desk</a></li><li><a href="/productos/core/">Berceon Core</a></li><li><a href="/productos/docs/">Berceon Docs</a></li>
+          <li class="soon">Flow <small>Línea futura</small></li><li class="soon">Insights <small>Línea futura</small></li><li class="soon">Labs <small>Línea futura</small></li>
+        </ul>
+      </nav>
+      <nav aria-label="Berceon">
+        <h2>Berceon</h2>
+        <ul>
+          <li><a href="/sobre-berceon/">Sobre Berceon</a></li>
+          <li><a href="/journal/">Journal</a></li>
+          <li><a href="/casos-de-estudio/">Casos de estudio</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Más">
+        <h2>Más</h2>
+        <ul>
+          <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
+          <li><a href="/legal/privacidad/">Privacidad y cookies</a></li>
+          <li><a href="/journal/feed.xml">RSS</a></li>
+          <li><a href="https://www.linkedin.com/in/antonio-rodriguez-berceruelo" rel="noopener me">LinkedIn</a></li>
+          <li><a href="https://github.com/antonioberce" rel="noopener me">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Berceon. Proyecto independiente de Antonio Rodríguez Berceruelo. No es una sociedad constituida.</span>
+      <span class="langs">
+        
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.88c2163d5a.js" defer></script>
+</body>
+</html>

@@ -6,6 +6,6 @@
 <atom:link href="https://berceon.es/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Artículos, análisis e ideas sobre negocio, finanzas y operaciones, fintech, inteligencia artificial, automatización y productividad.</description>
 <language>es-ES</language>
-
+<item><title>Cómo medimos la lectura de facturas</title><link>https://berceon.es/journal/como-medimos-la-lectura-de-facturas/</link><guid isPermaLink="true">https://berceon.es/journal/como-medimos-la-lectura-de-facturas/</guid><pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate><category>Producto y tecnología</category><description>El método del banco de pruebas de Berceon Docs: 50 facturas inventadas, 8 campos, errores graves contados uno a uno y lo que las cifras no dicen.</description></item>
 </channel>
 </rss>
