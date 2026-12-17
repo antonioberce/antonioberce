@@ -69,7 +69,17 @@ function loadPosts(lang) {
     // Las referencias [n] enlazan con la lista de fuentes
     body = body.replace(/\[(\d+)\](?!\()/g, (all, n) => (sources[n - 1] ? `<sup><a class="ref" href="#fuente-${n}">[${n}]</a></sup>` : all));
     let html = marked.parse(body);
-    html = html.replace(/<table>/g, `<div class="table-scroll" tabindex="0" role="region" aria-label="${c.journal.tableLabel || 'Tabla'}"><table>`).replace(/<\/table>/g, '</table></div>');
+    // Cada tabla, con una etiqueta única: «Tabla: <título de su sección>» (axe pide regiones distinguibles).
+    {
+      let seccion = '', n = 0;
+      html = html.replace(/<h([23])[^>]*>([\s\S]*?)<\/h\1>|<table>/g, (m, _nivel, titulo) => {
+        if (titulo !== undefined) { seccion = titulo.replace(/<[^>]+>/g, '').trim(); return m; }
+        n += 1;
+        const base = c.journal.tableLabel || 'Tabla';
+        const etiqueta = (seccion ? `${base}: ${seccion}` : `${base} ${n}`).replace(/"/g, '&quot;');
+        return `<div class="table-scroll" tabindex="0" role="region" aria-label="${etiqueta}"><table>`;
+      }).replace(/<\/table>/g, '</table></div>');
+    }
     html = html.replace(/<a href="http/g, '<a rel="noopener" href="http');
     const words = m[2].split(/\s+/).filter(Boolean).length;
     const slug = fm.slug || f.replace(/\.md$/, '');
