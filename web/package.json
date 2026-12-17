@@ -1,0 +1,17 @@
+{
+  "name": "berceon-web",
+  "private": true,
+  "type": "module",
+  "description": "Generador estático de berceon.es. La salida se escribe en ../berceon (lo que publica Render).",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs --drafts --out .preview",
+    "serve": "node tests/serve.mjs",
+    "test": "node tests/check.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "js-yaml": "^4.1.0",
+    "marked": "^14.1.4"
+  }
+}

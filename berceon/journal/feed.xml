@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Berceon Journal</title>
+<link>https://berceon.es/journal/</link>
+<atom:link href="https://berceon.es/journal/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Artículos, análisis e ideas sobre negocio, finanzas y operaciones, fintech, inteligencia artificial, automatización y productividad.</description>
+<language>es-ES</language>
+
+</channel>
+</rss>

@@ -1,0 +1,640 @@
+// Textos en español. La estructura de este archivo es la referencia para el resto de idiomas.
+const LINKEDIN = 'https://www.linkedin.com/in/antonio-rodriguez-berceruelo';
+const GITHUB = 'https://github.com/antonioberce';
+const EMAIL = 'antonioberce@gmail.com';
+
+export default {
+  lang: 'es',
+  locale: 'es_ES',
+  langNames: { es: 'Español', en: 'English' },
+  skip: 'Saltar al contenido',
+  homeLabel: 'Berceon, inicio',
+  navLabel: 'Principal',
+  menuLabel: 'Menú',
+  switchLabel: 'Read this page in English',
+  allProducts: 'Ver todos los productos',
+  futureTitle: 'Líneas futuras',
+  links: { linkedin: LINKEDIN, github: GITHUB, email: EMAIL },
+
+  routes: {
+    home: '/',
+    products: '/productos/',
+    core: '/productos/core/',
+    desk: '/productos/desk/',
+    docs: '/productos/docs/',
+    journal: '/journal/',
+    cases: '/casos-de-estudio/',
+    about: '/sobre-berceon/',
+    contact: '/contacto/',
+    legal: '/legal/aviso-legal/',
+    privacy: '/legal/privacidad/',
+    system: '/sistema/',
+  },
+
+  nav: { products: 'Productos', journal: 'Journal', cases: 'Casos de estudio', about: 'Sobre Berceon', contact: 'Contacto' },
+
+  status: { functional: 'Funcional', prototype: 'Prototipo', future: 'Línea futura', editorial: 'Editorial' },
+
+  products: {
+    desk: { name: 'Desk', short: 'Productividad y organización inteligente.' },
+    core: { name: 'Core', short: 'Control, automatización e inteligencia financiera.' },
+    docs: { name: 'Docs', short: 'Inteligencia documental con revisión humana.' },
+    flow: { name: 'Flow', short: 'Automatización de procesos.' },
+    insights: { name: 'Insights', short: 'Analítica y datos.' },
+    labs: { name: 'Labs', short: 'Investigación y experimentación.' },
+    journal: { name: 'Journal', short: 'Artículos, análisis e ideas.' },
+  },
+
+  footer: {
+    tagline: 'La tecnología al servicio del negocio. Herramientas de inteligencia financiera, productividad, datos y automatización.',
+    products: 'Productos',
+    more: 'Más',
+    legal: 'Aviso legal',
+    privacy: 'Privacidad y cookies',
+    note: 'Proyecto independiente de Antonio Rodríguez Berceruelo. No es una sociedad constituida.',
+  },
+
+  /* ---------- Visuales (todos los datos son ficticios) ---------- */
+  visuals: {
+    eco: {
+      aria: 'Composición del ecosistema Berceon: Desk, Core y Docs, y las líneas Flow, Insights, Labs y Journal.',
+      title: 'Ecosistema',
+      tasks: [
+        ['Cerrar la previsión de tesorería', '09:30', true],
+        ['Preparar la reunión de producto', '12:00', false],
+        ['Revisar el borrador del asistente', '16:30', false],
+      ],
+      flow: ['Bancos', 'Conciliación', 'Tesorería'],
+      coreNote: 'Arquitectura en diseño.',
+      doc: [['Fecha', '14/01/2027'], ['Total', '1.284,60 €'], ['Vence', '13/02/2027']],
+      rail: [['Flow', 'Automatización'], ['Insights', 'Datos'], ['Labs', 'Investigación'], ['Journal', 'Ideas', true]],
+    },
+    desk: {
+      aria: 'Representación ilustrativa de Berceon Desk con datos ficticios: vista del día con prioridades, bloques de jornada y un objetivo.',
+      who: 'Datos ficticios',
+      nav: ['Hoy', 'Agenda', 'Objetivos', 'Notas', 'Listas'],
+      areasTitle: 'Áreas',
+      areas: ['Trabajo', 'Proyectos', 'Personal'],
+      today: 'Hoy',
+      date: 'Jueves, 14 de enero',
+      prioTitle: 'Prioridades',
+      prioCount: '1 de 3',
+      tasks: [
+        ['Cerrar la previsión de tesorería', '09:30', true],
+        ['Preparar la reunión de producto', '12:00', false],
+        ['Revisar el borrador del asistente', '16:30', false],
+      ],
+      dayTitle: 'Jornada',
+      blocks: [['Trabajo', '09:00 – 17:00'], ['Proyectos', '17:30 – 20:00']],
+      goalTitle: 'Objetivo del trimestre',
+      goal: 'Publicar la primera guía',
+      goalSteps: '4 de 7 pasos',
+    },
+    core: {
+      aria: 'Diagrama conceptual de la arquitectura prevista de Berceon Core, en cuatro capas: fuentes, núcleo de datos, módulos y supervisión.',
+      layers: [
+        { title: 'Fuentes', nodes: [['Bancos', 'Open Banking', 'dash'], ['Contabilidad', 'ERP', 'dash'], ['Ficheros', 'CSV · PDF', 'dash']] },
+        { title: 'Núcleo de datos', nodes: [['Empresas', '', 's'], ['Cuentas', '', 's'], ['Movimientos', '', 's'], ['Facturas', '', 's']] },
+        { title: 'Módulos', nodes: [['Banking'], ['Conciliación', '', 'k'], ['Cobros'], ['Pagos'], ['Cash flow'], ['Facturación'], ['Risk'], ['Reporting']] },
+        { title: 'Supervisión', nodes: [['Reglas explicables', '', 's'], ['Revisión humana', '', 's'], ['Registro de auditoría', '', 's'], ['Asistente', '', 's']] },
+      ],
+    },
+    docs: {
+      aria: 'Esquema de Berceon Docs con un documento ficticio: de una factura a campos extraídos, con indicación de cuáles debe revisar una persona.',
+      paperTitle: 'Factura',
+      paperMeta: ['N.º F-2027-0042', '14/01/2027'],
+      lines: [['Proveedor', 'Albor, S. L.', false], ['Base imponible', '1.061,65 €', false], ['IVA 21 %', '222,95 €', false], ['Total', '1.284,60 €', true]],
+      arrow: 'Lectura',
+      fieldsTitle: 'Campos extraídos',
+      fields: [['Proveedor', 'Albor, S. L.', 'ok'], ['Fecha', '14/01/2027', 'ok'], ['Total', '1.284,60 €', 'ok'], ['Vencimiento', '13/02/2027', 'rev']],
+      states: { ok: 'Leído', rev: 'Revisar' },
+      fieldsNote: 'Ejemplo con un documento ficticio.',
+    },
+  },
+
+  /* ---------- Inicio ---------- */
+  home: {
+    title: 'Berceon — La tecnología al servicio del negocio',
+    description: 'Berceon reúne herramientas de inteligencia financiera, productividad, datos y automatización diseñadas para resolver problemas reales de negocio.',
+    hero: {
+      kicker: 'La tecnología al servicio del negocio',
+      title: 'Tecnología para una forma más <em>inteligente</em> de trabajar.',
+      lead: 'Berceon reúne herramientas de inteligencia financiera, productividad, datos y automatización diseñadas para resolver problemas reales de negocio.',
+      primary: 'Explorar productos',
+      secondary: 'Descubrir Berceon',
+      note: 'Proyecto independiente en construcción. Cada producto indica su estado real: funcional, prototipo o línea futura.',
+    },
+    eco: {
+      kicker: 'El ecosistema',
+      title: 'Siete líneas de trabajo y una misma forma de entender la tecnología.',
+      lead: 'Cada línea parte de un problema concreto y comparte criterio con las demás: datos claros, automatización con control y decisiones supervisadas por personas.',
+      rows: [
+        ['desk', 'Desk', 'Productividad y organización inteligente: tareas, agenda, objetivos y asistentes de IA en un único espacio de trabajo.', 'functional'],
+        ['core', 'Core', 'Control, automatización e inteligencia financiera: bancos, conciliación, cobros, pagos y tesorería en una plataforma modular.', 'future'],
+        ['docs', 'Docs', 'Inteligencia documental: leer, extraer y generar documentos con revisión humana.', 'prototype'],
+        [null, 'Flow', 'Automatización de procesos con pasos, reglas y puntos de control.', 'future'],
+        [null, 'Insights', 'Analítica y datos para entender qué ocurre y decidir mejor.', 'future'],
+        [null, 'Labs', 'Investigación y experimentación con método y resultados publicados.', 'future'],
+        ['journal', 'Journal', 'Artículos, análisis e ideas sobre negocio, finanzas y tecnología.', 'editorial'],
+      ],
+    },
+    core: {
+      title: 'Una plataforma financiera modular, diseñada desde cero.',
+      lead: 'Core reunirá bancos, conciliación, cobros, pagos y previsión de tesorería en módulos que comparten un mismo modelo de datos. Hoy es una arquitectura en diseño: no hay producto disponible ni fechas comprometidas.',
+      ticks: ['Módulos independientes sobre un núcleo de datos común.', 'Reglas explicables y revisión humana en cada decisión sensible.', 'Desarrollo con datos sintéticos y conectores bancarios simulados.'],
+      cta: 'Ver la arquitectura',
+      caption: 'Diagrama conceptual de la arquitectura prevista. No representa un producto disponible.',
+    },
+    desk: {
+      title: 'Tu trabajo, tu agenda y tus objetivos en un mismo escritorio.',
+      lead: 'Desk es un espacio de trabajo personal que une tareas, calendario, notas y objetivos, y que deja a los asistentes de IA preparar el trabajo mientras tú decides. Es la primera aplicación de Berceon y está en uso diario.',
+      ticks: ['Tres prioridades al día y una jornada organizada por bloques.', 'Objetivos con pasos, entregables y seguimiento.', 'Asistentes conectados que proponen; tú apruebas.'],
+      cta: 'Conocer Desk',
+      caption: 'Representación ilustrativa con datos ficticios. La aplicación es de uso personal y no está abierta al público.',
+    },
+    docs: {
+      title: 'Documentos que se leen, se comprueban y se entienden.',
+      lead: 'Docs agrupa las piezas de inteligencia documental de Berceon: lectura de fotografías y PDF, extracción de datos con indicación de qué debe revisar una persona y generación de documentos listos para compartir.',
+      ticks: ['Cada dato extraído indica si se ha leído con seguridad o necesita revisión.', 'Hoy son componentes en uso dentro de Desk; todavía no es un producto independiente.'],
+      cta: 'Conocer Docs',
+      caption: 'Esquema de funcionamiento con un documento ficticio.',
+    },
+    future: {
+      kicker: 'Líneas futuras',
+      title: 'Lo que viene después.',
+      lead: 'Tres líneas que hoy existen como capacidades dentro de Desk. Tendrán producto propio cuando funcionen por sí solas; hasta entonces, sin fechas ni promesas.',
+      items: [
+        ['Flow', 'Automatización de procesos con pasos, reglas y puntos de control humano.', 'Tareas programadas y encargos a asistentes en Desk.'],
+        ['Insights', 'Analítica para convertir la actividad diaria en información útil.', 'Resúmenes y métricas dentro de Desk.'],
+        ['Labs', 'Investigación y experimentación con un protocolo de medición.', 'Notas internas; los resultados se publicarán en el Journal.'],
+      ],
+      today: 'Hoy:',
+    },
+    method: {
+      kicker: 'Cómo se construye',
+      title: 'Cuatro reglas que no se negocian.',
+      items: [
+        ['El problema, antes que la tecnología', 'Cada producto nace de un proceso real que cuesta tiempo o genera errores. Si no hay problema, no hay producto.'],
+        ['Automatizar sin perder el control', 'La máquina prepara, propone y comprueba. Las decisiones que importan pasan por una persona y dejan rastro.'],
+        ['Solo lo que se ha medido', 'Sin métricas inventadas. Cada resultado indica si está medido, estimado o es una hipótesis.'],
+        ['Independencia y datos ficticios', 'Código propio, datos sintéticos en cada demostración y ninguna información de terceros.'],
+      ],
+    },
+    journal: {
+      kicker: 'Berceon Journal',
+      title: 'Ideas sobre negocio, finanzas y tecnología.',
+      lead: 'Artículos de fondo, escritos con calma y con fuentes comprobables.',
+      cta: 'Ir al Journal',
+    },
+    creator: {
+      kicker: 'Quién está detrás',
+      quote: 'Berceon es un proyecto personal: lo diseña y lo construye <em>una sola persona</em>.',
+      body: [
+        'Soy Antonio Rodríguez Berceruelo. Trabajo en operaciones financieras y datos, y construyo Berceon fuera de mi jornada para explorar cómo la tecnología puede resolver problemas reales de negocio.',
+        'Berceon no es una empresa constituida y no tiene clientes ni empleados. Es una marca tecnológica independiente en construcción, y esta web cuenta su estado tal como es.',
+      ],
+      role: 'Creador de Berceon',
+      about: 'Sobre Berceon',
+    },
+    cta: {
+      kicker: 'Contacto',
+      title: '¿Hablamos?',
+      lead: 'Si quieres comentar una idea, un producto o una oportunidad profesional, escríbeme directamente. Respondo yo.',
+      primary: 'Contactar',
+      secondary: ['LinkedIn', LINKEDIN],
+    },
+  },
+
+  /* ---------- Productos (índice) ---------- */
+  productsPage: {
+    title: 'Productos',
+    description: 'El ecosistema Berceon: Desk, Core y Docs, y las líneas futuras Flow, Insights y Labs. Cada producto indica su estado real.',
+    kicker: 'Productos',
+    h1: 'Un ecosistema que crece producto a producto.',
+    lead: 'Berceon se construye por piezas. Algunas funcionan hoy, otras están en pruebas y otras son, de momento, una dirección de trabajo. Aquí se distingue con claridad cuál es cuál.',
+    legendTitle: 'Tres estados y solo tres',
+    legend: [
+      ['functional', 'Existe, funciona y se usa. Puede ser de uso personal y no estar abierto al público.'],
+      ['prototype', 'Hay piezas que funcionan, pero todavía no forman un producto completo.'],
+      ['future', 'Es una dirección de trabajo. Sin capturas, sin fechas y sin botón de acceso.'],
+    ],
+    more: 'Ver el producto',
+  },
+
+  /* ---------- Fichas de producto ---------- */
+  product: {
+    labels: {
+      status: 'Estado', audience: 'Para quién', availability: 'Disponibilidad', origin: 'Origen',
+      problem: 'El problema', today: 'Qué hace hoy', vision: 'Hacia dónde va', related: 'En el ecosistema',
+      now: 'Hoy', next: 'Siguiente', later: 'Más adelante', modules: 'Módulos previstos', principles: 'Principios de diseño',
+    },
+    desk: {
+      title: 'Berceon Desk',
+      description: 'Berceon Desk es un espacio de trabajo personal que une tareas, agenda, notas y objetivos, con asistentes de IA que proponen y una persona que decide.',
+      status: 'functional',
+      letter: 'D',
+      h1: 'Tu trabajo, tu agenda y tus objetivos en un mismo escritorio.',
+      lead: 'Desk es un espacio de trabajo personal que une tareas, calendario, notas y objetivos, y que permite a los asistentes de IA preparar el trabajo mientras tú decides.',
+      cta: ['Preguntar por Desk', 'contact'],
+      facts: [
+        ['status', 'Funcional, en uso diario'],
+        ['audience', 'Profesionales que organizan su propio trabajo'],
+        ['availability', 'Uso personal. No está abierto al público'],
+        ['origin', 'Desarrollo propio. Antes, «Oficina de Antonio»'],
+      ],
+      caption: 'Capturas reales de la aplicación en un entorno local de pruebas, con datos ficticios.',
+      shots: {
+        desktop: 'Captura de Berceon Desk en escritorio: vista «Hoy» con las prioridades, la línea del día y los bloques de jornada. Datos ficticios.',
+        mobile: 'Captura de Berceon Desk en el móvil: vista «Hoy». Datos ficticios.',
+      },
+      problem: {
+        title: 'El trabajo está repartido en demasiados sitios.',
+        body: [
+          'Tareas en una aplicación, citas en otra, notas en una tercera y los objetivos del trimestre en un documento que nadie abre. Cada mañana empieza recomponiendo el día a mano.',
+          'Los asistentes de IA pueden ayudar, pero solo si conocen ese contexto y si alguien conserva la última palabra sobre lo que hacen.',
+        ],
+      },
+      features: [
+        ['Captura en lenguaje natural', 'Una frase basta para crear una tarea, una nota, un recordatorio o un evento, con su fecha y su área.'],
+        ['Tres prioridades al día', 'Un límite deliberado: como mucho tres prioridades diarias, visibles en la vista «Hoy».'],
+        ['Jornada por bloques', 'El día se organiza en bloques de trabajo, y cada tarea se asigna al bloque en el que encaja.'],
+        ['Objetivos con pasos y entregables', 'Hasta tres objetivos por trimestre, cada uno con sus resultados clave, sus pasos fechados y los documentos que produce.'],
+        ['Calendarios conectados', 'Lectura de calendarios externos para ver compromisos y tareas en una sola agenda.'],
+        ['Asistentes conectados', 'Asistentes de IA compatibles pueden consultar la agenda y proponer tareas, notas o planes mediante un conector estándar (MCP). Lo que proponen se aprueba con un toque.'],
+        ['Aplicación instalable y avisos', 'Funciona como aplicación web instalable en el móvil, con acceso mediante llave de acceso (passkey) y notificaciones.'],
+      ],
+      audience: {
+        title: 'Para quien organiza su propio trabajo.',
+        body: 'Desk está pensado para profesionales con varias áreas a la vez —trabajo, proyectos, vida personal— que quieren un único sitio donde decidir qué importa hoy. Ahora mismo tiene un único usuario: su creador.',
+      },
+      roadmap: [
+        ['Hoy', 'Aplicación en uso diario por una persona. Nueva identidad como Berceon Desk.'],
+        ['Siguiente', 'Entorno de demostración público con datos ficticios, para probar la aplicación sin cuenta.'],
+        ['Más adelante', 'Configuración para otros usuarios. Sin fecha: dependerá de lo que enseñe el uso.'],
+      ],
+      related: [
+        ['Docs', 'Los entregables en PDF y la lectura de documentos de Desk son el origen de Berceon Docs.'],
+        ['Flow', 'Las tareas programadas y los encargos a asistentes son la base de la futura línea de automatización.'],
+        ['Insights', 'Los resúmenes y las métricas de actividad apuntan a la línea de analítica.'],
+      ],
+      ctaBlock: { kicker: 'Berceon Desk', title: '¿Quieres saber cómo funciona?', lead: 'Desk no está abierto al público, pero puedo enseñarte cómo está construido y qué he aprendido usándolo.', primary: 'Contactar' },
+    },
+    core: {
+      title: 'Berceon Core',
+      description: 'Berceon Core es una plataforma modular de control, automatización e inteligencia financiera. Hoy es una arquitectura en diseño, sin producto disponible.',
+      status: 'future',
+      letter: 'C',
+      h1: 'Control, automatización e inteligencia financiera en una plataforma modular.',
+      lead: 'Core reunirá bancos, conciliación, cobros, pagos y previsión de tesorería en módulos que comparten un mismo modelo de datos. Hoy es una arquitectura en diseño.',
+      cta: ['Hablar sobre Core', 'contact'],
+      facts: [
+        ['status', 'Línea futura, en fase de diseño'],
+        ['audience', 'Equipos de finanzas y operaciones'],
+        ['availability', 'No hay producto ni demostración disponibles'],
+        ['origin', 'Diseño nuevo e independiente, con datos sintéticos'],
+      ],
+      caption: 'Diagrama conceptual de la arquitectura prevista. No representa un producto disponible ni una captura de pantalla.',
+      problem: {
+        title: 'La operativa financiera vive entre bancos, hojas de cálculo y sistemas que no se hablan.',
+        body: [
+          'Saber cuánto hay en cada cuenta, qué cobros han llegado, qué facturas siguen pendientes y cuánta caja habrá dentro de un mes obliga a cruzar a mano extractos, listados y correos.',
+          'Ese trabajo es repetitivo y sensible a errores, y sin embargo decide cosas importantes. Automatizarlo exige algo más que rapidez: exige saber por qué el sistema ha hecho cada cosa.',
+        ],
+      },
+      modulesLead: 'Trece módulos sobre un núcleo de datos común. Se diseñan para funcionar por separado y se construirán de uno en uno, empezando por la conciliación.',
+      modules: [
+        ['Overview', 'Posición global: saldos, pendientes y alertas en una sola vista.'],
+        ['Banking', 'Cuentas y movimientos de todos los bancos, normalizados.'],
+        ['Conciliación', 'Emparejamiento de movimientos y facturas con reglas explicables.'],
+        ['Cobros', 'Seguimiento de lo que se espera cobrar y de lo vencido.'],
+        ['Pagos', 'Calendario y preparación de pagos a proveedores.'],
+        ['Cash flow', 'Previsión de tesorería a partir de datos reales y escenarios.'],
+        ['Facturación', 'Facturas emitidas y recibidas como fuente del resto de módulos.'],
+        ['Risk', 'Exposición y concentración por cliente y por deudor.'],
+        ['Empresas', 'Varias sociedades y sus relaciones en un mismo entorno.'],
+        ['Reporting', 'Informes periódicos y exportaciones.'],
+        ['Open Banking', 'Conexión con bancos a través de proveedores regulados.'],
+        ['Integraciones contables', 'Intercambio de datos con programas de contabilidad y ERP.'],
+        ['AI Assistant', 'Consultas en lenguaje natural sobre los datos, con citas a su origen.'],
+      ],
+      principles: [
+        ['Explicable', 'Cada emparejamiento o propuesta indica la regla y los datos que lo justifican.'],
+        ['Supervisado', 'El sistema propone; las decisiones sensibles las confirma una persona y quedan registradas.'],
+        ['Modular', 'Cada módulo se puede adoptar por separado. Ninguno obliga a implantar el resto.'],
+        ['Independiente', 'Diseño y código propios, creados desde cero para Berceon, con datos sintéticos y conectores bancarios simulados durante el desarrollo.'],
+      ],
+      audience: {
+        title: 'Para equipos de finanzas y operaciones.',
+        body: 'Core se diseña pensando en responsables de tesorería, administración y operaciones de empresas que trabajan con varios bancos y un volumen relevante de cobros y pagos. Todavía no se ha contrastado con usuarios.',
+      },
+      roadmap: [
+        ['Hoy', 'Arquitectura y modelo de datos en diseño. No existe código publicado ni producto.'],
+        ['Siguiente', 'Documento de arquitectura público y prototipo del módulo de conciliación con datos sintéticos.'],
+        ['Más adelante', 'Resto de módulos, de uno en uno. Sin fechas comprometidas.'],
+      ],
+      related: [
+        ['Docs', 'La lectura de facturas y justificantes alimentará los módulos de facturación y conciliación.'],
+        ['Insights', 'La analítica de Core compartirá criterios y componentes con la línea de datos.'],
+        ['Journal', 'Las decisiones de diseño se explicarán en artículos, empezando por la conciliación bancaria.'],
+      ],
+      ctaBlock: { kicker: 'Berceon Core', title: '¿Trabajas en finanzas u operaciones?', lead: 'Core está en diseño y me interesa contrastarlo con quien vive estos procesos cada día. Si quieres opinar, escríbeme.', primary: 'Contactar' },
+    },
+    docs: {
+      title: 'Berceon Docs',
+      description: 'Berceon Docs es la línea de inteligencia documental de Berceon: lectura de documentos, extracción de datos con revisión humana y generación de documentos.',
+      status: 'prototype',
+      letter: 'D',
+      h1: 'Documentos que se leen, se comprueban y se entienden.',
+      lead: 'Docs agrupa las piezas de inteligencia documental de Berceon: leer fotografías y PDF, extraer sus datos indicando qué debe revisar una persona y generar documentos listos para compartir.',
+      cta: ['Preguntar por Docs', 'contact'],
+      facts: [
+        ['status', 'Prototipo: componentes en uso dentro de Desk'],
+        ['audience', 'Quien trabaja con facturas, justificantes e informes'],
+        ['availability', 'No es todavía un producto independiente'],
+        ['origin', 'Desarrollo propio, probado con documentos ficticios'],
+      ],
+      caption: 'Esquema de funcionamiento con un documento ficticio. No es una captura de un producto disponible.',
+      problem: {
+        title: 'Los datos importantes siguen llegando dentro de documentos.',
+        body: [
+          'Facturas, justificantes, contratos, informes: la información que mueve un proceso suele estar en un PDF o en una fotografía, y alguien tiene que copiarla a mano.',
+          'La lectura automática ahorra ese trabajo, pero se equivoca. Lo que hace falta es una herramienta que diga qué ha leído con seguridad y qué conviene comprobar.',
+        ],
+      },
+      features: [
+        ['Lectura de fotografías y documentos', 'Interpretación de imágenes y PDF para obtener su contenido en forma de texto y datos. En uso hoy en el asistente personal de Berceon.'],
+        ['Generación de documentos', 'Los resultados de un trabajo —un informe, una comparativa, un plan— se guardan como entregables y se exportan a PDF. En uso hoy dentro de Desk.'],
+        ['Extracción con revisión', 'Cada campo extraído indicará si se ha leído con seguridad o necesita que alguien lo compruebe. En diseño.'],
+      ],
+      audience: {
+        title: 'Para quien trabaja con documentos todos los días.',
+        body: 'Administración, finanzas y operaciones: cualquier proceso que empieza con un documento que hay que leer, comprobar y trasladar a otro sistema.',
+      },
+      roadmap: [
+        ['Hoy', 'Piezas sueltas que funcionan dentro de Desk y del asistente personal.'],
+        ['Siguiente', 'Banco de pruebas con documentos ficticios para medir aciertos y errores de lectura.'],
+        ['Más adelante', 'Producto independiente y conexión con Berceon Core. Sin fecha.'],
+      ],
+      related: [
+        ['Desk', 'Docs nace de las funciones documentales de Desk y seguirá integrándose con él.'],
+        ['Core', 'La lectura de facturas y justificantes será la entrada de los módulos financieros.'],
+        ['Labs', 'Las mediciones de precisión seguirán el protocolo de Labs y se publicarán en el Journal.'],
+      ],
+      ctaBlock: { kicker: 'Berceon Docs', title: '¿Tienes un proceso lleno de documentos?', lead: 'Cuéntame cómo es. Me ayuda a decidir qué debe resolver Docs primero.', primary: 'Contactar' },
+    },
+  },
+
+  /* ---------- Journal ---------- */
+  journal: {
+    title: 'Berceon Journal',
+    description: 'Artículos, análisis e ideas sobre negocio, finanzas y operaciones, fintech, inteligencia artificial, automatización y productividad.',
+    kicker: 'Berceon Journal',
+    h1: 'Ideas sobre negocio, finanzas y tecnología.',
+    lead: 'Artículos de fondo y notas de análisis. Escritos con calma, revisados por una persona y con fuentes que se pueden comprobar.',
+    all: 'Todos',
+    featured: 'Destacado',
+    latest: 'Últimos artículos',
+    searchLabel: 'Buscar en el Journal',
+    searchPlaceholder: 'Buscar artículos',
+    found: '{n} resultados',
+    none: 'No hay artículos que coincidan.',
+    minutes: 'min de lectura',
+    by: 'Por',
+    sources: 'Fuentes',
+    accessed: 'consultado el',
+    related: 'Sigue leyendo',
+    tagsLabel: 'Etiquetas',
+    tagTitle: 'Etiqueta',
+    categoryTitle: 'Categoría',
+    back: 'Volver al Journal',
+    draft: 'Borrador',
+    draftNotice: 'Este texto no está publicado: está pendiente de la revisión y la aprobación de su autor y solo es visible en la vista previa interna.',
+    empty: {
+      title: 'Los primeros artículos están en revisión.',
+      body: 'El Journal publica solo textos comprobados por su autor, uno a uno. Estos son los primeros temas en preparación; aparecerán aquí cuando estén listos.',
+      note: 'Sin fechas: se publican cuando están bien.',
+      rss: 'Suscribirse por RSS',
+    },
+    upcoming: [
+      ['La tecnología al servicio del negocio', 'negocio'],
+      ['El futuro de la conciliación bancaria', 'finanzas-operaciones'],
+      ['IA con supervisión humana', 'ia'],
+      ['Cómo automatizar sin perder el control de un proceso', 'automatizacion'],
+      ['Productividad personal y espacios de trabajo inteligentes', 'productividad'],
+      ['Open Banking y el futuro de la gestión financiera', 'fintech'],
+    ],
+    categories: {
+      negocio: 'Negocio',
+      'finanzas-operaciones': 'Finanzas y operaciones',
+      fintech: 'Fintech',
+      ia: 'Inteligencia artificial',
+      automatizacion: 'Automatización',
+      productividad: 'Productividad',
+      'producto-tecnologia': 'Producto y tecnología',
+      ideas: 'Ideas',
+    },
+    categoryBase: '/journal/categoria/',
+    tagBase: '/journal/etiqueta/',
+    rules: {
+      kicker: 'Normas editoriales',
+      title: 'Cómo se escribe el Journal.',
+      items: [
+        ['Fuentes comprobables', 'Las afirmaciones de hecho citan documentos que cualquiera puede consultar.'],
+        ['Revisión humana', 'Los textos pueden prepararse con ayuda de IA, pero nada se publica sin que su autor lo revise y lo apruebe.'],
+        ['Sin contenido copiado', 'No se reproducen artículos de otros medios ni se publican noticias sin verificar.'],
+      ],
+    },
+  },
+
+  /* ---------- Casos de estudio ---------- */
+  cases: {
+    title: 'Casos de estudio',
+    description: 'Los casos de estudio de Berceon documentan un problema, la solución y su resultado, distinguiendo lo medido de lo estimado.',
+    kicker: 'Casos de estudio',
+    h1: 'Casos de estudio, con la evidencia a la vista.',
+    lead: 'Un caso de estudio solo es útil si se puede creer. Los de Berceon seguirán siempre la misma estructura y dirán con claridad qué se ha medido y qué no.',
+    stateTitle: 'Todavía no hay casos publicados.',
+    state: 'El primero documentará Berceon Desk cuando haya mediciones suficientes para contarlo con rigor. Hasta entonces, esta página explica cómo serán.',
+    structureKicker: 'La estructura',
+    structureTitle: 'Cinco apartados, siempre los mismos.',
+    structure: [
+      ['Contexto', 'Qué proceso es, quién lo hace y con qué herramientas.'],
+      ['Problema', 'Qué cuesta tiempo, dónde aparecen los errores y cómo se sabía.'],
+      ['Solución', 'Qué se construyó, qué se descartó y por qué.'],
+      ['Resultado', 'Qué cambió, con cifras y con su grado de evidencia.'],
+      ['Límites', 'Qué no se ha podido comprobar y qué queda por hacer.'],
+    ],
+    evidenceKicker: 'El grado de evidencia',
+    evidenceTitle: 'Cada cifra lleva su etiqueta.',
+    evidence: [
+      ['Medido', 'Hay un registro que lo demuestra y un método que otra persona podría repetir.'],
+      ['Estimado', 'Se apoya en datos parciales y en supuestos que se indican.'],
+      ['Hipótesis', 'Es lo que se espera que ocurra. Aún no hay datos.'],
+    ],
+    cta: { kicker: 'Casos de estudio', title: '¿Quieres ver el primero cuando salga?', lead: 'Se anunciará en el Journal y en LinkedIn.', primary: 'Contactar' },
+  },
+
+  /* ---------- Sobre Berceon ---------- */
+  about: {
+    title: 'Sobre Berceon',
+    description: 'Berceon es una marca tecnológica independiente creada por Antonio Rodríguez Berceruelo. Qué es, qué no es y cómo se construye.',
+    kicker: 'Sobre Berceon',
+    h1: 'La tecnología al servicio del negocio.',
+    lead: 'Berceon es una marca tecnológica independiente que desarrolla herramientas de inteligencia financiera, productividad, datos y automatización. Empieza por lo pequeño y crece producto a producto.',
+    what: {
+      kicker: 'Qué es',
+      title: 'Una marca para construir productos con criterio.',
+      body: [
+        'Berceon nace de una convicción sencilla: la tecnología solo sirve si resuelve un problema que alguien tiene de verdad. Por eso cada línea de trabajo parte de un proceso concreto —organizar una jornada, conciliar un banco, leer una factura— y no de una tecnología en busca de uso.',
+        'El ecosistema se organiza en siete líneas: Desk, Core, Docs, Flow, Insights, Labs y Journal. No todas existen todavía, y esta web lo dice en cada página.',
+      ],
+    },
+    isnt: {
+      kicker: 'Qué no es',
+      title: 'Las cosas, por su nombre.',
+      items: [
+        ['No es una empresa constituida', 'Berceon es un proyecto personal. No hay sociedad, clientes, empleados ni ingresos.'],
+        ['No vende nada', 'Ningún producto está a la venta ni abierto al público. Cuando alguno lo esté, se dirá aquí.'],
+        ['No promete lo que no existe', 'Los productos se describen con uno de tres estados —funcional, prototipo o línea futura— y sin fechas que no se puedan cumplir.'],
+        ['No usa datos de terceros', 'Todas las demostraciones se hacen con datos ficticios. El código es propio.'],
+      ],
+    },
+    how: {
+      kicker: 'Cómo se construye',
+      title: 'Con asistentes de IA y con una persona al mando.',
+      body: [
+        'Berceon se desarrolla con ayuda de asistentes de inteligencia artificial que programan, revisan y documentan. Es una forma de trabajar eficaz, y también una responsabilidad: cada cambio se prueba, se revisa y lo aprueba una persona antes de publicarse.',
+        'Esa misma regla se aplica a los productos. La automatización prepara y propone; las decisiones que importan las toma alguien que responde de ellas.',
+      ],
+    },
+    creator: {
+      kicker: 'Perfil',
+      title: 'Antonio Rodríguez Berceruelo',
+      role: 'Creador de Berceon',
+      body: [
+        'Trabajo en operaciones financieras y datos. Mi día a día consiste en entender procesos de negocio, encontrar dónde se pierde tiempo y convertir trabajo manual en herramientas.',
+        'Berceon es el lugar donde construyo esas ideas por mi cuenta, fuera de mi jornada laboral y con mis propios medios: productos pequeños, bien pensados y explicados con honestidad.',
+      ],
+      facts: [
+        ['Ámbito', 'Operaciones financieras, datos y automatización'],
+        ['Herramientas', 'Python, SQL, hojas de cálculo, Power BI, desarrollo asistido por IA'],
+        ['Idiomas de la web', 'Español e inglés; portugués previsto'],
+        ['Ubicación', 'España'],
+      ],
+    },
+    cta: { kicker: 'Contacto', title: '¿Hablamos?', lead: 'Ideas, productos u oportunidades profesionales: escríbeme directamente.', primary: 'Contactar', secondary: ['LinkedIn', LINKEDIN] },
+  },
+
+  /* ---------- Contacto ---------- */
+  contact: {
+    title: 'Contacto',
+    description: 'Contacta con el creador de Berceon por LinkedIn o por correo electrónico. Sin formularios, sin cookies y sin seguimiento.',
+    kicker: 'Contacto',
+    h1: 'Hablemos.',
+    lead: 'Si quieres comentar una idea, un producto o una oportunidad profesional, escríbeme. Al otro lado estoy yo, no un formulario.',
+    items: [
+      ['LinkedIn', 'Antonio Rodríguez Berceruelo', LINKEDIN],
+      ['Correo', EMAIL, `mailto:${EMAIL}?subject=Berceon`],
+      ['GitHub', 'github.com/antonioberce', GITHUB],
+    ],
+    asideTitle: 'Antes de escribir',
+    aside: [
+      ['Qué puedes esperar', 'Una respuesta personal, normalmente en pocos días.'],
+      ['Qué no hay', 'Formularios, boletines ni seguimiento. Esta web no usa cookies ni analítica.'],
+      ['Sobre los productos', 'Ninguno está a la venta ni abierto al público. Puedo explicarte cómo funcionan y en qué punto están.'],
+    ],
+  },
+
+  /* ---------- Legal ---------- */
+  legalPage: {
+    title: 'Aviso legal',
+    description: 'Titularidad, condiciones de uso y propiedad intelectual del sitio web berceon.es.',
+    kicker: 'Legal',
+    h1: 'Aviso legal',
+    updated: 'Última actualización: 16 de diciembre de 2026',
+    sections: [
+      ['Titular del sitio', [
+        'El sitio web berceon.es es un sitio personal cuyo titular es Antonio Rodríguez Berceruelo, persona física residente en España.',
+        `Contacto: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+        '«Berceon» es el nombre de un proyecto personal. No corresponde a una sociedad mercantil constituida ni inscrita.',
+      ]],
+      ['Naturaleza del sitio', [
+        'Este sitio tiene carácter informativo. No ofrece servicios de pago, no permite contratar ni comprar y no dispone de zonas de acceso para el público.',
+        'Los productos descritos indican su estado real (funcional, prototipo o línea futura). La descripción de una línea futura no supone un compromiso de disponibilidad ni de plazos.',
+      ]],
+      ['Propiedad intelectual', [
+        'Los textos, el diseño, los diagramas y el código de este sitio son obra de su titular, salvo que se indique otra cosa. Puedes citarlos con mención de la fuente y enlace a la página original.',
+        'La tipografía Inter se distribuye bajo la licencia SIL Open Font License 1.1.',
+        'Las marcas y los nombres de terceros que puedan mencionarse pertenecen a sus respectivos titulares y se citan solo con fines informativos.',
+      ]],
+      ['Responsabilidad', [
+        'El contenido se ofrece con fines informativos y se procura mantenerlo exacto y actualizado, sin que ello constituya asesoramiento profesional, financiero ni jurídico.',
+        'Los enlaces a sitios de terceros se facilitan como referencia. El titular no responde de su contenido ni de su disponibilidad.',
+      ]],
+      ['Legislación aplicable', [
+        'Este aviso se rige por la legislación española.',
+      ]],
+    ],
+  },
+  privacyPage: {
+    title: 'Privacidad y cookies',
+    description: 'berceon.es no usa cookies ni analítica y no recoge datos mediante formularios. Qué datos técnicos se tratan y cómo ejercer tus derechos.',
+    kicker: 'Legal',
+    h1: 'Privacidad y cookies',
+    updated: 'Última actualización: 16 de diciembre de 2026',
+    sections: [
+      ['En pocas palabras', [
+        'Este sitio no usa cookies, no incluye herramientas de analítica ni de publicidad, no carga recursos de terceros y no tiene formularios. No se elabora ningún perfil de quien lo visita.',
+      ]],
+      ['Responsable', [
+        `Antonio Rodríguez Berceruelo. Contacto: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+      ]],
+      ['Datos técnicos de navegación', [
+        'El sitio se sirve desde un proveedor de alojamiento (Render) y su red de distribución. Como cualquier servidor web, ese proveedor puede registrar datos técnicos de cada petición —dirección IP, fecha y hora, página solicitada y tipo de navegador— para prestar el servicio y protegerlo frente a usos indebidos.',
+        'El titular del sitio no utiliza esos registros para identificar a los visitantes ni los combina con otros datos.',
+      ]],
+      ['Si me escribes', [
+        'Si contactas por correo electrónico o por LinkedIn, tus datos (nombre, dirección y contenido del mensaje) se usarán únicamente para responderte. La base jurídica es tu propia solicitud. No se ceden a terceros ni se usan para enviarte comunicaciones comerciales.',
+        'Los mensajes se conservan el tiempo necesario para atender la conversación. Puedes pedir en cualquier momento que se eliminen.',
+      ]],
+      ['Tus derechos', [
+        'Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección de contacto. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
+      ]],
+      ['Cookies', [
+        'Este sitio no instala cookies propias ni de terceros, ni utiliza almacenamiento local para seguir tu navegación. Por eso no verás un aviso de cookies.',
+        'La tipografía se sirve desde este mismo dominio; no se hacen peticiones a servicios externos de fuentes.',
+      ]],
+    ],
+  },
+
+  /* ---------- Sistema de diseño ---------- */
+  system: {
+    title: 'Sistema de diseño',
+    description: 'Referencia visual del sistema de diseño de Berceon: color, tipografía, espaciado y componentes.',
+    kicker: 'Referencia interna',
+    h1: 'Sistema de diseño',
+    lead: 'La identidad de Berceon en una página: colores, tipografía, espaciado y componentes tal como se usan en esta web y en los productos.',
+    sections: { color: 'Color', type: 'Tipografía', space: 'Espacio y forma', brand: 'Marca y productos', components: 'Componentes', states: 'Estados' },
+    colors: [
+      ['Grafito', '#202A2F', 'Texto principal'], ['Petróleo', '#0E343A', 'Fondos oscuros, botones'], ['Mineral', '#157F83', 'Acento gráfico'],
+      ['Mineral oscuro', '#127275', 'Acento en texto'], ['Agua', '#BFE1DD', 'Acento sobre oscuro'], ['Marfil', '#F1E9DD', 'Fondo alterno'],
+      ['Fondo', '#F7F5F0', 'Fondo general'], ['Blanco', '#FFFFFF', 'Superficies'], ['Gris secundario', '#52666A', 'Texto secundario'],
+    ],
+    typeNote: 'Inter variable, servida desde el propio dominio. Titulares en peso 620 con interletraje negativo; texto en 400.',
+    samples: [['Display', 'Tecnología para trabajar mejor'], ['Título 2', 'Un ecosistema que crece'], ['Título 3', 'Automatizar sin perder el control'], ['Entradilla', 'Herramientas diseñadas para resolver problemas reales de negocio.'], ['Texto', 'Cada producto nace de un proceso real que cuesta tiempo o genera errores.'], ['Nota', 'Representación ilustrativa con datos ficticios.']],
+    spaceNote: 'Escala de 4 px: 4, 8, 12, 16, 24, 32, 48, 64 y 96. Radios de 6, 10, 16 y 24 px. Retícula de 12 columnas con ancho máximo de 1216 px.',
+    primary: 'Acción principal', ghost: 'Acción secundaria', linkLabel: 'Enlace con flecha',
+    fieldLabel: 'Campo de búsqueda', chipsLabel: 'Filtros', tableLabel: 'Tabla',
+    table: { head: ['Línea', 'Qué es', 'Estado'], rows: [['Desk', 'Productividad', 'functional'], ['Docs', 'Documentos', 'prototype'], ['Core', 'Finanzas', 'future']] },
+  },
+
+  notFound: {
+    title: 'Página no encontrada',
+    description: 'La página que buscas no existe o ha cambiado de dirección.',
+    kicker: 'Error 404',
+    h1: 'Esta página no existe.',
+    lead: 'Puede que el enlace esté anticuado o que la dirección tenga un error.',
+    primary: 'Volver al inicio',
+    secondary: 'Ver productos',
+  },
+};
