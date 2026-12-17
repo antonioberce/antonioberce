@@ -236,10 +236,11 @@ export default {
       h1: 'Your work, your calendar and your goals on one desk.',
       lead: 'Desk is a personal workspace that brings together tasks, calendar, notes and goals, and lets AI assistants prepare the work while you decide.',
       cta: ['Ask about Desk', 'contact'],
+      demo: ['Try the demo', 'https://desk-demo.berceon.es/'],
       facts: [
         ['status', 'Functional, in daily use'],
         ['audience', 'Professionals who organise their own work'],
-        ['availability', 'Personal use. Not open to the public'],
+        ['availability', 'Personal use. Public demo with fictitious data'],
         ['origin', 'Built in-house. Formerly “Oficina de Antonio”'],
       ],
       caption: 'Real screenshots of the application in a local test environment, with fictitious data.',

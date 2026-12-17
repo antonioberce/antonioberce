@@ -215,7 +215,7 @@ export function product(c, key) {
       <div class="reveal" style="margin-top:var(--s-6);--d:.05s">${tag(c, key, t.status, t.letter)}</div>
       <h1 class="long reveal" style="--d:.08s">${esc(t.h1)}</h1>
       <p class="lead reveal" style="--d:.12s">${esc(t.lead)}</p>
-      <div class="actions reveal" style="--d:.16s">${btn(t.cta[0], c.routes[t.cta[1]])}</div>
+      <div class="actions reveal" style="--d:.16s">${btn(t.cta[0], c.routes[t.cta[1]])}${t.demo ? btn(t.demo[0], t.demo[1], { ghost: true, out: true }) : ''}</div>
     </div>
     <div class="ph-side reveal" style="--d:.2s">
       <dl class="facts">${t.facts.map(([k, v]) => `<div><dt>${esc(L[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>

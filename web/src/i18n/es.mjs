@@ -236,10 +236,11 @@ export default {
       h1: 'Tu trabajo, tu agenda y tus objetivos en un mismo escritorio.',
       lead: 'Desk es un espacio de trabajo personal que une tareas, calendario, notas y objetivos, y que permite a los asistentes de IA preparar el trabajo mientras tú decides.',
       cta: ['Preguntar por Desk', 'contact'],
+      demo: ['Probar la demo', 'https://desk-demo.berceon.es/'],
       facts: [
         ['status', 'Funcional, en uso diario'],
         ['audience', 'Profesionales que organizan su propio trabajo'],
-        ['availability', 'Uso personal. No está abierto al público'],
+        ['availability', 'Uso personal. Demo pública con datos ficticios'],
         ['origin', 'Desarrollo propio. Antes, «Oficina de Antonio»'],
       ],
       caption: 'Capturas reales de la aplicación en un entorno local de pruebas, con datos ficticios.',
