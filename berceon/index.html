@@ -27,6 +27,14 @@
 <link rel="stylesheet" href="/assets/styles.1c595d860b.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://berceon.es/#web","url":"https://berceon.es/","name":"Berceon","description":"Berceon reúne herramientas de inteligencia financiera, productividad, datos y automatización diseñadas para resolver problemas reales de negocio.","inLanguage":["es","en"],"publisher":{"@id":"https://berceon.es/#creador"}},{"@type":"Person","@id":"https://berceon.es/#creador","name":"Antonio Rodríguez Berceruelo","url":"https://berceon.es/sobre-berceon/","sameAs":["https://www.linkedin.com/in/antonio-rodriguez-berceruelo","https://github.com/antonioberce"]}]}</script>
+<style>
+#flow-preview { display: none; }
+@media (min-width: 1024px) {
+  #flow-preview { display: block; margin-top: 2rem; }
+  #flow-preview summary { cursor: pointer; font-weight: 600; }
+  #flow-preview iframe { width: 100%; height: 80vh; border: 0; margin-top: 1rem; border-radius: 12px; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -253,7 +261,9 @@
         <h3><span class="mono sm" aria-hidden="true">F</span><span>Berceon <span class="w">Flow</span></span></h3>
         <p>Automatización de procesos con pasos, reglas y puntos de control humano.</p>
         <p class="from"><b>Hoy:</b> Tareas programadas y encargos a asistentes en Desk.</p>
-        <span class="pill future">Línea futura</span>
+        <div class="actions">
+          <a class="btn" href="https://flow.berceon.es/" target="_blank" rel="noopener" aria-label="Ver la demo de Berceon Flow en otra pestaña">Ver la demo</a>
+        </div>
       </article>
       <article class="col reveal" style="--d:0.08s">
         <h3><span class="mono sm" aria-hidden="true">I</span><span>Berceon <span class="w">Insights</span></span></h3>
@@ -268,6 +278,19 @@
         <span class="pill future">Línea futura</span>
       </article>
     </div>
+    <details id="flow-preview">
+      <summary>Probar Berceon Flow en esta página</summary>
+    </details>
+    <script>
+      const flowPreview = document.getElementById('flow-preview');
+      flowPreview.addEventListener('toggle', () => {
+        if (!flowPreview.open || !flowPreview.offsetWidth || flowPreview.querySelector('iframe')) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Demo de Berceon Flow';
+        frame.src = 'https://flow.berceon.es/';
+        flowPreview.append(frame);
+      });
+    </script>
   </div>
 </section>
 
