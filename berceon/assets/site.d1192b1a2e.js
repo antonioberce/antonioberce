@@ -94,5 +94,16 @@
     input.addEventListener('input', run);
   }
 
+  // Vista previa opcional de una demo: el marco solo se carga al desplegarla
+  $$('details.demo-preview').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (!d.open || !d.offsetWidth || $('iframe', d)) return;
+      const frame = document.createElement('iframe');
+      frame.title = d.dataset.title;
+      frame.src = d.dataset.frame;
+      d.append(frame);
+    });
+  });
+
   doc.classList.add('ready');
 })();

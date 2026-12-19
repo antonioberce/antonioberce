@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import yaml from 'js-yaml';
 import { marked } from 'marked';
 import { layout } from './src/layout.mjs';
@@ -44,7 +44,7 @@ fs.cpSync(path.join(ROOT, 'static'), OUT, { recursive: true });
 const dict = {};
 for (const l of LANGS) {
   const f = path.join(ROOT, `src/i18n/${l}.mjs`);
-  if (fs.existsSync(f)) dict[l] = (await import(f)).default;
+  if (fs.existsSync(f)) dict[l] = (await import(pathToFileURL(f).href)).default;
 }
 const langs = Object.keys(dict);
 

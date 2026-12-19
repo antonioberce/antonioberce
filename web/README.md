@@ -49,7 +49,7 @@ Las referencias `[1]`, `[2]` del texto enlazan con la lista de fuentes. **Para p
 
 - Sin cookies, sin analítica y sin recursos de terceros (la tipografía se sirve desde el propio dominio).
 - Tres estados de producto y solo tres: Funcional, Prototipo, Línea futura.
-- Ningún enlace a demostraciones históricas ni datos que no sean ficticios.
+- Las únicas demostraciones enlazadas son las públicas (`core.berceon.es`, `flow.berceon.es`), que solo contienen datos ficticios. El estado de cada línea y las URL de las demos están en `src/components.mjs` (`STATUS`, `DEMOS`).
 - Objetivos medidos en cada cambio: Lighthouse ≥ 95, sin incidencias de axe, sin desbordamiento horizontal a 390, 768 y 1440 px.
 
 ## Demo de Berceon Desk (`desk-demo/`)

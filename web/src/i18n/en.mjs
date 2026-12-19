@@ -13,7 +13,13 @@ export default {
   menuLabel: 'Menu',
   switchLabel: 'Leer esta página en español',
   allProducts: 'View all products',
-  futureTitle: 'Future lines',
+  futureTitle: 'More lines',
+  demo: {
+    cta: 'View the demo',
+    aria: 'View the Berceon {p} demo (opens in a new tab)',
+    flowPreview: 'Try Berceon Flow on this page',
+    flowFrame: 'Berceon Flow demo',
+  },
   links: { linkedin: LINKEDIN, github: GITHUB, email: EMAIL },
 
   routes: {
@@ -37,9 +43,9 @@ export default {
 
   products: {
     desk: { name: 'Desk', short: 'Productivity and intelligent organisation.' },
-    core: { name: 'Core', short: 'Financial control, automation and intelligence.' },
+    core: { name: 'Core', short: 'Dashboards for financial operations.' },
     docs: { name: 'Docs', short: 'Document intelligence with human review.' },
-    flow: { name: 'Flow', short: 'Process automation.' },
+    flow: { name: 'Flow', short: 'Procedures and process maps.' },
     insights: { name: 'Insights', short: 'Analytics and data.' },
     labs: { name: 'Labs', short: 'Research and experimentation.' },
     journal: { name: 'Journal', short: 'Articles, analysis and ideas.' },
@@ -64,10 +70,10 @@ export default {
         ['Prepare the product meeting', '12:00', false],
         ['Review the assistant’s draft', '16:30', false],
       ],
-      flow: ['Banks', 'Matching', 'Cash'],
-      coreNote: 'Architecture in design.',
+      flow: ['Bank', 'Reconciliation', 'Balance'],
+      coreNote: 'Demo with fictitious data.',
       doc: [['Date', '14/01/2027'], ['Total', '€1,284.60'], ['Due', '13/02/2027']],
-      rail: [['Flow', 'Automation'], ['Insights', 'Data'], ['Labs', 'Research'], ['Journal', 'Ideas', true]],
+      rail: [['Flow', 'Procedures'], ['Insights', 'Data'], ['Labs', 'Research'], ['Journal', 'Ideas', true]],
     },
     desk: {
       aria: 'Illustrative representation of Berceon Desk with fictitious data: a view of the day with priorities, working blocks and a goal.',
@@ -91,12 +97,10 @@ export default {
       goalSteps: '4 of 7 steps',
     },
     core: {
-      aria: 'Conceptual diagram of the planned Berceon Core architecture, in four layers: sources, data core, modules and oversight.',
+      aria: 'Illustrative outline of Berceon Core: its six dashboards and the two environments it runs in, daily use and the public demo with fictitious data.',
       layers: [
-        { title: 'Sources', nodes: [['Banks', 'Open Banking', 'dash'], ['Accounting', 'ERP', 'dash'], ['Files', 'CSV · PDF', 'dash']] },
-        { title: 'Data core', nodes: [['Entities', '', 's'], ['Accounts', '', 's'], ['Transactions', '', 's'], ['Invoices', '', 's']] },
-        { title: 'Modules', nodes: [['Banking'], ['Reconciliation', '', 'k'], ['Receivables'], ['Payments'], ['Cash flow'], ['Invoicing'], ['Risk'], ['Reporting']] },
-        { title: 'Oversight', nodes: [['Explainable rules', '', 's'], ['Human review', '', 's'], ['Audit trail', '', 's'], ['Assistant', '', 's']] },
+        { title: 'Dashboards', nodes: [['Outstanding balance'], ['Unpaid items'], ['Reconciliation', '', 'k'], ['Risk'], ['Bank'], ['Customers']] },
+        { title: 'Environments', nodes: [['Daily use', 'Real environment', 's'], ['Public demo', 'Fictitious data', 's']] },
       ],
     },
     docs: {
@@ -129,21 +133,21 @@ export default {
       title: 'Seven lines of work and one shared view of technology.',
       lead: 'Each line starts from a specific problem and shares the same principles as the rest: clear data, automation under control and decisions overseen by people.',
       rows: [
-        ['desk', 'Desk', 'Productivity and intelligent organisation: tasks, calendar, goals and AI assistants in a single workspace.', 'functional'],
-        ['core', 'Core', 'Financial control, automation and intelligence: banks, reconciliation, receivables, payments and treasury on a modular platform.', 'future'],
-        ['docs', 'Docs', 'Document intelligence: reading, extracting and generating documents with human review.', 'prototype'],
-        [null, 'Flow', 'Process automation with steps, rules and checkpoints.', 'future'],
-        [null, 'Insights', 'Analytics and data to understand what is happening and decide better.', 'future'],
-        [null, 'Labs', 'Research and experimentation, with a method and published results.', 'future'],
+        ['desk', 'Desk', 'Productivity and intelligent organisation: tasks, calendar, goals and AI assistants in a single workspace.'],
+        ['core', 'Core', 'Dashboards for financial operations: outstanding balance, unpaid items, bank reconciliation, risk, bank and customers.'],
+        ['docs', 'Docs', 'Document intelligence: reading, extracting and generating documents with human review.'],
+        [null, 'Flow', 'A repository of company procedures: step-by-step procedures and process maps.'],
+        [null, 'Insights', 'Analytics and data to understand what is happening and decide better.'],
+        [null, 'Labs', 'Research and experimentation, with a method and published results.'],
         ['journal', 'Journal', 'Articles, analysis and ideas on business, finance and technology.', 'editorial'],
       ],
     },
     core: {
-      title: 'A modular financial platform, designed from scratch.',
-      lead: 'Core will bring banks, reconciliation, receivables, payments and cash forecasting together in modules that share a single data model. Today it is an architecture in design: there is no product available and no committed dates.',
-      ticks: ['Independent modules on a common data core.', 'Explainable rules and human review for every sensitive decision.', 'Developed with synthetic data and simulated bank connectors.'],
-      cta: 'See the architecture',
-      caption: 'Conceptual diagram of the planned architecture. It does not represent an available product.',
+      title: 'Dashboards for day-to-day financial operations.',
+      lead: 'Core is a platform of dashboards for financial operations: outstanding balance, unpaid items, bank reconciliation, risk, bank and customers. It is used daily in a real environment and has a public demo that contains only fictitious data.',
+      ticks: ['Six dashboards on the same operations.', 'In daily use in a real environment.', 'Public demo with fictitious data only.'],
+      cta: 'Discover Core',
+      caption: 'Illustrative outline, not a screenshot. The public demo contains only fictitious data.',
     },
     desk: {
       title: 'Your work, your calendar and your goals on one desk.',
@@ -160,11 +164,11 @@ export default {
       caption: 'Outline of how it works, using a fictitious document.',
     },
     future: {
-      kicker: 'Future lines',
-      title: 'What comes next.',
-      lead: 'Three lines that exist today as capabilities within Desk. They will become products in their own right once they work on their own; until then, no dates and no promises.',
+      kicker: 'More lines',
+      title: 'The rest of the ecosystem.',
+      lead: 'Flow is already a prototype with a public demo. Insights and Labs are, for now, directions of work that exist today as capabilities within Desk: no dates and no promises.',
       items: [
-        ['Flow', 'Process automation with steps, rules and human checkpoints.', 'Scheduled tasks and assignments to assistants in Desk.'],
+        ['Flow', 'A repository of company procedures: step-by-step procedures and process maps.', 'A prototype with a public demo of made-up data; changes are saved in your browser.'],
         ['Insights', 'Analytics that turn day-to-day activity into useful information.', 'Summaries and metrics within Desk.'],
         ['Labs', 'Research and experimentation with a measurement protocol.', 'Internal notes; results will be published in the Journal.'],
       ],
@@ -177,7 +181,7 @@ export default {
         ['The problem before the technology', 'Each product starts from a real process that costs time or causes errors. No problem, no product.'],
         ['Automate without losing control', 'The machine prepares, proposes and checks. The decisions that matter go through a person and leave a record.'],
         ['Only what has been measured', 'No invented metrics. Each result states whether it is measured, estimated or a hypothesis.'],
-        ['Independence and fictitious data', 'Original code, synthetic data in every demonstration and no third-party information.'],
+        ['Fictitious data in every demonstration', 'Synthetic data in every demonstration and no third-party information.'],
       ],
     },
     journal: {
@@ -208,7 +212,7 @@ export default {
   /* ---------- Products (index) ---------- */
   productsPage: {
     title: 'Products',
-    description: 'The Berceon ecosystem: Desk, Core and Docs, and the future lines Flow, Insights and Labs. Each product states its actual status.',
+    description: 'The Berceon ecosystem: Desk, Core, Docs and Flow, and the future lines Insights and Labs. Each product states its actual status.',
     kicker: 'Products',
     h1: 'An ecosystem that grows one product at a time.',
     lead: 'Berceon is built piece by piece. Some pieces work today, others are being tested and others are, for now, a direction of work. This page makes clear which is which.',
@@ -226,12 +230,11 @@ export default {
     labels: {
       status: 'Status', audience: 'Who it is for', availability: 'Availability', origin: 'Origin',
       problem: 'The problem', today: 'What it does today', vision: 'Where it is heading', related: 'In the ecosystem',
-      now: 'Now', next: 'Next', later: 'Later', modules: 'Planned modules', principles: 'Design principles',
+      now: 'Now', next: 'Next', later: 'Later', modules: 'Dashboards', principles: 'Design principles',
     },
     desk: {
       title: 'Berceon Desk',
       description: 'Berceon Desk is a personal workspace that brings together tasks, calendar, notes and goals, with AI assistants that propose and a person who decides.',
-      status: 'functional',
       letter: 'D',
       h1: 'Your work, your calendar and your goals on one desk.',
       lead: 'Desk is a personal workspace that brings together tasks, calendar, notes and goals, and lets AI assistants prepare the work while you decide.',
@@ -274,75 +277,59 @@ export default {
       ],
       related: [
         ['Docs', 'Desk’s PDF deliverables and document reading are the origin of Berceon Docs.'],
-        ['Flow', 'Scheduled tasks and assignments to assistants are the basis of the future automation line.'],
+        ['Flow', 'Flow brings together step-by-step procedures and process maps; today it is a prototype with a public demo.'],
         ['Insights', 'Activity summaries and metrics point towards the analytics line.'],
       ],
       ctaBlock: { kicker: 'Berceon Desk', title: 'Would you like to know how it works?', lead: 'Desk is not open to the public, but I can show you how it is built and what I have learnt from using it.', primary: 'Get in touch' },
     },
     core: {
       title: 'Berceon Core',
-      description: 'Berceon Core is a modular platform for financial control, automation and intelligence. Today it is an architecture in design, with no product available.',
-      status: 'future',
+      description: 'Berceon Core is a platform of dashboards for financial operations, in daily use in a real environment, with a public demo of fictitious data.',
       letter: 'C',
-      h1: 'Financial control, automation and intelligence on a modular platform.',
-      lead: 'Core will bring banks, reconciliation, receivables, payments and cash forecasting together in modules that share a single data model. Today it is an architecture in design.',
+      h1: 'Dashboards for financial operations, in daily use.',
+      lead: 'Core is a platform of dashboards for financial operations: outstanding balance, unpaid items, bank reconciliation, risk, bank and customers. It is used daily in a real environment, and its public demo contains only fictitious data.',
       cta: ['Talk about Core', 'contact'],
       facts: [
-        ['status', 'Future line, at the design stage'],
+        ['status', 'Prototype, in daily use in a real environment'],
         ['audience', 'Finance and operations teams'],
-        ['availability', 'No product or demonstration available'],
-        ['origin', 'New, independent design, with synthetic data'],
+        ['availability', 'Public demo with fictitious data at core.berceon.es'],
       ],
-      caption: 'Conceptual diagram of the planned architecture. It does not represent an available product, nor is it a screenshot.',
+      caption: 'Illustrative outline, not a screenshot. The public demo contains only fictitious data.',
       problem: {
         title: 'Financial operations live between banks, spreadsheets and systems that do not talk to each other.',
         body: [
-          'Knowing how much is in each account, which receipts have arrived, which invoices remain outstanding and how much cash there will be in a month’s time means cross-checking statements, listings and emails by hand.',
-          'That work is repetitive and error-prone, and yet it drives important decisions. Automating it takes more than speed: it takes knowing why the system did each thing.',
+          'Knowing how much is in each account, which receipts have arrived, which invoices remain outstanding and how much risk is building up with each customer means cross-checking statements, listings and emails by hand.',
+          'That work is repetitive and error-prone, and yet it drives important decisions. Having it in view on clear dashboards is the first step towards doing it well.',
         ],
       },
-      modulesLead: 'Thirteen modules on a common data core. They are designed to work separately and will be built one at a time, starting with reconciliation.',
+      modulesLead: 'Six dashboards. In the public demo, all of them are shown with fictitious data.',
       modules: [
-        ['Overview', 'Overall position: balances, outstanding items and alerts in a single view.'],
-        ['Banking', 'Accounts and transactions from every bank, normalised.'],
-        ['Reconciliation', 'Matching of transactions and invoices using explainable rules.'],
-        ['Receivables', 'Tracking of what is due to be collected and what is overdue.'],
-        ['Payments', 'Scheduling and preparation of supplier payments.'],
-        ['Cash flow', 'Cash forecasting based on actual data and scenarios.'],
-        ['Invoicing', 'Invoices issued and received as the source for the other modules.'],
-        ['Risk', 'Exposure and concentration by customer and by debtor.'],
-        ['Entities', 'Several companies and their relationships in one environment.'],
-        ['Reporting', 'Periodic reports and exports.'],
-        ['Open Banking', 'Connection to banks through regulated providers.'],
-        ['Accounting integrations', 'Data exchange with accounting software and ERP systems.'],
-        ['AI Assistant', 'Natural-language queries on the data, with references to their source.'],
-      ],
-      principles: [
-        ['Explainable', 'Each match or proposal states the rule and the data that justify it.'],
-        ['Supervised', 'The system proposes; sensitive decisions are confirmed by a person and recorded.'],
-        ['Modular', 'Each module can be adopted separately. None requires the rest to be implemented.'],
-        ['Independent', 'Original design and code, created from scratch for Berceon, with synthetic data and simulated bank connectors during development.'],
+        ['Outstanding balance', 'What is pending collection at any given time.'],
+        ['Unpaid items', 'Tracking of what is overdue and not collected.'],
+        ['Bank reconciliation', 'Matching of bank transactions against operations.'],
+        ['Risk', 'Risk exposure and concentration.'],
+        ['Bank', 'Bank accounts and transactions.'],
+        ['Customers', 'The position of each customer in a single view.'],
       ],
       audience: {
         title: 'For finance and operations teams.',
-        body: 'Core is being designed with treasury, administration and operations managers in mind, at companies that work with several banks and a significant volume of receipts and payments. It has not yet been validated with users.',
+        body: 'Core is intended for those who follow collections, unpaid items, risk and bank reconciliation every day. Today it is used daily in a real environment; the public demo lets you see it with fictitious data.',
       },
       roadmap: [
-        ['Now', 'Architecture and data model in design. There is no published code and no product.'],
-        ['Next', 'A public architecture document and a prototype of the reconciliation module with synthetic data.'],
-        ['Later', 'The remaining modules, one at a time. No committed dates.'],
+        ['Now', 'An application in daily use in a real environment, and a public demo with fictitious data.'],
+        ['Next', 'Keep refining the dashboards with what daily use teaches.'],
+        ['Later', 'No committed dates: whatever changes will be reported here.'],
       ],
       related: [
-        ['Docs', 'Reading invoices and supporting documents will feed the invoicing and reconciliation modules.'],
-        ['Insights', 'Core’s analytics will share principles and components with the data line.'],
+        ['Flow', 'Flow brings together step-by-step procedures and process maps; it is also a prototype with a public demo.'],
+        ['Docs', 'Reading invoices and supporting documents could feed the financial dashboards later on.'],
         ['Journal', 'Design decisions will be explained in articles, starting with bank reconciliation.'],
       ],
-      ctaBlock: { kicker: 'Berceon Core', title: 'Do you work in finance or operations?', lead: 'Core is in design, and I would like to test it against the experience of people who deal with these processes every day. If you would like to share your view, write to me.', primary: 'Get in touch' },
+      ctaBlock: { kicker: 'Berceon Core', title: 'Do you work in finance or operations?', lead: 'You can try the demo, which contains only fictitious data, and tell me what you think. I value the view of people who deal with these processes every day.', primary: 'Get in touch' },
     },
     docs: {
       title: 'Berceon Docs',
       description: 'Berceon Docs is Berceon’s document intelligence line: document reading, data extraction with human review and document generation.',
-      status: 'prototype',
       letter: 'D',
       h1: 'Documents that are read, checked and understood.',
       lead: 'Docs groups Berceon’s document intelligence components: reading photographs and PDFs, extracting their data while flagging what a person should review, and generating documents ready to share.',
@@ -377,7 +364,7 @@ export default {
       ],
       related: [
         ['Desk', 'Docs grew out of Desk’s document features and will continue to integrate with it.'],
-        ['Core', 'Reading invoices and supporting documents will be the input to the financial modules.'],
+        ['Core', 'Reading invoices and supporting documents could feed the financial dashboards later on.'],
         ['Labs', 'Accuracy measurements will follow the Labs protocol and be published in the Journal.'],
       ],
       ctaBlock: { kicker: 'Berceon Docs', title: 'Is your process full of documents?', lead: 'Tell me what it looks like. It helps me decide what Docs should solve first.', primary: 'Get in touch' },
@@ -494,9 +481,9 @@ export default {
       title: 'Calling things by their name.',
       items: [
         ['Not an incorporated company', 'Berceon is a personal project. There is no company, no customers, no employees and no revenue.'],
-        ['It sells nothing', 'No product is on sale or open to the public. When one is, it will be stated here.'],
+        ['It sells nothing', 'No product is on sale. The public demos contain only fictitious data.'],
         ['It does not promise what does not exist', 'Products are described with one of three statuses — functional, prototype or future line — and without dates that cannot be met.'],
-        ['It does not use third-party data', 'All demonstrations use fictitious data. The code is original.'],
+        ['It does not use third-party data', 'All demonstrations use fictitious data.'],
       ],
     },
     how: {
@@ -541,7 +528,7 @@ export default {
     aside: [
       ['What to expect', 'A personal reply, usually within a few days.'],
       ['What you will not find', 'Forms, newsletters or tracking. This website uses neither cookies nor analytics.'],
-      ['About the products', 'None is on sale or open to the public. I can explain how they work and what stage they are at.'],
+      ['About the products', 'None is on sale. I can explain how they work and what stage they are at.'],
     ],
   },
 
@@ -551,7 +538,7 @@ export default {
     description: 'Ownership, terms of use and intellectual property of the berceon.es website.',
     kicker: 'Legal',
     h1: 'Legal notice',
-    updated: 'Last updated: 16 December 2026',
+    updated: 'Last updated: 19 December 2026',
     sections: [
       ['Site owner', [
         'The website berceon.es is a personal site owned by Antonio Rodríguez Berceruelo, a natural person resident in Spain.',
@@ -559,7 +546,7 @@ export default {
         '“Berceon” is the name of a personal project. It does not correspond to an incorporated or registered company.',
       ]],
       ['Nature of the site', [
-        'This site is for information purposes. It offers no paid services, does not allow contracts or purchases to be made and has no access areas for the public.',
+        'This site (berceon.es) is for information purposes. It offers no paid services and does not allow contracts or purchases to be made. Its only interactive areas are the product demos, published on their own subdomains (core.berceon.es and flow.berceon.es), which contain only fictitious data.',
         'The products described state their actual status (functional, prototype or future line). The description of a future line does not constitute a commitment as to availability or timescales.',
       ]],
       ['Intellectual property', [
@@ -581,10 +568,11 @@ export default {
     description: 'berceon.es uses no cookies or analytics and collects no data through forms. Which technical data is processed and how to exercise your rights.',
     kicker: 'Legal',
     h1: 'Privacy and cookies',
-    updated: 'Last updated: 16 December 2026',
+    updated: 'Last updated: 19 December 2026',
     sections: [
       ['In brief', [
         'This site uses no cookies, includes no analytics or advertising tools, loads no third-party resources and has no forms. No profile of its visitors is built.',
+        'The demos (core.berceon.es and flow.berceon.es) save your preferences and the changes you make in your browser’s local storage. They do not send that data to any server, use no tracking cookies and contain only fictitious data.',
       ]],
       ['Data controller', [
         `Antonio Rodríguez Berceruelo. Contact: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
@@ -600,8 +588,14 @@ export default {
       ['Your rights', [
         'You may exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to the contact address. If you consider that your request has not been dealt with properly, you may lodge a complaint with the Spanish Data Protection Agency (aepd.es).',
       ]],
+      ['Product demos', [
+        'The demos of Berceon Core (core.berceon.es) and Berceon Flow (flow.berceon.es) are published on their own subdomains and contain only fictitious data.',
+        'To work, they save your preferences and the changes you make in them in your browser’s local storage. That data is not sent to any server, and you can delete it at any time from your browser settings.',
+        'The demos use no tracking cookies, analytics or advertising. As on this site, the hosting provider may log the technical data of each request.',
+      ]],
       ['Cookies', [
         'This site sets no first-party or third-party cookies and does not use local storage to track your browsing. That is why you will not see a cookie banner.',
+        'The demos use the browser’s local storage only for what is described under “Product demos”, never to track your browsing, and they use no tracking cookies.',
         'The typeface is served from this same domain; no requests are made to external font services.',
       ]],
     ],
@@ -625,7 +619,7 @@ export default {
     spaceNote: '4 px scale: 4, 8, 12, 16, 24, 32, 48, 64 and 96. Radii of 6, 10, 16 and 24 px. 12-column grid with a maximum width of 1216 px.',
     primary: 'Primary action', ghost: 'Secondary action', linkLabel: 'Link with arrow',
     fieldLabel: 'Search field', chipsLabel: 'Filters', tableLabel: 'Table',
-    table: { head: ['Line', 'What it is', 'Status'], rows: [['Desk', 'Productivity', 'functional'], ['Docs', 'Documents', 'prototype'], ['Core', 'Finance', 'future']] },
+    table: { head: ['Line', 'What it is', 'Status'], rows: [['Desk', 'Productivity', 'functional'], ['Core', 'Finance', 'prototype'], ['Insights', 'Data', 'future']] },
   },
 
   notFound: {

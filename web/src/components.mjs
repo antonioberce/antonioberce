@@ -13,6 +13,10 @@ export const wordmark = ({ href, product, label, tag = 'a' } = {}) => {
     : `<${tag === 'a' ? 'span' : tag} class="wordmark">${inner}</${tag === 'a' ? 'span' : tag}>`;
 };
 
+// Estado de cada línea (única fuente) y demos públicas (solo datos ficticios).
+export const STATUS = { desk: 'functional', core: 'prototype', docs: 'prototype', flow: 'prototype', insights: 'future', labs: 'future' };
+export const DEMOS = { core: 'https://core.berceon.es/', flow: 'https://flow.berceon.es/' };
+
 export const mono = (letter, size = '') => `<span class="mono ${size}" aria-hidden="true">${esc(letter)}</span>`;
 
 export const pill = (status, c) => `<span class="pill ${status}">${esc(c.status[status])}</span>`;
@@ -24,6 +28,8 @@ export const searchIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentC
 
 export const btn = (label, href, { ghost = false, out = false } = {}) =>
   `<a class="btn${ghost ? ' ghost' : ''}" href="${href}"${out ? ' rel="noopener"' : ''}>${esc(label)}${ghost ? '' : arrow}</a>`;
+export const demoBtn = (c, key, { ghost = false } = {}) =>
+  `<a class="btn${ghost ? ' ghost' : ''}" href="${DEMOS[key]}" target="_blank" rel="noopener" aria-label="${esc(c.demo.aria.replace('{p}', c.products[key].name))}">${esc(c.demo.cta)}${ghost ? '' : arrow}</a>`;
 export const link = (label, href, { out = false } = {}) =>
   `<a class="link" href="${href}"${out ? ' rel="noopener"' : ''}>${esc(label)}${out ? arrowOut : arrow}</a>`;
 
@@ -63,16 +69,16 @@ export const ecosystem = (c, v) => `
   </div>
   <div class="eco-main">
     <a class="eco-tile wide" href="${c.routes.desk}">
-      <header><strong>${mono('D', 'sm')}Berceon Desk</strong>${pill('functional', c)}</header>
+      <header><strong>${mono('D', 'sm')}Berceon Desk</strong>${pill(STATUS.desk, c)}</header>
       ${miniTasks(v)}
     </a>
     <a class="eco-tile" href="${c.routes.core}">
-      <header><strong>${mono('C', 'sm')}Core</strong>${pill('future', c)}</header>
+      <header><strong>${mono('C', 'sm')}Core</strong>${pill(STATUS.core, c)}</header>
       ${miniFlow(v)}
       <p>${esc(v.coreNote)}</p>
     </a>
     <a class="eco-tile" href="${c.routes.docs}">
-      <header><strong>${mono('D', 'sm')}Docs</strong>${pill('prototype', c)}</header>
+      <header><strong>${mono('D', 'sm')}Docs</strong>${pill(STATUS.docs, c)}</header>
       ${miniDoc(v)}
     </a>
   </div>

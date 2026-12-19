@@ -18,7 +18,7 @@
 | Línea | Qué es | Estado |
 | --- | --- | --- |
 | **[Berceon Desk](https://berceon.es/productos/desk/)** | Productividad y organización inteligente | Funcional (uso personal) |
-| **[Berceon Core](https://berceon.es/productos/core/)** | Control, automatización e inteligencia financiera | Línea futura, en diseño |
+| **[Berceon Core](https://berceon.es/productos/core/)** | Paneles para operaciones financieras | Prototipo, con [demo pública](https://core.berceon.es/) de datos ficticios |
 | **[Berceon Docs](https://berceon.es/productos/docs/)** | Inteligencia documental | Prototipo |
 | **[Berceon Journal](https://berceon.es/journal/)** | Artículos, análisis e ideas | Editorial |
 
