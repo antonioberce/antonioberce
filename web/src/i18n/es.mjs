@@ -13,7 +13,13 @@ export default {
   menuLabel: 'Menú',
   switchLabel: 'Read this page in English',
   allProducts: 'Ver todos los productos',
-  futureTitle: 'Líneas futuras',
+  futureTitle: 'Más líneas',
+  demo: {
+    cta: 'Ver la demo',
+    aria: 'Ver la demo de Berceon {p} (se abre en otra pestaña)',
+    flowPreview: 'Probar Berceon Flow en esta página',
+    flowFrame: 'Demo de Berceon Flow',
+  },
   links: { linkedin: LINKEDIN, github: GITHUB, email: EMAIL },
 
   routes: {
@@ -37,9 +43,9 @@ export default {
 
   products: {
     desk: { name: 'Desk', short: 'Productividad y organización inteligente.' },
-    core: { name: 'Core', short: 'Control, automatización e inteligencia financiera.' },
+    core: { name: 'Core', short: 'Paneles para operaciones financieras.' },
     docs: { name: 'Docs', short: 'Inteligencia documental con revisión humana.' },
-    flow: { name: 'Flow', short: 'Automatización de procesos.' },
+    flow: { name: 'Flow', short: 'Procedimientos y mapas de proceso.' },
     insights: { name: 'Insights', short: 'Analítica y datos.' },
     labs: { name: 'Labs', short: 'Investigación y experimentación.' },
     journal: { name: 'Journal', short: 'Artículos, análisis e ideas.' },
@@ -64,10 +70,10 @@ export default {
         ['Preparar la reunión de producto', '12:00', false],
         ['Revisar el borrador del asistente', '16:30', false],
       ],
-      flow: ['Bancos', 'Conciliación', 'Tesorería'],
-      coreNote: 'Arquitectura en diseño.',
+      flow: ['Banco', 'Conciliación', 'Saldo vivo'],
+      coreNote: 'Demo con datos ficticios.',
       doc: [['Fecha', '14/01/2027'], ['Total', '1.284,60 €'], ['Vence', '13/02/2027']],
-      rail: [['Flow', 'Automatización'], ['Insights', 'Datos'], ['Labs', 'Investigación'], ['Journal', 'Ideas', true]],
+      rail: [['Flow', 'Procedimientos'], ['Insights', 'Datos'], ['Labs', 'Investigación'], ['Journal', 'Ideas', true]],
     },
     desk: {
       aria: 'Representación ilustrativa de Berceon Desk con datos ficticios: vista del día con prioridades, bloques de jornada y un objetivo.',
@@ -91,12 +97,10 @@ export default {
       goalSteps: '4 de 7 pasos',
     },
     core: {
-      aria: 'Diagrama conceptual de la arquitectura prevista de Berceon Core, en cuatro capas: fuentes, núcleo de datos, módulos y supervisión.',
+      aria: 'Esquema ilustrativo de Berceon Core: sus seis paneles y los dos entornos en los que funciona, el de uso diario y la demo pública con datos ficticios.',
       layers: [
-        { title: 'Fuentes', nodes: [['Bancos', 'Open Banking', 'dash'], ['Contabilidad', 'ERP', 'dash'], ['Ficheros', 'CSV · PDF', 'dash']] },
-        { title: 'Núcleo de datos', nodes: [['Empresas', '', 's'], ['Cuentas', '', 's'], ['Movimientos', '', 's'], ['Facturas', '', 's']] },
-        { title: 'Módulos', nodes: [['Banking'], ['Conciliación', '', 'k'], ['Cobros'], ['Pagos'], ['Cash flow'], ['Facturación'], ['Risk'], ['Reporting']] },
-        { title: 'Supervisión', nodes: [['Reglas explicables', '', 's'], ['Revisión humana', '', 's'], ['Registro de auditoría', '', 's'], ['Asistente', '', 's']] },
+        { title: 'Paneles', nodes: [['Saldo vivo'], ['Impagados'], ['Conciliación', '', 'k'], ['Riesgo'], ['Banco'], ['Clientes']] },
+        { title: 'Entornos', nodes: [['Uso diario', 'Entorno real', 's'], ['Demo pública', 'Datos ficticios', 's']] },
       ],
     },
     docs: {
@@ -129,21 +133,21 @@ export default {
       title: 'Siete líneas de trabajo y una misma forma de entender la tecnología.',
       lead: 'Cada línea parte de un problema concreto y comparte criterio con las demás: datos claros, automatización con control y decisiones supervisadas por personas.',
       rows: [
-        ['desk', 'Desk', 'Productividad y organización inteligente: tareas, agenda, objetivos y asistentes de IA en un único espacio de trabajo.', 'functional'],
-        ['core', 'Core', 'Control, automatización e inteligencia financiera: bancos, conciliación, cobros, pagos y tesorería en una plataforma modular.', 'future'],
-        ['docs', 'Docs', 'Inteligencia documental: leer, extraer y generar documentos con revisión humana.', 'prototype'],
-        [null, 'Flow', 'Automatización de procesos con pasos, reglas y puntos de control.', 'future'],
-        [null, 'Insights', 'Analítica y datos para entender qué ocurre y decidir mejor.', 'future'],
-        [null, 'Labs', 'Investigación y experimentación con método y resultados publicados.', 'future'],
+        ['desk', 'Desk', 'Productividad y organización inteligente: tareas, agenda, objetivos y asistentes de IA en un único espacio de trabajo.'],
+        ['core', 'Core', 'Paneles para operaciones financieras: saldo vivo, impagados, conciliación bancaria, riesgo, banco y clientes.'],
+        ['docs', 'Docs', 'Inteligencia documental: leer, extraer y generar documentos con revisión humana.'],
+        [null, 'Flow', 'Repositorio de procedimientos de empresa: procedimientos paso a paso y mapas de proceso.'],
+        [null, 'Insights', 'Analítica y datos para entender qué ocurre y decidir mejor.'],
+        [null, 'Labs', 'Investigación y experimentación con método y resultados publicados.'],
         ['journal', 'Journal', 'Artículos, análisis e ideas sobre negocio, finanzas y tecnología.', 'editorial'],
       ],
     },
     core: {
-      title: 'Una plataforma financiera modular, diseñada desde cero.',
-      lead: 'Core reunirá bancos, conciliación, cobros, pagos y previsión de tesorería en módulos que comparten un mismo modelo de datos. Hoy es una arquitectura en diseño: no hay producto disponible ni fechas comprometidas.',
-      ticks: ['Módulos independientes sobre un núcleo de datos común.', 'Reglas explicables y revisión humana en cada decisión sensible.', 'Desarrollo con datos sintéticos y conectores bancarios simulados.'],
-      cta: 'Ver la arquitectura',
-      caption: 'Diagrama conceptual de la arquitectura prevista. No representa un producto disponible.',
+      title: 'Paneles para las operaciones financieras del día a día.',
+      lead: 'Core es una plataforma de paneles para operaciones financieras: saldo vivo, impagados, conciliación bancaria, riesgo, banco y clientes. Se usa a diario en un entorno real y tiene una demo pública que solo contiene datos ficticios.',
+      ticks: ['Seis paneles sobre una misma operativa.', 'En uso diario en un entorno real.', 'Demo pública solo con datos ficticios.'],
+      cta: 'Conocer Core',
+      caption: 'Esquema ilustrativo, no una captura. La demo pública solo contiene datos ficticios.',
     },
     desk: {
       title: 'Tu trabajo, tu agenda y tus objetivos en un mismo escritorio.',
@@ -160,11 +164,11 @@ export default {
       caption: 'Esquema de funcionamiento con un documento ficticio.',
     },
     future: {
-      kicker: 'Líneas futuras',
-      title: 'Lo que viene después.',
-      lead: 'Tres líneas que hoy existen como capacidades dentro de Desk. Tendrán producto propio cuando funcionen por sí solas; hasta entonces, sin fechas ni promesas.',
+      kicker: 'Más líneas',
+      title: 'El resto del ecosistema.',
+      lead: 'Flow ya es un prototipo con demo pública. Insights y Labs son, de momento, direcciones de trabajo que hoy existen como capacidades dentro de Desk: sin fechas ni promesas.',
       items: [
-        ['Flow', 'Automatización de procesos con pasos, reglas y puntos de control humano.', 'Tareas programadas y encargos a asistentes en Desk.'],
+        ['Flow', 'Repositorio de procedimientos de empresa: procedimientos paso a paso y mapas de proceso.', 'Prototipo con demo pública de datos inventados; los cambios se guardan en tu navegador.'],
         ['Insights', 'Analítica para convertir la actividad diaria en información útil.', 'Resúmenes y métricas dentro de Desk.'],
         ['Labs', 'Investigación y experimentación con un protocolo de medición.', 'Notas internas; los resultados se publicarán en el Journal.'],
       ],
@@ -177,7 +181,7 @@ export default {
         ['El problema, antes que la tecnología', 'Cada producto nace de un proceso real que cuesta tiempo o genera errores. Si no hay problema, no hay producto.'],
         ['Automatizar sin perder el control', 'La máquina prepara, propone y comprueba. Las decisiones que importan pasan por una persona y dejan rastro.'],
         ['Solo lo que se ha medido', 'Sin métricas inventadas. Cada resultado indica si está medido, estimado o es una hipótesis.'],
-        ['Independencia y datos ficticios', 'Código propio, datos sintéticos en cada demostración y ninguna información de terceros.'],
+        ['Datos ficticios en cada demostración', 'Datos sintéticos en cada demostración y ninguna información de terceros.'],
       ],
     },
     journal: {
@@ -208,7 +212,7 @@ export default {
   /* ---------- Productos (índice) ---------- */
   productsPage: {
     title: 'Productos',
-    description: 'El ecosistema Berceon: Desk, Core y Docs, y las líneas futuras Flow, Insights y Labs. Cada producto indica su estado real.',
+    description: 'El ecosistema Berceon: Desk, Core, Docs y Flow, y las líneas futuras Insights y Labs. Cada producto indica su estado real.',
     kicker: 'Productos',
     h1: 'Un ecosistema que crece producto a producto.',
     lead: 'Berceon se construye por piezas. Algunas funcionan hoy, otras están en pruebas y otras son, de momento, una dirección de trabajo. Aquí se distingue con claridad cuál es cuál.',
@@ -226,12 +230,11 @@ export default {
     labels: {
       status: 'Estado', audience: 'Para quién', availability: 'Disponibilidad', origin: 'Origen',
       problem: 'El problema', today: 'Qué hace hoy', vision: 'Hacia dónde va', related: 'En el ecosistema',
-      now: 'Hoy', next: 'Siguiente', later: 'Más adelante', modules: 'Módulos previstos', principles: 'Principios de diseño',
+      now: 'Hoy', next: 'Siguiente', later: 'Más adelante', modules: 'Paneles', principles: 'Principios de diseño',
     },
     desk: {
       title: 'Berceon Desk',
       description: 'Berceon Desk es un espacio de trabajo personal que une tareas, agenda, notas y objetivos, con asistentes de IA que proponen y una persona que decide.',
-      status: 'functional',
       letter: 'D',
       h1: 'Tu trabajo, tu agenda y tus objetivos en un mismo escritorio.',
       lead: 'Desk es un espacio de trabajo personal que une tareas, calendario, notas y objetivos, y que permite a los asistentes de IA preparar el trabajo mientras tú decides.',
@@ -274,75 +277,59 @@ export default {
       ],
       related: [
         ['Docs', 'Los entregables en PDF y la lectura de documentos de Desk son el origen de Berceon Docs.'],
-        ['Flow', 'Las tareas programadas y los encargos a asistentes son la base de la futura línea de automatización.'],
+        ['Flow', 'Flow reúne procedimientos paso a paso y mapas de proceso; hoy es un prototipo con demo pública.'],
         ['Insights', 'Los resúmenes y las métricas de actividad apuntan a la línea de analítica.'],
       ],
       ctaBlock: { kicker: 'Berceon Desk', title: '¿Quieres saber cómo funciona?', lead: 'Desk no está abierto al público, pero puedo enseñarte cómo está construido y qué he aprendido usándolo.', primary: 'Contactar' },
     },
     core: {
       title: 'Berceon Core',
-      description: 'Berceon Core es una plataforma modular de control, automatización e inteligencia financiera. Hoy es una arquitectura en diseño, sin producto disponible.',
-      status: 'future',
+      description: 'Berceon Core es una plataforma de paneles para operaciones financieras, en uso diario en un entorno real, con una demo pública de datos ficticios.',
       letter: 'C',
-      h1: 'Control, automatización e inteligencia financiera en una plataforma modular.',
-      lead: 'Core reunirá bancos, conciliación, cobros, pagos y previsión de tesorería en módulos que comparten un mismo modelo de datos. Hoy es una arquitectura en diseño.',
+      h1: 'Paneles para operaciones financieras, en uso diario.',
+      lead: 'Core es una plataforma de paneles para operaciones financieras: saldo vivo, impagados, conciliación bancaria, riesgo, banco y clientes. Se usa a diario en un entorno real, y su demo pública solo contiene datos ficticios.',
       cta: ['Hablar sobre Core', 'contact'],
       facts: [
-        ['status', 'Línea futura, en fase de diseño'],
+        ['status', 'Prototipo, en uso diario en un entorno real'],
         ['audience', 'Equipos de finanzas y operaciones'],
-        ['availability', 'No hay producto ni demostración disponibles'],
-        ['origin', 'Diseño nuevo e independiente, con datos sintéticos'],
+        ['availability', 'Demo pública con datos ficticios en core.berceon.es'],
       ],
-      caption: 'Diagrama conceptual de la arquitectura prevista. No representa un producto disponible ni una captura de pantalla.',
+      caption: 'Esquema ilustrativo, no una captura de pantalla. La demo pública solo contiene datos ficticios.',
       problem: {
         title: 'La operativa financiera vive entre bancos, hojas de cálculo y sistemas que no se hablan.',
         body: [
-          'Saber cuánto hay en cada cuenta, qué cobros han llegado, qué facturas siguen pendientes y cuánta caja habrá dentro de un mes obliga a cruzar a mano extractos, listados y correos.',
-          'Ese trabajo es repetitivo y sensible a errores, y sin embargo decide cosas importantes. Automatizarlo exige algo más que rapidez: exige saber por qué el sistema ha hecho cada cosa.',
+          'Saber cuánto hay en cada cuenta, qué cobros han llegado, qué facturas siguen pendientes y qué riesgo se acumula con cada cliente obliga a cruzar a mano extractos, listados y correos.',
+          'Ese trabajo es repetitivo y sensible a errores, y sin embargo decide cosas importantes. Tenerlo a la vista en paneles claros es el primer paso para hacerlo bien.',
         ],
       },
-      modulesLead: 'Trece módulos sobre un núcleo de datos común. Se diseñan para funcionar por separado y se construirán de uno en uno, empezando por la conciliación.',
+      modulesLead: 'Seis paneles. En la demo pública, todos se muestran con datos ficticios.',
       modules: [
-        ['Overview', 'Posición global: saldos, pendientes y alertas en una sola vista.'],
-        ['Banking', 'Cuentas y movimientos de todos los bancos, normalizados.'],
-        ['Conciliación', 'Emparejamiento de movimientos y facturas con reglas explicables.'],
-        ['Cobros', 'Seguimiento de lo que se espera cobrar y de lo vencido.'],
-        ['Pagos', 'Calendario y preparación de pagos a proveedores.'],
-        ['Cash flow', 'Previsión de tesorería a partir de datos reales y escenarios.'],
-        ['Facturación', 'Facturas emitidas y recibidas como fuente del resto de módulos.'],
-        ['Risk', 'Exposición y concentración por cliente y por deudor.'],
-        ['Empresas', 'Varias sociedades y sus relaciones en un mismo entorno.'],
-        ['Reporting', 'Informes periódicos y exportaciones.'],
-        ['Open Banking', 'Conexión con bancos a través de proveedores regulados.'],
-        ['Integraciones contables', 'Intercambio de datos con programas de contabilidad y ERP.'],
-        ['AI Assistant', 'Consultas en lenguaje natural sobre los datos, con citas a su origen.'],
-      ],
-      principles: [
-        ['Explicable', 'Cada emparejamiento o propuesta indica la regla y los datos que lo justifican.'],
-        ['Supervisado', 'El sistema propone; las decisiones sensibles las confirma una persona y quedan registradas.'],
-        ['Modular', 'Cada módulo se puede adoptar por separado. Ninguno obliga a implantar el resto.'],
-        ['Independiente', 'Diseño y código propios, creados desde cero para Berceon, con datos sintéticos y conectores bancarios simulados durante el desarrollo.'],
+        ['Saldo vivo', 'Lo que está pendiente de cobro en cada momento.'],
+        ['Impagados', 'Seguimiento de lo vencido y no cobrado.'],
+        ['Conciliación bancaria', 'Cruce de los movimientos del banco con las operaciones.'],
+        ['Riesgo', 'Exposición y concentración del riesgo.'],
+        ['Banco', 'Cuentas y movimientos bancarios.'],
+        ['Clientes', 'La situación de cada cliente en una sola vista.'],
       ],
       audience: {
         title: 'Para equipos de finanzas y operaciones.',
-        body: 'Core se diseña pensando en responsables de tesorería, administración y operaciones de empresas que trabajan con varios bancos y un volumen relevante de cobros y pagos. Todavía no se ha contrastado con usuarios.',
+        body: 'Core está pensado para quienes siguen cada día cobros, impagados, riesgo y conciliación bancaria. Hoy se usa a diario en un entorno real; la demo pública permite verlo con datos ficticios.',
       },
       roadmap: [
-        ['Hoy', 'Arquitectura y modelo de datos en diseño. No existe código publicado ni producto.'],
-        ['Siguiente', 'Documento de arquitectura público y prototipo del módulo de conciliación con datos sintéticos.'],
-        ['Más adelante', 'Resto de módulos, de uno en uno. Sin fechas comprometidas.'],
+        ['Hoy', 'Aplicación en uso diario en un entorno real y demo pública con datos ficticios.'],
+        ['Siguiente', 'Seguir afinando los paneles con lo que enseña el uso diario.'],
+        ['Más adelante', 'Sin fechas comprometidas: lo que cambie se contará aquí.'],
       ],
       related: [
-        ['Docs', 'La lectura de facturas y justificantes alimentará los módulos de facturación y conciliación.'],
-        ['Insights', 'La analítica de Core compartirá criterios y componentes con la línea de datos.'],
+        ['Flow', 'Flow reúne procedimientos paso a paso y mapas de proceso; también es un prototipo con demo pública.'],
+        ['Docs', 'La lectura de facturas y justificantes podría alimentar los paneles financieros más adelante.'],
         ['Journal', 'Las decisiones de diseño se explicarán en artículos, empezando por la conciliación bancaria.'],
       ],
-      ctaBlock: { kicker: 'Berceon Core', title: '¿Trabajas en finanzas u operaciones?', lead: 'Core está en diseño y me interesa contrastarlo con quien vive estos procesos cada día. Si quieres opinar, escríbeme.', primary: 'Contactar' },
+      ctaBlock: { kicker: 'Berceon Core', title: '¿Trabajas en finanzas u operaciones?', lead: 'Puedes probar la demo, que solo contiene datos ficticios, y contarme qué te parece. Me interesa la opinión de quien vive estos procesos cada día.', primary: 'Contactar' },
     },
     docs: {
       title: 'Berceon Docs',
       description: 'Berceon Docs es la línea de inteligencia documental de Berceon: lectura de documentos, extracción de datos con revisión humana y generación de documentos.',
-      status: 'prototype',
       letter: 'D',
       h1: 'Documentos que se leen, se comprueban y se entienden.',
       lead: 'Docs agrupa las piezas de inteligencia documental de Berceon: leer fotografías y PDF, extraer sus datos indicando qué debe revisar una persona y generar documentos listos para compartir.',
@@ -377,7 +364,7 @@ export default {
       ],
       related: [
         ['Desk', 'Docs nace de las funciones documentales de Desk y seguirá integrándose con él.'],
-        ['Core', 'La lectura de facturas y justificantes será la entrada de los módulos financieros.'],
+        ['Core', 'La lectura de facturas y justificantes podría alimentar los paneles financieros más adelante.'],
         ['Labs', 'Las mediciones de precisión seguirán el protocolo de Labs y se publicarán en el Journal.'],
       ],
       ctaBlock: { kicker: 'Berceon Docs', title: '¿Tienes un proceso lleno de documentos?', lead: 'Cuéntame cómo es. Me ayuda a decidir qué debe resolver Docs primero.', primary: 'Contactar' },
@@ -494,9 +481,9 @@ export default {
       title: 'Las cosas, por su nombre.',
       items: [
         ['No es una empresa constituida', 'Berceon es un proyecto personal. No hay sociedad, clientes, empleados ni ingresos.'],
-        ['No vende nada', 'Ningún producto está a la venta ni abierto al público. Cuando alguno lo esté, se dirá aquí.'],
+        ['No vende nada', 'Ningún producto está a la venta. Las demos públicas solo contienen datos ficticios.'],
         ['No promete lo que no existe', 'Los productos se describen con uno de tres estados —funcional, prototipo o línea futura— y sin fechas que no se puedan cumplir.'],
-        ['No usa datos de terceros', 'Todas las demostraciones se hacen con datos ficticios. El código es propio.'],
+        ['No usa datos de terceros', 'Todas las demostraciones se hacen con datos ficticios.'],
       ],
     },
     how: {
@@ -541,7 +528,7 @@ export default {
     aside: [
       ['Qué puedes esperar', 'Una respuesta personal, normalmente en pocos días.'],
       ['Qué no hay', 'Formularios, boletines ni seguimiento. Esta web no usa cookies ni analítica.'],
-      ['Sobre los productos', 'Ninguno está a la venta ni abierto al público. Puedo explicarte cómo funcionan y en qué punto están.'],
+      ['Sobre los productos', 'Ninguno está a la venta. Puedo explicarte cómo funcionan y en qué punto están.'],
     ],
   },
 
@@ -551,7 +538,7 @@ export default {
     description: 'Titularidad, condiciones de uso y propiedad intelectual del sitio web berceon.es.',
     kicker: 'Legal',
     h1: 'Aviso legal',
-    updated: 'Última actualización: 16 de diciembre de 2026',
+    updated: 'Última actualización: 19 de diciembre de 2026',
     sections: [
       ['Titular del sitio', [
         'El sitio web berceon.es es un sitio personal cuyo titular es Antonio Rodríguez Berceruelo, persona física residente en España.',
@@ -559,7 +546,7 @@ export default {
         '«Berceon» es el nombre de un proyecto personal. No corresponde a una sociedad mercantil constituida ni inscrita.',
       ]],
       ['Naturaleza del sitio', [
-        'Este sitio tiene carácter informativo. No ofrece servicios de pago, no permite contratar ni comprar y no dispone de zonas de acceso para el público.',
+        'Este sitio (berceon.es) tiene carácter informativo. No ofrece servicios de pago y no permite contratar ni comprar. Sus únicas zonas interactivas son las demostraciones de producto, publicadas en subdominios propios (core.berceon.es y flow.berceon.es), que solo contienen datos ficticios.',
         'Los productos descritos indican su estado real (funcional, prototipo o línea futura). La descripción de una línea futura no supone un compromiso de disponibilidad ni de plazos.',
       ]],
       ['Propiedad intelectual', [
@@ -581,10 +568,11 @@ export default {
     description: 'berceon.es no usa cookies ni analítica y no recoge datos mediante formularios. Qué datos técnicos se tratan y cómo ejercer tus derechos.',
     kicker: 'Legal',
     h1: 'Privacidad y cookies',
-    updated: 'Última actualización: 16 de diciembre de 2026',
+    updated: 'Última actualización: 19 de diciembre de 2026',
     sections: [
       ['En pocas palabras', [
         'Este sitio no usa cookies, no incluye herramientas de analítica ni de publicidad, no carga recursos de terceros y no tiene formularios. No se elabora ningún perfil de quien lo visita.',
+        'Las demos (core.berceon.es y flow.berceon.es) guardan tus preferencias y los cambios que hagas en el almacenamiento local de tu navegador. No envían esos datos a ningún servidor, no usan cookies de seguimiento y solo contienen datos ficticios.',
       ]],
       ['Responsable', [
         `Antonio Rodríguez Berceruelo. Contacto: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
@@ -600,8 +588,14 @@ export default {
       ['Tus derechos', [
         'Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección de contacto. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
       ]],
+      ['Demos de producto', [
+        'Las demostraciones de Berceon Core (core.berceon.es) y Berceon Flow (flow.berceon.es) se publican en subdominios propios y solo contienen datos ficticios.',
+        'Para funcionar, guardan en el almacenamiento local de tu navegador tus preferencias y los cambios que hagas en ellas. Esos datos no se envían a ningún servidor y puedes borrarlos cuando quieras desde los ajustes del navegador.',
+        'Las demos no usan cookies de seguimiento, analítica ni publicidad. Como en este sitio, el proveedor de alojamiento puede registrar los datos técnicos de cada petición.',
+      ]],
       ['Cookies', [
         'Este sitio no instala cookies propias ni de terceros, ni utiliza almacenamiento local para seguir tu navegación. Por eso no verás un aviso de cookies.',
+        'Las demos usan el almacenamiento local del navegador solo para lo descrito en «Demos de producto», nunca para seguir tu navegación, y no usan cookies de seguimiento.',
         'La tipografía se sirve desde este mismo dominio; no se hacen peticiones a servicios externos de fuentes.',
       ]],
     ],
@@ -625,7 +619,7 @@ export default {
     spaceNote: 'Escala de 4 px: 4, 8, 12, 16, 24, 32, 48, 64 y 96. Radios de 6, 10, 16 y 24 px. Retícula de 12 columnas con ancho máximo de 1216 px.',
     primary: 'Acción principal', ghost: 'Acción secundaria', linkLabel: 'Enlace con flecha',
     fieldLabel: 'Campo de búsqueda', chipsLabel: 'Filtros', tableLabel: 'Tabla',
-    table: { head: ['Línea', 'Qué es', 'Estado'], rows: [['Desk', 'Productividad', 'functional'], ['Docs', 'Documentos', 'prototype'], ['Core', 'Finanzas', 'future']] },
+    table: { head: ['Línea', 'Qué es', 'Estado'], rows: [['Desk', 'Productividad', 'functional'], ['Core', 'Finanzas', 'prototype'], ['Insights', 'Datos', 'future']] },
   },
 
   notFound: {

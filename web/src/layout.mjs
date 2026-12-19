@@ -1,4 +1,4 @@
-import { esc, wordmark, mono, pill, arrow, chevron, btn, symbol } from './components.mjs';
+import { esc, wordmark, mono, pill, arrow, chevron, btn, symbol, STATUS } from './components.mjs';
 
 const ORIGIN = 'https://berceon.es';
 
@@ -8,9 +8,9 @@ export function layout({ c, page, body, assets, alternates = {}, jsonld = [], no
   const nav = c.nav;
   const cur = (key) => (page.section === key ? ' aria-current="page"' : '');
   const products = [
-    ['desk', 'D', 'functional'],
-    ['core', 'C', 'future'],
-    ['docs', 'D', 'prototype'],
+    ['desk', 'D', STATUS.desk],
+    ['core', 'C', STATUS.core],
+    ['docs', 'D', STATUS.docs],
   ];
   const altLinks = Object.entries(alternates)
     .map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN}${p}">`).join('');
@@ -110,7 +110,7 @@ ${body}
         <h2>${esc(c.footer.products)}</h2>
         <ul>
           ${products.map(([k]) => `<li><a href="${c.routes[k]}">Berceon ${esc(c.products[k].name)}</a></li>`).join('')}
-          ${['flow', 'insights', 'labs'].map((k) => `<li class="soon">${esc(c.products[k].name)} <small>${esc(c.status.future)}</small></li>`).join('')}
+          ${['flow', 'insights', 'labs'].map((k) => `<li class="soon">${esc(c.products[k].name)} <small>${esc(c.status[STATUS[k]])}</small></li>`).join('')}
         </ul>
       </nav>
       <nav aria-label="Berceon">

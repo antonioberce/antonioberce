@@ -1,6 +1,6 @@
 import {
   esc, mono, pill, arrow, arrowOut, btn, link, head, productName, searchIcon,
-  ecosystem, deskWindow, coreArch, docFlow, cta, wordmark, symbol,
+  ecosystem, deskWindow, coreArch, docFlow, cta, wordmark, symbol, demoBtn, STATUS, DEMOS,
 } from './components.mjs';
 
 const tag = (c, key, status, letter) =>
@@ -13,11 +13,11 @@ const featureCore = (c, t) => `
 <section class="section dark feature" id="core">
   <div class="wrap grid">
     <div class="feature-copy reveal">
-      ${tag(c, 'core', 'future', 'C')}
+      ${tag(c, 'core', STATUS.core, 'C')}
       <h2>${esc(t.title)}</h2>
       <p class="lead">${esc(t.lead)}</p>
       ${ticks(t.ticks)}
-      <div class="actions">${btn(t.cta, c.routes.core)}</div>
+      <div class="actions">${demoBtn(c, 'core')}${btn(t.cta, c.routes.core, { ghost: true })}</div>
     </div>
     <figure class="feature-visual reveal" style="--d:.1s">
       ${coreArch(c.visuals.core)}
@@ -30,7 +30,7 @@ const featureDesk = (c, t) => `
 <section class="section feature flip" id="desk">
   <div class="wrap grid">
     <div class="feature-copy reveal">
-      ${tag(c, 'desk', 'functional', 'D')}
+      ${tag(c, 'desk', STATUS.desk, 'D')}
       <h2>${esc(t.title)}</h2>
       <p class="lead">${esc(t.lead)}</p>
       ${ticks(t.ticks)}
@@ -47,7 +47,7 @@ const featureDocs = (c, t) => `
 <section class="section ivory feature" id="docs">
   <div class="wrap grid">
     <div class="feature-copy reveal">
-      ${tag(c, 'docs', 'prototype', 'D')}
+      ${tag(c, 'docs', STATUS.docs, 'D')}
       <h2>${esc(t.title)}</h2>
       <p class="lead">${esc(t.lead)}</p>
       ${ticks(t.ticks)}
@@ -65,14 +65,21 @@ const futureLines = (c, t) => `
   <div class="wrap">
     ${head({ kicker: t.kicker, title: esc(t.title), lead: esc(t.lead) })}
     <div class="cols">
-      ${t.items.map(([n, d, from], i) => `
+      ${t.items.map(([n, d, from], i) => {
+        const k = n.toLowerCase();
+        return `
       <article class="col reveal" style="--d:${i * 0.08}s">
         <h3>${mono(n[0], 'sm')}<span>${productName(n)}</span></h3>
         <p>${esc(d)}</p>
         <p class="from"><b>${esc(t.today)}</b> ${esc(from)}</p>
-        ${pill('future', c)}
-      </article>`).join('')}
+        ${pill(STATUS[k], c)}
+        ${DEMOS[k] ? `<div class="actions">${demoBtn(c, k)}</div>` : ''}
+      </article>`;
+      }).join('')}
     </div>
+    <details class="demo-preview" data-frame="${DEMOS.flow}" data-title="${esc(c.demo.flowFrame)}">
+      <summary>${esc(c.demo.flowPreview)}</summary>
+    </details>
   </div>
 </section>`;
 
@@ -122,7 +129,7 @@ export function home(c, { posts }) {
     ${head({ kicker: t.eco.kicker, title: esc(t.eco.title), lead: esc(t.eco.lead) })}
     <div class="index">
       ${t.eco.rows.map(([key, name, desc, st], i) => {
-        const inner = `<span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${mono(name[0], 'sm')}<span>${productName(name)}</span></h3><p>${esc(desc)}</p>${pill(st === 'editorial' ? 'future' : st, { status: { ...c.status, future: st === 'editorial' ? c.status.editorial : c.status.future } })}`;
+        const inner = `<span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${mono(name[0], 'sm')}<span>${productName(name)}</span></h3><p>${esc(desc)}</p>${pill(STATUS[name.toLowerCase()] || st, c)}`;
         return key
           ? `<a class="index-row reveal" href="${c.routes[key]}">${inner}${arrow.replace('<svg', '<svg class="go"')}</a>`
           : `<div class="index-row reveal">${inner}<span></span></div>`;
@@ -212,10 +219,10 @@ export function product(c, key) {
   <div class="wrap grid">
     <div class="ph-copy">
       <nav aria-label="breadcrumb" class="reveal"><ol class="crumbs"><li><a href="${c.routes.products}">${esc(c.nav.products)}</a></li><li aria-current="page">${esc(t.title)}</li></ol></nav>
-      <div class="reveal" style="margin-top:var(--s-6);--d:.05s">${tag(c, key, t.status, t.letter)}</div>
+      <div class="reveal" style="margin-top:var(--s-6);--d:.05s">${tag(c, key, STATUS[key], t.letter)}</div>
       <h1 class="long reveal" style="--d:.08s">${esc(t.h1)}</h1>
       <p class="lead reveal" style="--d:.12s">${esc(t.lead)}</p>
-      <div class="actions reveal" style="--d:.16s">${btn(t.cta[0], c.routes[t.cta[1]])}</div>
+      <div class="actions reveal" style="--d:.16s">${DEMOS[key] ? demoBtn(c, key) : ''}${btn(t.cta[0], c.routes[t.cta[1]], { ghost: !!DEMOS[key] })}</div>
     </div>
     <div class="ph-side reveal" style="--d:.2s">
       <dl class="facts">${t.facts.map(([k, v]) => `<div><dt>${esc(L[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -258,6 +265,7 @@ ${t.modules ? `
     </div>
   </div>
 </section>
+${t.principles ? `
 <section class="section">
   <div class="wrap split">
     <div class="a reveal"><p class="kicker">${esc(L.principles)}</p><h2>${esc(c.home.method.items[1][0])}.</h2></div>
@@ -265,7 +273,7 @@ ${t.modules ? `
       <dl class="deflist">${t.principles.map(([h, d], i) => `<div><dt><span class="n">${String(i + 1).padStart(2, '0')}</span>${esc(h)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>
     </div>
   </div>
-</section>` : ''}
+</section>` : ''}` : ''}
 
 <section class="section ivory">
   <div class="wrap split">

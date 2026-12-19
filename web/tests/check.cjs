@@ -39,7 +39,10 @@ routes.sort();
       if (!info.desc || info.desc.length > 170) problems.push(`descripción ${info.desc.length}`);
       if (!info.canonical) problems.push('sin canonical');
       if (info.ext.length) problems.push('recursos externos: ' + info.ext.join(','));
-      if (info.hrefs.some((h) => /core\.berceon\.es/.test(h))) problems.push('enlace a la demo histórica');
+      // Las únicas demos enlazadas son las públicas con datos ficticios.
+      const demos = info.hrefs.filter((h) => /^https?:\/\/[^/]*\.berceon\.es/.test(h));
+      if (demos.some((h) => !['https://core.berceon.es/', 'https://flow.berceon.es/'].includes(h))) problems.push('enlace a un subdominio no previsto: ' + demos.join(','));
+      if (/\/(productos|products)\/core\/$/.test(r) && !demos.includes('https://core.berceon.es/')) problems.push('falta el enlace a la demo de Core');
       if (axe.length) problems.push('axe: ' + axe.join(' ; '));
       if (problems.length) { fail++; out.push(`✗ ${w}px ${r}\n    ${problems.join('\n    ')}`); }
     }

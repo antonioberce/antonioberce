@@ -717,3 +717,12 @@ a.post:hover :is(h2, h3) { color: var(--mineral-text); }
   .site-header, .site-footer, .drawer { display: none; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* Vista previa opcional de una demo (solo escritorio) */
+.demo-preview { display: none; }
+@media (min-width: 1024px) {
+  .demo-preview { display: block; margin-top: var(--s-6); }
+  .demo-preview summary { cursor: pointer; font-weight: 600; }
+  .demo-preview iframe { width: 100%; height: 80vh; border: 0; margin-top: 1rem; border-radius: 12px; }
+}
+.col .actions { margin-top: var(--s-4); }
