@@ -41,8 +41,9 @@ routes.sort();
       if (info.ext.length) problems.push('recursos externos: ' + info.ext.join(','));
       // Las únicas demos enlazadas son las públicas con datos ficticios.
       const demos = info.hrefs.filter((h) => /^https?:\/\/[^/]*\.berceon\.es/.test(h));
-      if (demos.some((h) => !['https://core.berceon.es/', 'https://flow.berceon.es/'].includes(h))) problems.push('enlace a un subdominio no previsto: ' + demos.join(','));
+      if (demos.some((h) => !['https://core.berceon.es/', 'https://flow.berceon.es/', 'https://desk-demo.berceon.es/'].includes(h))) problems.push('enlace a un subdominio no previsto: ' + demos.join(','));
       if (/\/(productos|products)\/core\/$/.test(r) && !demos.includes('https://core.berceon.es/')) problems.push('falta el enlace a la demo de Core');
+      if (/^\/(?:en\/)?(?:(?:productos|products)\/(?:desk\/)?)?$/.test(r) && !demos.includes('https://desk-demo.berceon.es/')) problems.push('falta el enlace a la demo de Desk');
       if (axe.length) problems.push('axe: ' + axe.join(' ; '));
       if (problems.length) { fail++; out.push(`✗ ${w}px ${r}\n    ${problems.join('\n    ')}`); }
     }
