@@ -48,6 +48,7 @@ export default {
     flow: { name: 'Flow', short: 'Procedures and process maps.' },
     insights: { name: 'Insights', short: 'Analytics and data.' },
     labs: { name: 'Labs', short: 'Research and experimentation.' },
+    agents: { name: 'Agents', short: 'Agents that prepare; people who decide.' },
     journal: { name: 'Journal', short: 'Articles, analysis and ideas.' },
   },
 
@@ -139,6 +140,7 @@ export default {
         [null, 'Flow', 'A repository of company procedures: step-by-step procedures and process maps.'],
         [null, 'Insights', 'Analytics and data to understand what is happening and decide better.'],
         [null, 'Labs', 'Research and experimentation, with a method and published results.'],
+        [null, 'Agents', 'Agents for financial operations, each with a role, a procedure and its limits. They prepare the work; a person decides.'],
         ['journal', 'Journal', 'Articles, analysis and ideas on business, finance and technology.', 'editorial'],
       ],
     },
@@ -166,11 +168,12 @@ export default {
     future: {
       kicker: 'More lines',
       title: 'The rest of the ecosystem.',
-      lead: 'Flow is already a prototype with a public demo. Insights and Labs are, for now, directions of work that exist today as capabilities within Desk: no dates and no promises.',
+      lead: 'Flow is already a prototype with a public demo. Insights and Labs are, for now, directions of work that exist today as capabilities within Desk, and Agents is a line defined only on paper: no dates and no promises.',
       items: [
         ['Flow', 'A repository of company procedures: step-by-step procedures and process maps.', 'A prototype with a public demo of made-up data; changes are saved in your browser.'],
         ['Insights', 'Analytics that turn day-to-day activity into useful information.', 'Summaries and metrics within Desk.'],
         ['Labs', 'Research and experimentation with a measurement protocol.', 'Internal notes; results will be published in the Journal.'],
+        ['Agents', 'Agents for financial operations that prepare the work and leave the decision to a person.', 'A written definition and a first procedure in the Flow demo. No agent has been built.'],
       ],
       today: 'Today:',
     },
@@ -212,7 +215,7 @@ export default {
   /* ---------- Products (index) ---------- */
   productsPage: {
     title: 'Products',
-    description: 'The Berceon ecosystem: Desk, Core, Docs and Flow, and the future lines Insights and Labs. Each product states its actual status.',
+    description: 'The Berceon ecosystem: Desk, Core, Docs and Flow, and the future lines Insights, Labs and Agents. Each product states its actual status.',
     kicker: 'Products',
     h1: 'An ecosystem that grows one product at a time.',
     lead: 'Berceon is built piece by piece. Some pieces work today, others are being tested and others are, for now, a direction of work. This page makes clear which is which.',
@@ -473,7 +476,7 @@ export default {
       title: 'A brand for building products with sound judgement.',
       body: [
         'Berceon stems from a simple conviction: technology is only worthwhile if it solves a problem somebody actually has. That is why each line of work starts from a specific process — organising a working day, reconciling a bank account, reading an invoice — and not from a technology in search of a use.',
-        'The ecosystem is organised into seven lines: Desk, Core, Docs, Flow, Insights, Labs and Journal. Not all of them exist yet, and this website says so on every page.',
+        'The ecosystem is organised into eight lines: Desk, Core, Docs, Flow, Insights, Labs, Agents and Journal. Not all of them exist yet, and this website says so on every page.',
       ],
     },
     isnt: {

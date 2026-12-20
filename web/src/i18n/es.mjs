@@ -48,6 +48,7 @@ export default {
     flow: { name: 'Flow', short: 'Procedimientos y mapas de proceso.' },
     insights: { name: 'Insights', short: 'Analítica y datos.' },
     labs: { name: 'Labs', short: 'Investigación y experimentación.' },
+    agents: { name: 'Agents', short: 'Agentes que preparan; personas que deciden.' },
     journal: { name: 'Journal', short: 'Artículos, análisis e ideas.' },
   },
 
@@ -139,6 +140,7 @@ export default {
         [null, 'Flow', 'Repositorio de procedimientos de empresa: procedimientos paso a paso y mapas de proceso.'],
         [null, 'Insights', 'Analítica y datos para entender qué ocurre y decidir mejor.'],
         [null, 'Labs', 'Investigación y experimentación con método y resultados publicados.'],
+        [null, 'Agents', 'Agentes para operaciones financieras, cada uno con su puesto, su procedimiento y sus límites. Preparan el trabajo; decide una persona.'],
         ['journal', 'Journal', 'Artículos, análisis e ideas sobre negocio, finanzas y tecnología.', 'editorial'],
       ],
     },
@@ -166,11 +168,12 @@ export default {
     future: {
       kicker: 'Más líneas',
       title: 'El resto del ecosistema.',
-      lead: 'Flow ya es un prototipo con demo pública. Insights y Labs son, de momento, direcciones de trabajo que hoy existen como capacidades dentro de Desk: sin fechas ni promesas.',
+      lead: 'Flow ya es un prototipo con demo pública. Insights y Labs son, de momento, direcciones de trabajo que hoy existen como capacidades dentro de Desk, y Agents es una línea definida solo sobre el papel: sin fechas ni promesas.',
       items: [
         ['Flow', 'Repositorio de procedimientos de empresa: procedimientos paso a paso y mapas de proceso.', 'Prototipo con demo pública de datos inventados; los cambios se guardan en tu navegador.'],
         ['Insights', 'Analítica para convertir la actividad diaria en información útil.', 'Resúmenes y métricas dentro de Desk.'],
         ['Labs', 'Investigación y experimentación con un protocolo de medición.', 'Notas internas; los resultados se publicarán en el Journal.'],
+        ['Agents', 'Agentes para operaciones financieras que preparan el trabajo y dejan la decisión a una persona.', 'Una definición escrita y un primer procedimiento en la demo de Flow. No hay ningún agente construido.'],
       ],
       today: 'Hoy:',
     },
@@ -212,7 +215,7 @@ export default {
   /* ---------- Productos (índice) ---------- */
   productsPage: {
     title: 'Productos',
-    description: 'El ecosistema Berceon: Desk, Core, Docs y Flow, y las líneas futuras Insights y Labs. Cada producto indica su estado real.',
+    description: 'El ecosistema Berceon: Desk, Core, Docs y Flow, y las líneas futuras Insights, Labs y Agents. Cada producto indica su estado real.',
     kicker: 'Productos',
     h1: 'Un ecosistema que crece producto a producto.',
     lead: 'Berceon se construye por piezas. Algunas funcionan hoy, otras están en pruebas y otras son, de momento, una dirección de trabajo. Aquí se distingue con claridad cuál es cuál.',
@@ -473,7 +476,7 @@ export default {
       title: 'Una marca para construir productos con criterio.',
       body: [
         'Berceon nace de una convicción sencilla: la tecnología solo sirve si resuelve un problema que alguien tiene de verdad. Por eso cada línea de trabajo parte de un proceso concreto —organizar una jornada, conciliar un banco, leer una factura— y no de una tecnología en busca de uso.',
-        'El ecosistema se organiza en siete líneas: Desk, Core, Docs, Flow, Insights, Labs y Journal. No todas existen todavía, y esta web lo dice en cada página.',
+        'El ecosistema se organiza en ocho líneas: Desk, Core, Docs, Flow, Insights, Labs, Agents y Journal. No todas existen todavía, y esta web lo dice en cada página.',
       ],
     },
     isnt: {
