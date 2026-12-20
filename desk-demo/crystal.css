@@ -1,0 +1,16 @@
+
+/* Berceon Cristal · firma compartida */
+body .demo-notice::after{content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;background:linear-gradient(100deg,#1451e8 0%,#3e94ff 28%,#91edff 42%,#fff 49%,#ffe4b2 52%,#efaaf9 56%,#89c6ff 67%,#1446c7 100%);background-size:190% 100%;background-position:45% 0}
+@keyframes berceon-light{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:no-preference){body .demo-notice::after{animation:berceon-light 1.65s ease-out 1}}
+
+:root{--petrol:#0a1030;--mineral:#1250e6;--agua:#b9daff;--ivory:#f2f1ec;--violet-strong:#1250e6;--on-accent:white}
+:root[data-theme=light]{--bg:#fbfaf7;--surface:#fff;--surface-2:#eef3fb;--text:#101935;--text-2:#354766;--muted:#525f7c;--stroke:#dbe3f1;--sep:#dfe6f2;--violet:#124ad2;--accent:#1250e6;--mineral-text:#1046ca;--bar:#fafcffeb}
+:root[data-theme=dark]{--bg:#0a1028;--surface:#151e39;--surface-2:#1d2948;--stroke:#334267;--mineral-text:#accfff;--violet:#b3d5ff;--accent:#acd1ff;--bar:#111934ee}
+body .demo-notice{background:#0a1435;color:#f5f9ff;overflow:hidden;border:1px solid #7bb6ff57;box-shadow:0 5px 17px #1839841a}
+body .demo-notice b,body .demo-notice a{color:#bdddff}
+.nav-brand .monogram.desk,.nav-brand .brand-symbol,.splash .brand-symbol{font-size:0!important;color:transparent!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%20aria-hidden%3D%22true%22%20data-berceon-logo%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22ice%22%20x2%3D%22.7%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.46%22%20stop-color%3D%22%23acd6ff%22%2F%3E%3Cstop%20offset%3D%22.77%22%20stop-color%3D%22%23ecf8ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23599cff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22beam%22%3E%3Cstop%20stop-color%3D%22%232070ff%22%2F%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%238efaff%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.73%22%20stop-color%3D%22%23ffc4ec%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2376aaff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22%23478bff%22%20stroke-width%3D%221.6%22%20fill%3D%22url%28%23ice%29%22%3E%3Cpath%20d%3D%22M11%2061V14Q11%203%2024%205L57%2010C83%2014%2085%2034%2064%2041C41%2048%2019%2048%2011%2061Z%22%2F%3E%3Cpath%20d%3D%22M11%2067C15%2051%2046%2051%2065%2043C94%2047%2093%2079%2065%2085L21%2091Q11%2092%2011%2082Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M11%2065C17%2049%2048%2049%2065%2042%22%20stroke%3D%22url%28%23beam%29%22%20stroke-width%3D%223%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important}
+.nav-brand .brand-symbol>*,.splash .brand-symbol>*{visibility:hidden}
+.topbar-large h1{letter-spacing:-.04em}
+@media(min-width:960px){.nav .nav-item.on{background:#347dff1a;color:var(--mineral-text)}.nav-brand-text{letter-spacing:-.035em}:root[data-theme=light] .nav{background:linear-gradient(160deg,#eaf2ff,#fbfaf7 56%);border-right:1px solid var(--stroke)}}
+@media(max-width:959px){:root[data-theme=light] .nav .nav-item.on-mobile{background:#215eef15;color:#124acb}}

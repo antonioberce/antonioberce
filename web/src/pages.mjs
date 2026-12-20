@@ -61,7 +61,7 @@ const featureDocs = (c, t) => `
   </div>
 </section>`;
 
-const futureLines = (c, t) => `
+const futureLines = (c, t, crystal = false) => `
 <section class="section" id="futuro">
   <div class="wrap">
     ${head({ kicker: t.kicker, title: esc(t.title), lead: esc(t.lead) })}
@@ -70,7 +70,7 @@ const futureLines = (c, t) => `
         const k = n.toLowerCase();
         return `
       <article class="col reveal" style="--d:${i * 0.08}s">
-        <h3>${mono(n, 'sm')}<span>${productName(n)}</span></h3>
+        <h3>${crystal ? crystalSymbol(k) : mono(n, 'sm')}<span>${productName(n)}</span></h3>
         <p>${esc(d)}</p>
         <p class="from"><b>${esc(t.today)}</b> ${esc(from)}</p>
         ${pill(STATUS[k], c)}
@@ -107,6 +107,14 @@ const upcoming = (c, h = 3) => {
   </ol>
 </div>`;
 };
+
+// Los emblemas conservan la geometría del sistema de marca.
+const crystalSymbol = (key) => mono(key, 'lg')
+    .replaceAll('#0A3FCB', '#2464db').replaceAll('#1250E6', '#badcff')
+    .replaceAll('#2168F5', '#71aaff').replaceAll('#0831AC', '#123ca6')
+    .replaceAll('#0B49D8', '#558fff').replaceAll('#C2E2FF', '#fff4bd')
+    .replaceAll('#A9CDFF', '#ffcdef');
+const crystalArt = (key) => `<div class="crystal-art" aria-hidden="true">${crystalSymbol(key)}</div>`;
 
 /* ---------- Inicio ---------- */
 export function home(c, { posts }) {
@@ -206,6 +214,7 @@ export function products(c) {
       <p class="lead reveal" style="--d:.1s">${esc(t.lead)}</p>
     </div>
     <div class="ph-side reveal" style="--d:.15s">
+      <img class="family-logo" src="/assets/crystal/front.webp" alt="" width="720" height="720">
       <h2 class="micro muted" style="font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem">${esc(t.legendTitle)}</h2>
       <dl class="facts">${t.legend.map(([st, d]) => `<div style="grid-template-columns:8.5rem 1fr"><dt>${pill(st, c)}</dt><dd style="font-weight:400" class="muted">${esc(d)}</dd></div>`).join('')}</dl>
     </div>
@@ -214,7 +223,7 @@ export function products(c) {
 ${featureDesk(c, c.home.desk)}
 ${featureCore(c, c.home.core)}
 ${featureDocs(c, c.home.docs)}
-${futureLines(c, c.home.future)}
+${futureLines(c, c.home.future, true)}
 ${cta(c, c.home.cta)}`;
 }
 
@@ -235,6 +244,7 @@ export function product(c, key) {
       <div class="actions reveal" style="--d:.16s">${DEMOS[key] ? demoBtn(c, key) : ''}${btn(t.cta[0], c.routes[t.cta[1]], { ghost: !!DEMOS[key] })}</div>
     </div>
     <div class="ph-side reveal" style="--d:.2s">
+      ${crystalArt(key)}
       <dl class="facts">${t.facts.map(([k, v]) => `<div><dt>${esc(L[k])}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     </div>
   </div>
@@ -352,6 +362,7 @@ export function journalIndex(c, { posts, cats, filter }) {
   return `
 <section class="page-hero" style="padding-bottom:0">
   <div class="wrap">
+    ${filter ? '' : crystalArt('journal')}
     <p class="kicker reveal">${esc(filter ? filter.kicker : j.kicker)}</p>
     <h1 class="long reveal" style="--d:.05s">${esc(filter ? filter.title : j.h1)}</h1>
     ${filter ? '' : `<p class="lead reveal" style="--d:.1s">${esc(j.lead)}</p>`}
