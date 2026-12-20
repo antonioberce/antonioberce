@@ -2,6 +2,7 @@ import {
   esc, mono, pill, arrow, arrowOut, btn, link, head, productName, searchIcon,
   ecosystem, deskWindow, coreArch, docFlow, cta, wordmark, symbol, demoBtn, STATUS, DEMOS,
 } from './components.mjs';
+import { glass } from './marca.mjs';
 
 const tag = (c, key, status) =>
   `<p class="product-tag">${mono(key)}<span class="name">${productName(c.products[key].name)}</span>${pill(status, c)}</p>`;
@@ -431,11 +432,14 @@ export function about(c) {
   </div>
 </section>`;
   return `
-<section class="page-hero">
-  <div class="wrap">
-    <p class="kicker reveal">${esc(t.kicker)}</p>
-    <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.03em;max-width:14ch">${esc(t.h1)}</h1>
-    <p class="lead reveal" style="--d:.1s">${esc(t.lead)}</p>
+<section class="page-hero about-hero">
+  <div class="wrap grid">
+    <div class="ph-copy">
+      <p class="kicker reveal">${esc(t.kicker)}</p>
+      <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.03em;max-width:14ch">${esc(t.h1)}</h1>
+      <p class="lead reveal" style="--d:.1s">${esc(t.lead)}</p>
+    </div>
+    <div class="ph-art" aria-hidden="true">${glass()}</div>
   </div>
 </section>
 ${split(t.what, 'rule')}

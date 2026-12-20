@@ -28,6 +28,12 @@
     logo.addEventListener('focus', sign);
   }
 
+  // La B de cristal: la misma firma de luz, una vez, cuando aparece.
+  const art = $('.ph-art');
+  if (art && $('.bz-light', art) && !still()) {
+    setTimeout(() => art.classList.add('is-signing'), 600);
+  }
+
   // La franja · Trazo de lectura: en los artículos, la franja de la cabecera avanza con la lectura.
   const prose = $('.article-head') && $('.prose');
   if (header && prose) {

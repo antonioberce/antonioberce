@@ -629,6 +629,11 @@ a.post:hover :is(h2, h3) { color: var(--mineral-text); }
 .page-hero .ph-copy { grid-column: 1 / span 7; }
 .page-hero .ph-side { grid-column: 9 / -1; }
 @media (max-width: 64rem) { .page-hero .ph-copy, .page-hero .ph-side { grid-column: 1 / -1; } }
+/* La B de cristal: solo como ilustración grande (≥ 160 px), una por página. */
+.about-hero .grid { align-items: center; }
+.ph-art { grid-column: 9 / -1; justify-self: center; width: min(100%, 21rem); }
+.ph-art svg { width: 100%; height: auto; overflow: visible; }
+@media (max-width: 64rem) { .ph-art { grid-column: 1 / -1; grid-row: 1; justify-self: start; width: 11rem; margin-bottom: calc(var(--s-5) * -1); } }
 
 .facts { border-top: 1px solid var(--graphite); }
 .facts div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
