@@ -49,7 +49,7 @@ ${altLinks}${xdef}
 <link rel="stylesheet" href="/assets/${assets.css}">${page.path === c.routes.home ? '<link rel="stylesheet" href="/assets/crystal/fusion.css"><script defer src="/assets/crystal/glass.js"></script>' : ''}
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
-</head>
+${[c.routes.products,c.routes.core,c.routes.desk,c.routes.docs,c.routes.journal].includes(page.path) ? '<link rel="stylesheet" href="/assets/crystal/products.css">' : ''}</head>
 <body>
 <a class="skip" href="#contenido">${esc(c.skip)}</a>
 <header class="site-header">

@@ -1,0 +1,28 @@
+/* Berceon Cristal · catálogo, fichas y Journal */
+:root{--spectral:linear-gradient(100deg,#1451e8,#3e94ff 28%,#91edff 42%,#fff 49%,#ffe4b2 52%,#efaaf9 56%,#89c6ff 67%,#1446c7)}
+.page-hero{background:radial-gradient(ellipse at 79% 28%,#e0ecffbf,transparent 39%);padding-block:clamp(2rem,4vw,4.7rem)}
+.page-hero .grid{align-items:center}
+.page-hero h1{letter-spacing:-.05em;line-height:1.085;text-wrap:balance}
+.page-hero .lead{max-width:39rem;text-wrap:pretty}
+.page-hero .kicker:before,.kicker:before{background:var(--spectral)}
+.crystal-art,.family-logo{display:grid;place-items:center;margin:-1rem auto 1.6rem;width:clamp(150px,14vw,208px);height:auto;aspect-ratio:1;position:relative}
+.family-logo{object-fit:contain;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,#000 47%,transparent 73%);margin-bottom:0}
+.crystal-art .mono.lg{width:88%;height:88%;filter:drop-shadow(1px 3px 0 #154cc7) drop-shadow(0 11px 11px #2469dd32)}
+.crystal-art:after{content:'';position:absolute;bottom:-4%;width:78%;height:5%;border-radius:100%;background:radial-gradient(ellipse,#3562a944,transparent 69%);filter:blur(3px)}
+.page-hero .wrap>.crystal-art{float:right;margin:0 6% 1rem 2rem}
+.page-hero .facts{position:relative;border:1px solid #dfe5f0;padding:.4rem 1.25rem;background:#ffffffc9;border-radius:17px;box-shadow:0 12px 32px #24487809;overflow:hidden}
+.page-hero .facts div{grid-template-columns:minmax(5rem,1fr) 1.6fr;gap:.8rem}
+.page-hero .facts div:last-child{border:0}
+.page-hero .facts:before,.feature-visual .window-bar:after,#futuro .col:before,.posts .post.featured:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:var(--spectral);background-size:175% 100%;background-position:45% 0;pointer-events:none}
+.feature-visual .window-bar,.posts .post.featured{position:relative}
+#futuro .col{position:relative;border:1px solid #dce5f3;padding:1.35rem;border-radius:18px;background:linear-gradient(156deg,#f1f6ff,#fff 50%);overflow:hidden}
+#futuro .col h3{flex-wrap:wrap}
+.section.ivory{background:linear-gradient(145deg,#eff5ff 0%,#fbfaf7 70%)}
+.section.dark.feature,.page-hero+.section.dark{background:radial-gradient(ellipse at 80% 10%,#183673,transparent 64%),#0a1030}
+@media(min-width:64.01rem){.page-hero .ph-side{grid-column:8/-1;padding-left:clamp(1rem,3vw,3rem)}}
+@media(max-width:64rem){.page-hero .ph-side{display:grid;grid-template-columns:1fr 2fr;align-items:center;gap:12px}.page-hero .facts{grid-column:2}.page-hero .ph-side>:first-child{grid-row:1/3;margin:auto}.page-hero .ph-side h2{align-self:end;margin:0!important}}
+@media(max-width:42rem){.page-hero .ph-side{display:block}.page-hero .ph-side>:first-child{width:112px;margin:0 auto 1rem}.page-hero .ph-side h2{margin-bottom:12px!important}.page-hero .facts{padding:4px 12px}.page-hero .facts div{grid-template-columns:1fr 1.3fr!important;font-size:13px}.page-hero .wrap>.crystal-art{float:none;width:84px;margin:0 0 1.6rem}.page-hero h1{font-size:clamp(2rem,9vw,3.2rem)}}
+@media(prefers-reduced-motion:no-preference){.crystal-art .mono{transition:transform .5s ease}.crystal-art:hover .mono{transform:translateY(-5px) rotate(-5deg)}.page-hero .facts:before,#futuro .col:hover:before{animation:spectralPass 1.8s ease-out}@keyframes spectralPass{from{background-position:100% 0}to{background-position:45% 0}}}
+#futuro .mono.lg{width:2.55rem;height:2.55rem;filter:drop-shadow(0 2px 0 #154cc7) drop-shadow(0 4px 5px #2469dd29)}
+#futuro .col h3{display:flex;align-items:center;gap:.65rem}
+@media(max-width:420px){.page-hero .facts dt,.page-hero .facts dd{min-width:0;overflow-wrap:anywhere}}
