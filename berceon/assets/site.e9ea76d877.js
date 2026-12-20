@@ -12,6 +12,41 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // La franja · Firma: una pasada de luz por la costura del símbolo. Solo al llegar a la portada
+  // y cuando se señala el logo; nunca en bucle. Con movimiento reducido no se mueve nada.
+  const logo = $('.site-header .wordmark');
+  if (logo && $('.bz-light', logo)) {
+    const sign = () => {
+      if (still() || logo.classList.contains('is-signing')) return;
+      logo.classList.add('is-signing');
+      $('.bz-light', logo).addEventListener('animationend', () => logo.classList.remove('is-signing'), { once: true });
+    };
+    if (/^\/(en\/)?$/.test(location.pathname)) setTimeout(sign, 400);
+    logo.addEventListener('mouseenter', sign);
+    logo.addEventListener('focus', sign);
+  }
+
+  // La franja · Trazo de lectura: en los artículos, la franja de la cabecera avanza con la lectura.
+  const prose = $('.article-head') && $('.prose');
+  if (header && prose) {
+    const bar = document.createElement('div');
+    bar.className = 'read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.append(document.createElement('i'));
+    header.append(bar);
+    const update = () => {
+      const r = prose.getBoundingClientRect();
+      const total = r.height - innerHeight * 0.6;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.setProperty('--p', p.toFixed(4));
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+  }
+
   // Menú de productos (escritorio)
   const trigger = $('[data-mega-trigger]');
   const mega = $('#mega');

@@ -551,7 +551,7 @@ export default {
       ]],
       ['Propiedad intelectual', [
         'Los textos, el diseño, los diagramas y el código de este sitio son obra de su titular, salvo que se indique otra cosa. Puedes citarlos con mención de la fuente y enlace a la página original.',
-        'La tipografía Inter se distribuye bajo la licencia SIL Open Font License 1.1.',
+        'Las tipografías Inter y Plus Jakarta Sans se distribuyen bajo la licencia SIL Open Font License 1.1.',
         'Las marcas y los nombres de terceros que puedan mencionarse pertenecen a sus respectivos titulares y se citan solo con fines informativos.',
       ]],
       ['Responsabilidad', [
@@ -610,13 +610,13 @@ export default {
     lead: 'La identidad de Berceon en una página: colores, tipografía, espaciado y componentes tal como se usan en esta web y en los productos.',
     sections: { color: 'Color', type: 'Tipografía', space: 'Espacio y forma', brand: 'Marca y productos', components: 'Componentes', states: 'Estados' },
     colors: [
-      ['Grafito', '#202A2F', 'Texto principal'], ['Petróleo', '#0E343A', 'Fondos oscuros, botones'], ['Mineral', '#157F83', 'Acento gráfico'],
-      ['Mineral oscuro', '#127275', 'Acento en texto'], ['Agua', '#BFE1DD', 'Acento sobre oscuro'], ['Marfil', '#F1E9DD', 'Fondo alterno'],
-      ['Fondo', '#F7F5F0', 'Fondo general'], ['Blanco', '#FFFFFF', 'Superficies'], ['Gris secundario', '#52666A', 'Texto secundario'],
+      ['Noche', '#0A1030', 'Texto principal y bloques oscuros'], ['Zafiro', '#1250E6', 'Acción principal, enlaces, foco'], ['Zafiro profundo', '#0831AC', 'Pulsado y texto sobre tinte'],
+      ['Franja', '#A9CBFF', 'La luz de la marca; acento sobre oscuro'], ['Tinte de zafiro', '#E9EFFF', 'Fondo de etiqueta funcional'], ['Perla alterna', '#F2F1EC', 'Fondo alterno'],
+      ['Perla', '#FBFAF7', 'Fondo general'], ['Blanco', '#FFFFFF', 'Superficies'], ['Gris azulado', '#565E80', 'Texto secundario'],
     ],
-    typeNote: 'Inter variable, servida desde el propio dominio. Titulares en peso 620 con interletraje negativo; texto en 400.',
+    typeNote: 'Plus Jakarta Sans para titulares y logotipo (pesos 620 y 640); Inter para el texto (400). Las dos, variables y servidas desde el propio dominio.',
     samples: [['Display', 'Tecnología para trabajar mejor'], ['Título 2', 'Un ecosistema que crece'], ['Título 3', 'Automatizar sin perder el control'], ['Entradilla', 'Herramientas diseñadas para resolver problemas reales de negocio.'], ['Texto', 'Cada producto nace de un proceso real que cuesta tiempo o genera errores.'], ['Nota', 'Representación ilustrativa con datos ficticios.']],
-    spaceNote: 'Escala de 4 px: 4, 8, 12, 16, 24, 32, 48, 64 y 96. Radios de 6, 10, 16 y 24 px. Retícula de 12 columnas con ancho máximo de 1216 px.',
+    spaceNote: 'Escala de 4 px: 4, 8, 12, 16, 24, 32, 48, 64 y 96. Radios de 6, 10, 16, 21 y 28 px (los dos últimos, los de la marca). Retícula de 12 columnas con ancho máximo de 1216 px.',
     primary: 'Acción principal', ghost: 'Acción secundaria', linkLabel: 'Enlace con flecha',
     fieldLabel: 'Campo de búsqueda', chipsLabel: 'Filtros', tableLabel: 'Tabla',
     table: { head: ['Línea', 'Qué es', 'Estado'], rows: [['Desk', 'Productividad', 'functional'], ['Core', 'Finanzas', 'prototype'], ['Insights', 'Datos', 'future']] },

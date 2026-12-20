@@ -551,7 +551,7 @@ export default {
       ]],
       ['Intellectual property', [
         'The texts, design, diagrams and code of this site are the work of its owner, unless otherwise stated. You may quote them provided you credit the source and link to the original page.',
-        'The Inter typeface is distributed under the SIL Open Font License 1.1.',
+        'The Inter and Plus Jakarta Sans typefaces are distributed under the SIL Open Font License 1.1.',
         'Any third-party trade marks and names that may be mentioned belong to their respective owners and are cited for information purposes only.',
       ]],
       ['Liability', [
@@ -610,13 +610,13 @@ export default {
     lead: 'Berceon’s identity on one page: colours, typography, spacing and components as used on this website and in the products.',
     sections: { color: 'Colour', type: 'Typography', space: 'Space and shape', brand: 'Brand and products', components: 'Components', states: 'Statuses' },
     colors: [
-      ['Graphite', '#202A2F', 'Main text'], ['Petrol', '#0E343A', 'Dark backgrounds, buttons'], ['Mineral', '#157F83', 'Graphic accent'],
-      ['Dark mineral', '#127275', 'Accent in text'], ['Water', '#BFE1DD', 'Accent on dark'], ['Ivory', '#F1E9DD', 'Alternate background'],
-      ['Background', '#F7F5F0', 'General background'], ['White', '#FFFFFF', 'Surfaces'], ['Secondary grey', '#52666A', 'Secondary text'],
+      ['Night', '#0A1030', 'Main text and dark blocks'], ['Sapphire', '#1250E6', 'Primary action, links, focus'], ['Deep sapphire', '#0831AC', 'Pressed state, text on tint'],
+      ['Strip', '#A9CBFF', 'The brand light; accent on dark'], ['Sapphire tint', '#E9EFFF', 'Functional label background'], ['Alternate pearl', '#F2F1EC', 'Alternate background'],
+      ['Pearl', '#FBFAF7', 'General background'], ['White', '#FFFFFF', 'Surfaces'], ['Blue grey', '#565E80', 'Secondary text'],
     ],
-    typeNote: 'Inter variable, served from this domain. Headings in weight 620 with negative letter-spacing; body text in 400.',
+    typeNote: 'Plus Jakarta Sans for headings and the logotype (weights 620 and 640); Inter for text (400). Both variable and served from this domain.',
     samples: [['Display', 'Technology for working better'], ['Heading 2', 'An ecosystem that grows'], ['Heading 3', 'Automate without losing control'], ['Lead', 'Tools designed to solve real business problems.'], ['Body', 'Each product starts from a real process that costs time or causes errors.'], ['Note', 'Illustrative representation with fictitious data.']],
-    spaceNote: '4 px scale: 4, 8, 12, 16, 24, 32, 48, 64 and 96. Radii of 6, 10, 16 and 24 px. 12-column grid with a maximum width of 1216 px.',
+    spaceNote: '4 px scale: 4, 8, 12, 16, 24, 32, 48, 64 and 96. Radii of 6, 10, 16, 21 and 28 px (the last two are the brand’s). 12-column grid with a maximum width of 1216 px.',
     primary: 'Primary action', ghost: 'Secondary action', linkLabel: 'Link with arrow',
     fieldLabel: 'Search field', chipsLabel: 'Filters', tableLabel: 'Table',
     table: { head: ['Line', 'What it is', 'Status'], rows: [['Desk', 'Productivity', 'functional'], ['Core', 'Finance', 'prototype'], ['Insights', 'Data', 'future']] },

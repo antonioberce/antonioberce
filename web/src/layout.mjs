@@ -29,7 +29,7 @@ export function layout({ c, page, body, assets, alternates = {}, jsonld = [], no
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${url}">
 ${altLinks}${xdef}
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#FBFAF7">
 <meta property="og:site_name" content="Berceon">
 <meta property="og:type" content="${ogType}">
 <meta property="og:title" content="${esc(page.title)}">
@@ -45,6 +45,7 @@ ${altLinks}${xdef}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Berceon Journal" href="/journal/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/${assets.css}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
@@ -53,14 +54,14 @@ ${ld}
 <a class="skip" href="#contenido">${esc(c.skip)}</a>
 <header class="site-header">
   <div class="wrap nav">
-    ${wordmark({ href: c.routes.home, label: c.homeLabel })}
+    ${wordmark({ href: c.routes.home, label: c.homeLabel, firma: true })}
     <nav aria-label="${esc(c.navLabel)}">
       <ul class="nav-links">
         <li>
           <button class="nav-link${page.section === 'products' ? ' current' : ''}" type="button" aria-expanded="false" aria-controls="mega" data-mega-trigger>${esc(nav.products)}${chevron}</button>
           <div class="mega" id="mega">
             <div class="mega-main">
-              ${products.map(([k, l, st]) => `<a class="mega-item" href="${c.routes[k]}">${mono(l)}<span><strong>Berceon ${esc(c.products[k].name)} ${pill(st, c)}</strong><span class="d">${esc(c.products[k].short)}</span></span></a>`).join('')}
+              ${products.map(([k, l, st]) => `<a class="mega-item" href="${c.routes[k]}">${mono(k)}<span><strong>Berceon ${esc(c.products[k].name)} ${pill(st, c)}</strong><span class="d">${esc(c.products[k].short)}</span></span></a>`).join('')}
             </div>
             <div class="mega-side">
               <h3>${esc(c.futureTitle)}</h3>
@@ -85,7 +86,7 @@ ${ld}
   <nav aria-label="${esc(c.menuLabel)}">
     <h2>${esc(nav.products)}</h2>
     <div class="drawer-products">
-      ${products.map(([k, l, st]) => `<a href="${c.routes[k]}">${mono(l)}<span><strong>Berceon ${esc(c.products[k].name)}</strong><span class="d">${esc(c.products[k].short)}</span></span>${pill(st, c)}</a>`).join('')}
+      ${products.map(([k, l, st]) => `<a href="${c.routes[k]}">${mono(k)}<span><strong>Berceon ${esc(c.products[k].name)}</strong><span class="d">${esc(c.products[k].short)}</span></span>${pill(st, c)}</a>`).join('')}
     </div>
     <div class="drawer-links">
       <a href="${c.routes.products}">${esc(c.allProducts)}${arrow}</a>
@@ -103,7 +104,7 @@ ${body}
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <span class="wordmark">${symbol('#F7F5F0')}<span>Berceon</span></span>
+        <span class="wordmark">${symbol(true)}<span>Berceon</span></span>
         <p>${esc(c.footer.tagline)}</p>
       </div>
       <nav aria-label="${esc(c.footer.products)}">

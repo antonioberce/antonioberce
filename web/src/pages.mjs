@@ -3,8 +3,8 @@ import {
   ecosystem, deskWindow, coreArch, docFlow, cta, wordmark, symbol, demoBtn, STATUS, DEMOS,
 } from './components.mjs';
 
-const tag = (c, key, status, letter) =>
-  `<p class="product-tag">${mono(letter)}<span class="name">${productName(c.products[key].name)}</span>${pill(status, c)}</p>`;
+const tag = (c, key, status) =>
+  `<p class="product-tag">${mono(key)}<span class="name">${productName(c.products[key].name)}</span>${pill(status, c)}</p>`;
 const ticks = (items) => `<ul class="ticks">${items.map((t) => `<li><span>${esc(t)}</span></li>`).join('')}</ul>`;
 const paras = (arr, cls = '') => arr.map((p) => `<p${cls ? ` class="${cls}"` : ''}>${p}</p>`).join('');
 
@@ -69,7 +69,7 @@ const futureLines = (c, t) => `
         const k = n.toLowerCase();
         return `
       <article class="col reveal" style="--d:${i * 0.08}s">
-        <h3>${mono(n[0], 'sm')}<span>${productName(n)}</span></h3>
+        <h3>${mono(n, 'sm')}<span>${productName(n)}</span></h3>
         <p>${esc(d)}</p>
         <p class="from"><b>${esc(t.today)}</b> ${esc(from)}</p>
         ${pill(STATUS[k], c)}
@@ -129,7 +129,7 @@ export function home(c, { posts }) {
     ${head({ kicker: t.eco.kicker, title: esc(t.eco.title), lead: esc(t.eco.lead) })}
     <div class="index">
       ${t.eco.rows.map(([key, name, desc, st], i) => {
-        const inner = `<span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${mono(name[0], 'sm')}<span>${productName(name)}</span></h3><p>${esc(desc)}</p>${pill(STATUS[name.toLowerCase()] || st, c)}`;
+        const inner = `<span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${mono(name, 'sm')}<span>${productName(name)}</span></h3><p>${esc(desc)}</p>${pill(STATUS[name.toLowerCase()] || st, c)}`;
         return key
           ? `<a class="index-row reveal" href="${c.routes[key]}">${inner}${arrow.replace('<svg', '<svg class="go"')}</a>`
           : `<div class="index-row reveal">${inner}<span></span></div>`;
@@ -219,7 +219,7 @@ export function product(c, key) {
   <div class="wrap grid">
     <div class="ph-copy">
       <nav aria-label="breadcrumb" class="reveal"><ol class="crumbs"><li><a href="${c.routes.products}">${esc(c.nav.products)}</a></li><li aria-current="page">${esc(t.title)}</li></ol></nav>
-      <div class="reveal" style="margin-top:var(--s-6);--d:.05s">${tag(c, key, STATUS[key], t.letter)}</div>
+      <div class="reveal" style="margin-top:var(--s-6);--d:.05s">${tag(c, key, STATUS[key])}</div>
       <h1 class="long reveal" style="--d:.08s">${esc(t.h1)}</h1>
       <p class="lead reveal" style="--d:.12s">${esc(t.lead)}</p>
       <div class="actions reveal" style="--d:.16s">${DEMOS[key] ? demoBtn(c, key) : ''}${btn(t.cta[0], c.routes[t.cta[1]], { ghost: !!DEMOS[key] })}</div>
@@ -298,7 +298,7 @@ ${t.principles ? `
       ${t.related.map(([n, d], i) => {
         const k = n.toLowerCase();
         const href = c.routes[k];
-        return `<article class="col reveal" style="--d:${i * 0.08}s"><h3>${mono(n[0], 'sm')}<span>${productName(n)}</span></h3><p>${esc(d)}</p>${href ? `<p style="margin-top:1rem">${link(`Berceon ${n}`, href)}</p>` : ''}</article>`;
+        return `<article class="col reveal" style="--d:${i * 0.08}s"><h3>${mono(n, 'sm')}<span>${productName(n)}</span></h3><p>${esc(d)}</p>${href ? `<p style="margin-top:1rem">${link(`Berceon ${n}`, href)}</p>` : ''}</article>`;
       }).join('')}
     </div>
   </div>
@@ -434,7 +434,7 @@ export function about(c) {
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker reveal">${esc(t.kicker)}</p>
-    <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.042em;max-width:14ch">${esc(t.h1)}</h1>
+    <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.03em;max-width:14ch">${esc(t.h1)}</h1>
     <p class="lead reveal" style="--d:.1s">${esc(t.lead)}</p>
   </div>
 </section>
@@ -465,7 +465,7 @@ export function contact(c) {
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker reveal">${esc(t.kicker)}</p>
-    <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.042em">${esc(t.h1)}</h1>
+    <h1 class="reveal" style="--d:.05s;font-size:var(--fs-display);letter-spacing:-.03em">${esc(t.h1)}</h1>
     <p class="lead reveal" style="--d:.1s">${esc(t.lead)}</p>
   </div>
 </section>
@@ -527,7 +527,7 @@ export function system(c) {
     <div class="b">${inner}</div>
   </div>
 </section>`;
-  const light = (hex) => ['#BFE1DD', '#F1E9DD', '#F7F5F0', '#FFFFFF'].includes(hex);
+  const light = (hex) => ['#A9CBFF', '#E9EFFF', '#F2F1EC', '#FBFAF7', '#FFFFFF'].includes(hex);
   return `
 <section class="page-hero">
   <div class="wrap">
@@ -538,13 +538,13 @@ export function system(c) {
 </section>
 ${sec(S.color, `<div class="swatches">${t.colors.map(([n, hex, use]) => `<div class="swatch"><i style="background:${hex}${light(hex) ? ';box-shadow:inset 0 -1px 0 var(--line)' : ''}"></i><div><strong>${esc(n)}</strong><code>${hex}</code><br>${esc(use)}</div></div>`).join('')}</div>`)}
 ${sec(S.type, `<p class="muted" style="margin-bottom:var(--s-6)">${esc(t.typeNote)}</p><div class="spec">
-  ${t.samples.map(([n, s], i) => `<div class="spec-row"><span>${esc(n)}</span><div style="${['font-size:var(--fs-display);font-weight:620;letter-spacing:-.042em;line-height:1.02', 'font-size:var(--fs-h2);font-weight:620;letter-spacing:-.032em;line-height:1.08', 'font-size:var(--fs-h3);font-weight:620;letter-spacing:-.02em', 'font-size:var(--fs-lead);color:var(--muted)', '', 'font-size:var(--fs-micro);color:var(--muted)'][i]}">${esc(s)}</div></div>`).join('')}
+  ${t.samples.map(([n, s], i) => `<div class="spec-row"><span>${esc(n)}</span><div style="${['font-family:var(--font-display);font-size:var(--fs-display);font-weight:620;letter-spacing:-.03em;line-height:1.04', 'font-family:var(--font-display);font-size:var(--fs-h2);font-weight:620;letter-spacing:-.024em;line-height:1.08', 'font-family:var(--font-display);font-size:var(--fs-h3);font-weight:620;letter-spacing:-.02em', 'font-size:var(--fs-lead);color:var(--muted)', '', 'font-size:var(--fs-micro);color:var(--muted)'][i]}">${esc(s)}</div></div>`).join('')}
 </div>`)}
 ${sec(S.space, `<p class="muted">${esc(t.spaceNote)}</p><div class="demo" style="margin-top:var(--s-5);align-items:flex-end">${[4, 8, 12, 16, 24, 32, 48, 64, 96].map((n) => `<div style="text-align:center" class="micro muted"><div style="width:${n}px;height:${n}px;background:var(--mineral);border-radius:2px;margin:0 auto .4rem"></div>${n}</div>`).join('')}</div>
-<div class="demo" style="margin-top:var(--s-6)">${[6, 10, 16, 24].map((r) => `<div style="width:5rem;height:5rem;border-radius:${r}px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line-strong);display:grid;place-items:center" class="micro muted">${r}px</div>`).join('')}</div>`)}
+<div class="demo" style="margin-top:var(--s-6)">${[6, 10, 16, 21, 28].map((r) => `<div style="width:5rem;height:5rem;border-radius:${r}px;background:var(--ivory);box-shadow:inset 0 0 0 1px var(--line-strong);display:grid;place-items:center" class="micro muted">${r}px</div>`).join('')}</div>`)}
 ${sec(S.brand, `<div class="demo">${wordmark()}${wordmark({ product: 'Desk' })}${wordmark({ product: 'Core' })}${wordmark({ product: 'Docs' })}</div>
-<div class="demo dark pad" style="margin-top:var(--s-5)"><span class="wordmark">${symbol('#F7F5F0')}<span>Berceon</span></span><span class="wordmark">${symbol('#F7F5F0')}<span>Berceon</span><span class="prod">Journal</span></span></div>
-<div class="demo" style="margin-top:var(--s-5)">${['D', 'C', 'D', 'F', 'I', 'L', 'J'].map((l) => mono(l, 'lg')).join('')}${mono('D')}${mono('D', 'sm')}</div>`)}
+<div class="demo dark pad" style="margin-top:var(--s-5)"><span class="wordmark">${symbol(true)}<span>Berceon</span></span><span class="wordmark">${symbol(true)}<span>Berceon</span><span class="prod">Journal</span></span></div>
+<div class="demo" style="margin-top:var(--s-5)">${['desk', 'core', 'docs', 'flow', 'insights', 'labs', 'journal'].map((k) => mono(k, 'lg')).join('')}${mono('desk')}${mono('desk', 'sm')}</div>`)}
 ${sec(S.states, `<div class="demo">${pill('functional', c)}${pill('prototype', c)}${pill('future', c)}</div><div class="demo dark pad" style="margin-top:var(--s-5)">${pill('functional', c)}${pill('prototype', c)}${pill('future', c)}</div>`)}
 ${sec(S.components, `<div class="spec">
   <div class="spec-row"><span>${esc(t.primary)}</span><div class="demo">${btn(t.primary, '#')}${btn(t.ghost, '#', { ghost: true })}${link(t.linkLabel, '#')}</div></div>

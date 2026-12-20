@@ -1,13 +1,16 @@
-// Componentes reutilizables (plantillas de cadena). Sin dependencias.
+// Componentes reutilizables (plantillas de cadena). Sin dependencias externas.
+import { mark, MARK_KEYS } from './marca.mjs';
 
 export const esc = (s = '') => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const BANDS = (top = 'currentColor') => `<path fill="${top}" d="M3 73 L43 33 Q57 19 74 19 H111 Q113 19 112 22 Q104 43 84 44 H73 Q55 44 43 57 L32 68 Q25 75 14 75 H4 Q2 75 3 73Z"/><path fill="#157F83" d="M15 99 L58 58 Q70 47 86 47 H111 Q113 47 111 50 L82 84 Q68 100 48 100 H16 Q14 100 15 99Z"/><path fill="#F1E9DD" d="M42 75 L58 59 Q70 47 86 47 H111 Q106 56 94 58 H79 Q62 58 51 68Z"/>`;
+// Símbolo de Berceon (B de cinta plegada). dark: tintas para fondo oscuro; firma: lleva la luz que recorre la costura.
+export const symbol = (dark = false, { firma = false } = {}) => mark('berceon', { variant: firma ? 'firma' : 'flat', dark });
 
-export const symbol = (top) => `<svg viewBox="0 0 116 119" aria-hidden="true" focusable="false">${BANDS(top)}</svg>`;
-
-export const wordmark = ({ href, product, label, tag = 'a' } = {}) => {
-  const inner = `${symbol()}<span>Berceon</span>${product ? `<span class="prod">${esc(product)}</span>` : ''}`;
+export const wordmark = ({ href, product, label, tag = 'a', dark = false, firma = false } = {}) => {
+  // Con producto, el bloque lleva el símbolo del producto: «Berceon» en 640 y el nombre en 400.
+  const k = product && String(product).toLowerCase();
+  const sym = k && MARK_KEYS.includes(k) ? mark(k, { variant: firma ? 'firma' : 'flat', dark }) : symbol(dark, { firma });
+  const inner = `${sym}<span>Berceon</span>${product ? `<span class="prod">${esc(product)}</span>` : ''}`;
   return href
     ? `<a class="wordmark" href="${href}" aria-label="${esc(label || 'Berceon')}">${inner}</a>`
     : `<${tag === 'a' ? 'span' : tag} class="wordmark">${inner}</${tag === 'a' ? 'span' : tag}>`;
@@ -17,7 +20,13 @@ export const wordmark = ({ href, product, label, tag = 'a' } = {}) => {
 export const STATUS = { desk: 'functional', core: 'prototype', docs: 'prototype', flow: 'prototype', insights: 'future', labs: 'future' };
 export const DEMOS = { core: 'https://core.berceon.es/', flow: 'https://flow.berceon.es/', desk: 'https://desk-demo.berceon.es/' };
 
-export const mono = (letter, size = '') => `<span class="mono ${size}" aria-hidden="true">${esc(letter)}</span>`;
+// Símbolo de producto. key: desk, core, docs, flow, insights, labs o journal (también acepta el nombre).
+// Hasta 48 px se usa la versión plana; en tamaño grande, la completa con degradados y destello.
+export const mono = (key, size = '', { dark = false } = {}) => {
+  const k = String(key).toLowerCase();
+  if (!MARK_KEYS.includes(k)) throw new Error(`Símbolo desconocido: ${key}`);
+  return `<span class="mono ${size}" aria-hidden="true">${mark(k, { variant: size === 'lg' ? 'full' : 'flat', dark })}</span>`;
+};
 
 export const pill = (status, c) => `<span class="pill ${status}">${esc(c.status[status])}</span>`;
 
@@ -62,23 +71,23 @@ export const miniDoc = (v) => `
 
 export const ecosystem = (c, v) => `
 <figure class="eco reveal" style="--d:.1s" aria-label="${esc(v.aria)}">
-  <svg class="eco-bands" viewBox="0 0 116 119" aria-hidden="true">${BANDS('#F7F5F0')}</svg>
+  <span class="eco-light" aria-hidden="true"></span>
   <div class="eco-top">
-    <span class="wordmark">${symbol('#F7F5F0')}<span>Berceon</span></span>
+    <span class="wordmark">${symbol(true)}<span>Berceon</span></span>
     <span class="t">${esc(v.title)}</span>
   </div>
   <div class="eco-main">
     <a class="eco-tile wide" href="${c.routes.desk}">
-      <header><strong>${mono('D', 'sm')}Berceon Desk</strong>${pill(STATUS.desk, c)}</header>
+      <header><strong>${mono('desk', 'sm')}Berceon Desk</strong>${pill(STATUS.desk, c)}</header>
       ${miniTasks(v)}
     </a>
     <a class="eco-tile" href="${c.routes.core}">
-      <header><strong>${mono('C', 'sm')}Core</strong>${pill(STATUS.core, c)}</header>
+      <header><strong>${mono('core', 'sm')}Core</strong>${pill(STATUS.core, c)}</header>
       ${miniFlow(v)}
       <p>${esc(v.coreNote)}</p>
     </a>
     <a class="eco-tile" href="${c.routes.docs}">
-      <header><strong>${mono('D', 'sm')}Docs</strong>${pill(STATUS.docs, c)}</header>
+      <header><strong>${mono('docs', 'sm')}Docs</strong>${pill(STATUS.docs, c)}</header>
       ${miniDoc(v)}
     </a>
   </div>
@@ -89,7 +98,7 @@ export const ecosystem = (c, v) => `
 
 export const deskWindow = (v) => `
 <div class="window" role="img" aria-label="${esc(v.aria)}">
-  <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span><span class="wordmark">${symbol()}<span>Berceon</span><span class="prod">Desk</span></span><span class="who">${esc(v.who)}</span></div>
+  <div class="window-bar"><span class="dots"><i></i><i></i><i></i></span>${wordmark({ product: 'Desk' })}<span class="who">${esc(v.who)}</span></div>
   <div class="desk">
     <div class="desk-side">
       ${v.nav.map((n, i) => `<span${i === 0 ? ' class="on"' : ''}>${esc(n)}</span>`).join('')}

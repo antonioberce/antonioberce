@@ -22,7 +22,7 @@ node tests/check.cjs http://localhost:4173 ../../berceon   # pruebas (Playwright
 | `src/pages.mjs` | Plantillas de cada página |
 | `src/i18n/es.mjs`, `en.mjs` | Todos los textos. Añadir `pt.mjs` y el código en `LANGS` (build.mjs) activa el portugués |
 | `content/journal/<idioma>/*.md` | Artículos del Journal en Markdown con cabecera YAML |
-| `static/` | Tipografía Inter (SIL OFL), iconos, imagen social y capturas |
+| `static/` | Tipografías Inter y Plus Jakarta Sans (SIL OFL), iconos, imagen social y capturas |
 | `tests/` | Servidor local, pruebas automáticas, capturas y generación de iconos |
 
 ## Journal
