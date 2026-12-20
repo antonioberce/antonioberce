@@ -65,7 +65,7 @@ ${ld}
             </div>
             <div class="mega-side">
               <h3>${esc(c.futureTitle)}</h3>
-              <ul>${['flow', 'insights', 'labs'].map((k) => `<li><strong>${esc(c.products[k].name)}</strong><span>${esc(c.products[k].short)}</span></li>`).join('')}</ul>
+              <ul>${['flow', 'insights', 'labs', 'agents'].map((k) => `<li><strong>${esc(c.products[k].name)}</strong><span>${esc(c.products[k].short)}</span></li>`).join('')}</ul>
               <a class="link" href="${c.routes.products}">${esc(c.allProducts)}${arrow}</a>
             </div>
           </div>
@@ -111,7 +111,7 @@ ${body}
         <h2>${esc(c.footer.products)}</h2>
         <ul>
           ${products.map(([k]) => `<li><a href="${c.routes[k]}">Berceon ${esc(c.products[k].name)}</a></li>`).join('')}
-          ${['flow', 'insights', 'labs'].map((k) => `<li class="soon">${esc(c.products[k].name)} <small>${esc(c.status[STATUS[k]])}</small></li>`).join('')}
+          ${['flow', 'insights', 'labs', 'agents'].map((k) => `<li class="soon">${esc(c.products[k].name)} <small>${esc(c.status[STATUS[k]])}</small></li>`).join('')}
         </ul>
       </nav>
       <nav aria-label="Berceon">

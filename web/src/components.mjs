@@ -17,10 +17,10 @@ export const wordmark = ({ href, product, label, tag = 'a', dark = false, firma 
 };
 
 // Estado de cada línea (única fuente) y demos públicas (solo datos ficticios).
-export const STATUS = { desk: 'functional', core: 'prototype', docs: 'prototype', flow: 'prototype', insights: 'future', labs: 'future' };
+export const STATUS = { desk: 'functional', core: 'prototype', docs: 'prototype', flow: 'prototype', insights: 'future', labs: 'future', agents: 'future' };
 export const DEMOS = { core: 'https://core.berceon.es/', flow: 'https://flow.berceon.es/', desk: 'https://desk-demo.berceon.es/' };
 
-// Símbolo de producto. key: desk, core, docs, flow, insights, labs o journal (también acepta el nombre).
+// Símbolo de producto. key: desk, core, docs, flow, insights, labs, agents o journal (también acepta el nombre).
 // Hasta 48 px se usa la versión plana; en tamaño grande, la completa con degradados y destello.
 export const mono = (key, size = '', { dark = false } = {}) => {
   const k = String(key).toLowerCase();

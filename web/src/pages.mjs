@@ -65,7 +65,7 @@ const futureLines = (c, t) => `
 <section class="section" id="futuro">
   <div class="wrap">
     ${head({ kicker: t.kicker, title: esc(t.title), lead: esc(t.lead) })}
-    <div class="cols">
+    <div class="cols${t.items.length === 4 ? ' four' : ''}">
       ${t.items.map(([n, d, from], i) => {
         const k = n.toLowerCase();
         return `
