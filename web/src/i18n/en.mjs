@@ -123,15 +123,16 @@ export default {
     description: 'Berceon brings together tools for financial intelligence, productivity, data and automation, designed to solve real business problems.',
     hero: {
       kicker: 'Technology at the service of business',
-      title: 'Technology for a <em>smarter</em> way of working.',
-      lead: 'Berceon brings together tools for financial intelligence, productivity, data and automation, designed to solve real business problems.',
+      title: 'Technology for <em>smarter work.</em>',
+      lead: 'Tools to manage financial operations, organise work and automate processes.',
       primary: 'Explore the products',
-      secondary: 'Discover Berceon',
+      secondary: 'About Berceon',
+      crystal: {label: 'Glass B. Drag to rotate or use the arrow keys.', rotate: 'Rotate 360°', pause: 'Pause rotation', front: 'Front view'},
       note: 'An independent project under construction. Each product states its actual status: functional, prototype or future line.',
     },
     eco: {
       kicker: 'The ecosystem',
-      title: 'Seven lines of work and one shared view of technology.',
+      title: 'Eight areas of work, one shared vision.',
       lead: 'Each line starts from a specific problem and shares the same principles as the rest: clear data, automation under control and decisions overseen by people.',
       rows: [
         ['desk', 'Desk', 'Productivity and intelligent organisation: tasks, calendar, goals and AI assistants in a single workspace.'],

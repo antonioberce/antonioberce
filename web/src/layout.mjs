@@ -46,7 +46,7 @@ ${altLinks}${xdef}
 <link rel="alternate" type="application/rss+xml" title="Berceon Journal" href="/journal/feed.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/${assets.css}">
+<link rel="stylesheet" href="/assets/${assets.css}">${page.path === c.routes.home ? '<link rel="stylesheet" href="/assets/crystal/fusion.css"><script defer src="/assets/crystal/glass.js"></script>' : ''}
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
 </head>

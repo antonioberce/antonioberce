@@ -123,15 +123,16 @@ export default {
     description: 'Berceon reúne herramientas de inteligencia financiera, productividad, datos y automatización diseñadas para resolver problemas reales de negocio.',
     hero: {
       kicker: 'La tecnología al servicio del negocio',
-      title: 'Tecnología para una forma más <em>inteligente</em> de trabajar.',
-      lead: 'Berceon reúne herramientas de inteligencia financiera, productividad, datos y automatización diseñadas para resolver problemas reales de negocio.',
+      title: 'Tecnología para trabajar con <em>inteligencia.</em>',
+      lead: 'Herramientas para gestionar operaciones financieras, organizar el trabajo y automatizar procesos.',
       primary: 'Explorar productos',
-      secondary: 'Descubrir Berceon',
+      secondary: 'Sobre Berceon',
+      crystal: {label: 'B de cristal. Arrastra para girar o usa las flechas.', rotate: 'Girar 360°', pause: 'Pausar giro', front: 'Vista frontal'},
       note: 'Proyecto independiente en construcción. Cada producto indica su estado real: funcional, prototipo o línea futura.',
     },
     eco: {
       kicker: 'El ecosistema',
-      title: 'Siete líneas de trabajo y una misma forma de entender la tecnología.',
+      title: 'Ocho líneas de trabajo, una misma visión.',
       lead: 'Cada línea parte de un problema concreto y comparte criterio con las demás: datos claros, automatización con control y decisiones supervisadas por personas.',
       rows: [
         ['desk', 'Desk', 'Productividad y organización inteligente: tareas, agenda, objetivos y asistentes de IA en un único espacio de trabajo.'],
