@@ -118,10 +118,19 @@ export function home(c, { posts }) {
       <p class="kicker reveal">${esc(t.hero.kicker)}</p>
       <h1 class="reveal" style="--d:.05s">${t.hero.title}</h1>
       <p class="lead reveal" style="--d:.1s">${esc(t.hero.lead)}</p>
-      <div class="actions reveal" style="--d:.15s">${btn(t.hero.primary, c.routes.products)}${btn(t.hero.secondary, c.routes.about, { ghost: true })}</div>
-      <p class="hero-note reveal" style="--d:.2s">${esc(t.hero.note)}</p>
+      <div class="actions reveal" style="--d:.15s">${btn(t.hero.primary, '#ecosistema')}${btn(t.hero.secondary, c.routes.about, { ghost: true })}</div>
     </div>
-    <div class="hero-visual">${ecosystem(c, c.visuals.eco)}</div>
+    <div class="hero-visual"><div class="sculpture">
+      <div id="crystal" tabindex="0" role="group" aria-label="${esc(t.hero.crystal.label)}">
+        <div class="shadow"></div><canvas aria-hidden="true"></canvas>
+        <img src="/assets/crystal/front.webp" width="720" height="720" alt="Berceon" draggable="false" fetchpriority="high">
+      </div>
+      <div class="rotate" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 16C-2 13 1 7 12 7S27 15 13 17M16 13L12 17L16 20"/></svg>
+        <button id="turn" type="button" data-pause="${esc(t.hero.crystal.pause)}">${esc(t.hero.crystal.rotate)}</button>
+        <button type="button" id="home">${esc(t.hero.crystal.front)}</button>
+      </div>
+    </div></div>
   </div>
 </section>
 
