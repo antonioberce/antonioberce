@@ -49,12 +49,12 @@ Las referencias `[1]`, `[2]` del texto enlazan con la lista de fuentes. **Para p
 
 - Sin cookies, sin analítica y sin recursos de terceros (la tipografía se sirve desde el propio dominio).
 - Tres estados de producto y solo tres: Funcional, Prototipo, Línea futura.
-- Las únicas demostraciones enlazadas son las públicas (`core.berceon.es`, `flow.berceon.es`), que solo contienen datos ficticios. El estado de cada línea y las URL de las demos están en `src/components.mjs` (`STATUS`, `DEMOS`).
+- Las únicas demostraciones enlazadas son las públicas (`core.berceon.es`, `flow.berceon.es`, `desk-demo.berceon.es`), que solo contienen datos ficticios. El estado de cada línea y las URL de las demos están en `src/components.mjs` (`STATUS`, `DEMOS`).
 - Objetivos medidos en cada cambio: Lighthouse ≥ 95, sin incidencias de axe, sin desbordamiento horizontal a 390, 768 y 1440 px.
 
 ## Demo de Berceon Desk (`desk-demo/`)
 
-`desk-demo/` contiene la demostración pública de Berceon Desk ya compilada: datos ficticios y un servidor simulado en el navegador, sin cuentas ni conexiones. **No se edita a mano** y berceon.es no la publica, porque Render publica solo `berceon/`. Se sirve en su propio subdominio, como un segundo sitio estático de Render con directorio de publicación `desk-demo`.
+`desk-demo/` contiene la demostración pública de Berceon Desk ya compilada: datos ficticios y un servidor simulado en el navegador, sin cuentas ni conexiones. **No se edita a mano** y berceon.es no la publica, porque Render publica solo `berceon/`. Se sirve en `https://desk-demo.berceon.es/`, como un segundo sitio estático de Render con directorio de publicación `desk-demo`.
 
 Para regenerarla desde el repositorio de Desk (rama del modo demostración):
 

@@ -154,7 +154,7 @@ export default {
       lead: 'Desk es un espacio de trabajo personal que une tareas, calendario, notas y objetivos, y que deja a los asistentes de IA preparar el trabajo mientras tú decides. Es la primera aplicación de Berceon y está en uso diario.',
       ticks: ['Tres prioridades al día y una jornada organizada por bloques.', 'Objetivos con pasos, entregables y seguimiento.', 'Asistentes conectados que proponen; tú apruebas.'],
       cta: 'Conocer Desk',
-      caption: 'Representación ilustrativa con datos ficticios. La aplicación es de uso personal y no está abierta al público.',
+      caption: 'Representación ilustrativa con datos ficticios. La aplicación personal es privada; la demo pública usa datos ficticios.',
     },
     docs: {
       title: 'Documentos que se leen, se comprueban y se entienden.',
@@ -242,7 +242,7 @@ export default {
       facts: [
         ['status', 'Funcional, en uso diario'],
         ['audience', 'Profesionales que organizan su propio trabajo'],
-        ['availability', 'Uso personal. No está abierto al público'],
+        ['availability', 'Aplicación de uso personal privado. Demo pública con datos ficticios'],
         ['origin', 'Desarrollo propio. Antes, «Oficina de Antonio»'],
       ],
       caption: 'Capturas reales de la aplicación en un entorno local de pruebas, con datos ficticios.',
@@ -272,7 +272,7 @@ export default {
       },
       roadmap: [
         ['Hoy', 'Aplicación en uso diario por una persona. Nueva identidad como Berceon Desk.'],
-        ['Siguiente', 'Entorno de demostración público con datos ficticios, para probar la aplicación sin cuenta.'],
+        ['Demo pública', 'Entorno de demostración con datos ficticios, para probar la aplicación sin cuenta.'],
         ['Más adelante', 'Configuración para otros usuarios. Sin fecha: dependerá de lo que enseñe el uso.'],
       ],
       related: [
@@ -280,7 +280,7 @@ export default {
         ['Flow', 'Flow reúne procedimientos paso a paso y mapas de proceso; hoy es un prototipo con demo pública.'],
         ['Insights', 'Los resúmenes y las métricas de actividad apuntan a la línea de analítica.'],
       ],
-      ctaBlock: { kicker: 'Berceon Desk', title: '¿Quieres saber cómo funciona?', lead: 'Desk no está abierto al público, pero puedo enseñarte cómo está construido y qué he aprendido usándolo.', primary: 'Contactar' },
+      ctaBlock: { kicker: 'Berceon Desk', title: '¿Quieres saber cómo funciona?', lead: 'La aplicación personal sigue siendo privada. Puedes probar la demo con datos ficticios o contactar conmigo para saber cómo está construida.', primary: 'Contactar' },
     },
     core: {
       title: 'Berceon Core',
@@ -546,7 +546,7 @@ export default {
         '«Berceon» es el nombre de un proyecto personal. No corresponde a una sociedad mercantil constituida ni inscrita.',
       ]],
       ['Naturaleza del sitio', [
-        'Este sitio (berceon.es) tiene carácter informativo. No ofrece servicios de pago y no permite contratar ni comprar. Sus únicas zonas interactivas son las demostraciones de producto, publicadas en subdominios propios (core.berceon.es y flow.berceon.es), que solo contienen datos ficticios.',
+        'Este sitio (berceon.es) tiene carácter informativo. No ofrece servicios de pago y no permite contratar ni comprar. Sus únicas zonas interactivas son las demostraciones de producto, publicadas en subdominios propios (core.berceon.es, flow.berceon.es y desk-demo.berceon.es), que solo contienen datos ficticios.',
         'Los productos descritos indican su estado real (funcional, prototipo o línea futura). La descripción de una línea futura no supone un compromiso de disponibilidad ni de plazos.',
       ]],
       ['Propiedad intelectual', [
@@ -572,7 +572,7 @@ export default {
     sections: [
       ['En pocas palabras', [
         'Este sitio no usa cookies, no incluye herramientas de analítica ni de publicidad, no carga recursos de terceros y no tiene formularios. No se elabora ningún perfil de quien lo visita.',
-        'Las demos (core.berceon.es y flow.berceon.es) guardan tus preferencias y los cambios que hagas en el almacenamiento local de tu navegador. No envían esos datos a ningún servidor, no usan cookies de seguimiento y solo contienen datos ficticios.',
+        'Las demos (core.berceon.es, flow.berceon.es y desk-demo.berceon.es) guardan tus preferencias y los cambios que hagas en el almacenamiento local de tu navegador. No envían esos datos a ningún servidor, no usan cookies de seguimiento y solo contienen datos ficticios.',
       ]],
       ['Responsable', [
         `Antonio Rodríguez Berceruelo. Contacto: <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
@@ -589,7 +589,7 @@ export default {
         'Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección de contacto. Si consideras que no se han atendido correctamente, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
       ]],
       ['Demos de producto', [
-        'Las demostraciones de Berceon Core (core.berceon.es) y Berceon Flow (flow.berceon.es) se publican en subdominios propios y solo contienen datos ficticios.',
+        'Las demostraciones de Berceon Core (core.berceon.es), Berceon Flow (flow.berceon.es) y Berceon Desk (desk-demo.berceon.es) se publican en subdominios propios y solo contienen datos ficticios.',
         'Para funcionar, guardan en el almacenamiento local de tu navegador tus preferencias y los cambios que hagas en ellas. Esos datos no se envían a ningún servidor y puedes borrarlos cuando quieras desde los ajustes del navegador.',
         'Las demos no usan cookies de seguimiento, analítica ni publicidad. Como en este sitio, el proveedor de alojamiento puede registrar los datos técnicos de cada petición.',
       ]],

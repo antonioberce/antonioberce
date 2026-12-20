@@ -15,7 +15,7 @@ export const wordmark = ({ href, product, label, tag = 'a' } = {}) => {
 
 // Estado de cada línea (única fuente) y demos públicas (solo datos ficticios).
 export const STATUS = { desk: 'functional', core: 'prototype', docs: 'prototype', flow: 'prototype', insights: 'future', labs: 'future' };
-export const DEMOS = { core: 'https://core.berceon.es/', flow: 'https://flow.berceon.es/' };
+export const DEMOS = { core: 'https://core.berceon.es/', flow: 'https://flow.berceon.es/', desk: 'https://desk-demo.berceon.es/' };
 
 export const mono = (letter, size = '') => `<span class="mono ${size}" aria-hidden="true">${esc(letter)}</span>`;
 

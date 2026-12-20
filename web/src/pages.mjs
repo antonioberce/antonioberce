@@ -34,7 +34,7 @@ const featureDesk = (c, t) => `
       <h2>${esc(t.title)}</h2>
       <p class="lead">${esc(t.lead)}</p>
       ${ticks(t.ticks)}
-      <div class="actions">${btn(t.cta, c.routes.desk)}</div>
+      <div class="actions">${demoBtn(c, 'desk')}${btn(t.cta, c.routes.desk, { ghost: true })}</div>
     </div>
     <figure class="feature-visual reveal" style="--d:.1s">
       ${deskWindow(c.visuals.desk)}
