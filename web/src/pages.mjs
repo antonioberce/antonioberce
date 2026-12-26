@@ -230,7 +230,12 @@ ${cta(c, c.home.cta)}`;
 export function product(c, key) {
   const t = c.product[key];
   const L = c.product.labels;
-  const shots = t.shots ? `<div class="shots"><div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span></div><img src="/assets/desk/hoy-1440.webp" width="1600" height="1000" alt="${esc(t.shots.desktop)}" decoding="async"></div><div class="phone"><img src="/assets/desk/hoy-390.webp" width="640" height="1385" alt="${esc(t.shots.mobile)}" loading="lazy" decoding="async"></div></div>` : '';
+  const shots = t.shots ? `<div class="shots">
+    <div class="window"><div class="window-bar"><span class="dots"><i></i><i></i><i></i></span></div>
+      <img src="/assets/desk/hoy-1440.webp" width="1440" height="900" alt="${esc(t.shots.desktop)}" loading="lazy" decoding="async">
+    </div>
+    <div class="phone"><img src="/assets/desk/hoy-390.webp" width="780" height="1688" alt="${esc(t.shots.mobile)}" loading="lazy" decoding="async"></div>
+  </div>` : '';
   const visual = shots ? shots : key === 'desk' ? deskWindow(c.visuals.desk) : key === 'core' ? coreArch(c.visuals.core) : docFlow(c.visuals.docs);
   const dark = key === 'core';
   return `
@@ -258,6 +263,19 @@ export function product(c, key) {
     </figure>
   </div>
 </section>
+
+${t.demoGuide ? `
+<section class="section" aria-labelledby="recorrido-demo">
+  <div class="wrap split">
+    <div class="a reveal">
+      <h2 id="recorrido-demo">${esc(t.demoGuide.title)}</h2>
+      <div class="actions">${demoBtn(c, key)}</div>
+    </div>
+    <div class="b reveal">
+      <dl class="deflist">${t.demoGuide.steps.map(([action, detail]) => `<div><dt>${esc(action)}</dt><dd>${esc(detail)}</dd></div>`).join('')}</dl>
+    </div>
+  </div>
+</section>` : ''}
 
 <section class="section">
   <div class="wrap split">
@@ -575,6 +593,6 @@ ${sec(S.components, `<div class="spec">
   <div class="spec-row"><span>${esc(t.primary)}</span><div class="demo dark pad">${btn(t.primary, '#')}${btn(t.ghost, '#', { ghost: true })}${link(t.linkLabel, '#')}</div></div>
   <div class="spec-row"><span>${esc(t.chipsLabel)}</span><div class="demo"><span class="chip on">${esc(c.journal.all)}</span><span class="chip">${esc(c.journal.categories.fintech)}</span><span class="chip off">${esc(c.journal.categories.ideas)}</span></div></div>
   <div class="spec-row"><span>${esc(t.fieldLabel)}</span><div class="search" style="max-width:20rem"><label class="sr" for="demo-search">${esc(t.fieldLabel)}</label>${searchIcon}<input id="demo-search" type="search" placeholder="${esc(c.journal.searchPlaceholder)}"></div></div>
-  <div class="spec-row"><span>${esc(t.tableLabel)}</span><div class="table-scroll"><table class="table"><thead><tr>${t.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.table.rows.map(([a, b, st]) => `<tr><td><strong>${esc(a)}</strong></td><td>${esc(b)}</td><td>${pill(st, c)}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="spec-row"><span>${esc(t.tableLabel)}</span><div class="table-scroll" tabindex="0" role="region" aria-label="${esc(t.tableLabel)}"><table class="table"><thead><tr>${t.table.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.table.rows.map(([a, b, st]) => `<tr><td><strong>${esc(a)}</strong></td><td>${esc(b)}</td><td>${pill(st, c)}</td></tr>`).join('')}</tbody></table></div></div>
 </div>`)}`;
 }

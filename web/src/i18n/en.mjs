@@ -246,13 +246,21 @@ export default {
       facts: [
         ['status', 'Functional, in daily use'],
         ['audience', 'Professionals who organise their own work'],
-        ['availability', 'Private personal application. Public demo with fictitious data'],
-        ['origin', 'Built in-house. Formerly “Oficina de Antonio”'],
+        ['availability', 'Private personal application. Public demo in Spanish with fictitious data'],
+        ['origin', 'Personal software project'],
       ],
-      caption: 'Real screenshots of the application in a local test environment, with fictitious data.',
+      caption: 'Screenshots of the public demo on desktop and mobile. All data is fictitious.',
       shots: {
-        desktop: 'Screenshot of Berceon Desk on desktop: the “Today” view with the priorities, the day’s timeline and the working blocks. Fictitious data.',
-        mobile: 'Screenshot of Berceon Desk on mobile: the “Today” view. Fictitious data.',
+        desktop: 'Today view of the Berceon Desk demo on desktop, with sample priorities and goals.',
+        mobile: 'Today view of the demo on mobile, with priorities and the bottom navigation bar.',
+      },
+      demoGuide: {
+        title: 'Try a sample day',
+        steps: [
+          ['Open Today (Hoy)', 'Review the tasks and priorities for the sample day.'],
+          ['Go to the calendar (Agenda)', 'Switch days to see appointments alongside tasks.'],
+          ['Add something', 'Use “Apuntar” or the + button to create a note or task. Reload to restore the sample data.'],
+        ],
       },
       problem: {
         title: 'Work is spread across too many places.',
@@ -263,11 +271,10 @@ export default {
       },
       features: [
         ['Natural-language capture', 'A single sentence is enough to create a task, a note, a reminder or an event, with its date and area.'],
-        ['Three priorities a day', 'A deliberate limit: no more than three priorities a day, visible in the “Today” view.'],
-        ['A day in blocks', 'The day is organised into working blocks, and each task is assigned to the block where it fits.'],
-        ['Goals with steps and deliverables', 'Up to three goals per quarter, each with its key results, dated steps and the documents it produces.'],
+        ['Calendar and tasks in Today', 'See what is scheduled, what needs doing and what is waiting for a reply.'],
+        ['Projects and goals', 'Organise tasks by project and follow milestones for each goal.'],
         ['Connected calendars', 'External calendars are read so that commitments and tasks appear in a single agenda.'],
-        ['Connected assistants', 'Compatible AI assistants can consult the calendar and propose tasks, notes or plans through a standard connector (MCP). What they propose is approved with one tap.'],
+        ['Connected assistants', 'Compatible AI assistants can consult the calendar and prepare tasks or notes through a connector. You decide what to do with their suggestions.'],
         ['Installable app and notifications', 'It works as an installable web app on mobile, with passkey sign-in and notifications.'],
       ],
       audience: {
@@ -275,7 +282,7 @@ export default {
         body: 'Desk is designed for professionals juggling several areas at once — work, projects, personal life — who want a single place to decide what matters today. At present it has one user: its creator.',
       },
       roadmap: [
-        ['Now', 'An application in daily use by one person. New identity as Berceon Desk.'],
+        ['Now', 'An application in daily use by its creator.'],
         ['Public demo', 'A demonstration environment with fictitious data, to try the application without an account.'],
         ['Later', 'Set-up for other users. No date: it will depend on what use reveals.'],
       ],
