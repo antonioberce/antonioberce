@@ -247,12 +247,20 @@ export default {
         ['status', 'Funcional, en uso diario'],
         ['audience', 'Profesionales que organizan su propio trabajo'],
         ['availability', 'Aplicación de uso personal privado. Demo pública con datos ficticios'],
-        ['origin', 'Desarrollo propio. Antes, «Oficina de Antonio»'],
+        ['origin', 'Proyecto personal de software'],
       ],
-      caption: 'Capturas reales de la aplicación en un entorno local de pruebas, con datos ficticios.',
+      caption: 'Capturas de la demo pública en escritorio y móvil. Todos los datos son ficticios.',
       shots: {
-        desktop: 'Captura de Berceon Desk en escritorio: vista «Hoy» con las prioridades, la línea del día y los bloques de jornada. Datos ficticios.',
-        mobile: 'Captura de Berceon Desk en el móvil: vista «Hoy». Datos ficticios.',
+        desktop: 'Vista Hoy de la demo de Berceon Desk en escritorio, con prioridades y objetivos de ejemplo.',
+        mobile: 'Vista Hoy de la demo en móvil, con las prioridades y la barra de navegación inferior.',
+      },
+      demoGuide: {
+        title: 'Prueba un día de ejemplo',
+        steps: [
+          ['Abre Hoy', 'Consulta las tareas y prioridades de la jornada ficticia.'],
+          ['Pasa a Agenda', 'Cambia de día para ver sus citas junto a las tareas.'],
+          ['Apunta algo', 'Crea una nota o una tarea con «Apuntar» o el botón +. Al recargar vuelven los datos de ejemplo.'],
+        ],
       },
       problem: {
         title: 'El trabajo está repartido en demasiados sitios.',
@@ -263,11 +271,10 @@ export default {
       },
       features: [
         ['Captura en lenguaje natural', 'Una frase basta para crear una tarea, una nota, un recordatorio o un evento, con su fecha y su área.'],
-        ['Tres prioridades al día', 'Un límite deliberado: como mucho tres prioridades diarias, visibles en la vista «Hoy».'],
-        ['Jornada por bloques', 'El día se organiza en bloques de trabajo, y cada tarea se asigna al bloque en el que encaja.'],
-        ['Objetivos con pasos y entregables', 'Hasta tres objetivos por trimestre, cada uno con sus resultados clave, sus pasos fechados y los documentos que produce.'],
+        ['Agenda y tareas en Hoy', 'Consulta lo que tienes previsto, las tareas del día y lo que necesita respuesta.'],
+        ['Proyectos y objetivos', 'Organiza las tareas por proyecto y sigue sus hitos dentro de cada objetivo.'],
         ['Calendarios conectados', 'Lectura de calendarios externos para ver compromisos y tareas en una sola agenda.'],
-        ['Asistentes conectados', 'Asistentes de IA compatibles pueden consultar la agenda y proponer tareas, notas o planes mediante un conector estándar (MCP). Lo que proponen se aprueba con un toque.'],
+        ['Asistentes conectados', 'Los asistentes de IA compatibles pueden consultar la agenda y preparar tareas o notas a través de un conector. Tú decides qué hacer con sus propuestas.'],
         ['Aplicación instalable y avisos', 'Funciona como aplicación web instalable en el móvil, con acceso mediante llave de acceso (passkey) y notificaciones.'],
       ],
       audience: {
@@ -275,7 +282,7 @@ export default {
         body: 'Desk está pensado para profesionales con varias áreas a la vez —trabajo, proyectos, vida personal— que quieren un único sitio donde decidir qué importa hoy. Ahora mismo tiene un único usuario: su creador.',
       },
       roadmap: [
-        ['Hoy', 'Aplicación en uso diario por una persona. Nueva identidad como Berceon Desk.'],
+        ['Hoy', 'Aplicación en uso diario por su creador.'],
         ['Demo pública', 'Entorno de demostración con datos ficticios, para probar la aplicación sin cuenta.'],
         ['Más adelante', 'Configuración para otros usuarios. Sin fecha: dependerá de lo que enseñe el uso.'],
       ],

@@ -5,14 +5,19 @@ const fs = require('fs'); const path = require('path');
 const axeSrc = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const base = process.argv[2] || 'http://localhost:4173';
 const dir = path.resolve(__dirname, process.argv[3] || '../../berceon');
+const widths = [320, 390, 768, 1024, 1440];
+const deskPages = {
+  '/productos/desk/': { lang: 'es', title: 'Prueba un día de ejemplo', alternate: '/en/products/desk/' },
+  '/en/products/desk/': { lang: 'en', title: 'Try a sample day', alternate: '/productos/desk/' },
+};
 const routes = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (f === 'index.html') routes.push('/' + path.relative(dir, d).replace(/\\/g, '/') + (d === dir ? '' : '/')); } })(dir);
 routes.sort();
 (async () => {
   const b = await chromium.launch(); let fail = 0; const out = [];
   const links = new Set();
-  for (const w of [390, 768, 1440]) {
-    const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+  for (const w of widths) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 900 }, reducedMotion: 'reduce' });
     const p = await ctx.newPage(); const errs = [];
     p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     p.on('pageerror', (e) => errs.push(String(e)));
@@ -44,6 +49,35 @@ routes.sort();
       if (demos.some((h) => !['https://core.berceon.es/', 'https://flow.berceon.es/', 'https://desk-demo.berceon.es/'].includes(h))) problems.push('enlace a un subdominio no previsto: ' + demos.join(','));
       if (/\/(productos|products)\/core\/$/.test(r) && !demos.includes('https://core.berceon.es/')) problems.push('falta el enlace a la demo de Core');
       if (/^\/(?:en\/)?(?:(?:productos|products)\/(?:desk\/)?)?$/.test(r) && !demos.includes('https://desk-demo.berceon.es/')) problems.push('falta el enlace a la demo de Desk');
+      if (deskPages[r]) {
+        const { lang, title, alternate } = deskPages[r];
+        const guide = await p.evaluate(async (lang) => {
+          const heading = document.getElementById('recorrido-demo');
+          const section = heading?.closest('section');
+          const link = section?.querySelector('a');
+          const rect = link?.getBoundingClientRect();
+          const shots = [...document.querySelectorAll('.shots img')];
+          for (const img of shots) img.loading = 'eager';
+          await Promise.allSettled(shots.map(img => img.decode()));
+          const otherLang = lang === 'es' ? 'en' : 'es';
+          const translations = [...document.querySelectorAll('link[rel=alternate][hreflang]')];
+          return {
+            title: heading?.textContent.trim(),
+            steps: section?.querySelectorAll('dt').length,
+            href: link?.href,
+            touch: rect && rect.width >= 44 && rect.height >= 44,
+            shots: shots.length === 2 && shots.every(img =>
+              img.alt.trim() &&
+              img.naturalWidth === Number(img.getAttribute('width')) &&
+              img.naturalHeight === Number(img.getAttribute('height'))
+            ),
+            alternate: translations.find(link => link.hreflang === otherLang)?.href,
+          };
+        }, lang);
+        if (info.lang !== lang || guide.title !== title || guide.steps !== 3 || guide.href !== 'https://desk-demo.berceon.es/' || !guide.touch) problems.push('guía de la demo de Desk incompleta');
+        if (!guide.shots) problems.push('faltan capturas de Desk o sus dimensiones no coinciden');
+        if (guide.alternate !== 'https://berceon.es' + alternate) problems.push('falta el enlace a la ficha de Desk del otro idioma');
+      }
       if (axe.length) problems.push('axe: ' + axe.join(' ; '));
       if (problems.length) { fail++; out.push(`✗ ${w}px ${r}\n    ${problems.join('\n    ')}`); }
     }
@@ -68,6 +102,6 @@ routes.sort();
   if (!vis) { fail++; out.push('✗ menú móvil'); }
   await m.close(); await b.close();
   console.log(out.join('\n') || 'Sin incidencias');
-  console.log(`\n${routes.length} páginas × 3 anchos · ${links.size} enlaces internos · incidencias: ${fail}`);
+  console.log(`\n${routes.length} páginas × ${widths.length} anchos · ${links.size} enlaces internos · incidencias: ${fail}`);
   process.exit(fail ? 1 : 0);
 })();
