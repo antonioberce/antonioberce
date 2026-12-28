@@ -269,7 +269,7 @@ ${t.demoGuide ? `
   <div class="wrap split">
     <div class="a reveal">
       <h2 id="recorrido-demo">${esc(t.demoGuide.title)}</h2>
-      <div class="actions">${demoBtn(c, key)}</div>
+      <div class="actions" style="margin-top:1.5rem">${demoBtn(c, key)}</div>
     </div>
     <div class="b reveal">
       <dl class="deflist">${t.demoGuide.steps.map(([action, detail]) => `<div><dt>${esc(action)}</dt><dd>${esc(detail)}</dd></div>`).join('')}</dl>

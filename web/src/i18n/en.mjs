@@ -251,14 +251,14 @@ export default {
       ],
       caption: 'Screenshots of the public demo on desktop and mobile. All data is fictitious.',
       shots: {
-        desktop: 'Today view of the Berceon Desk demo on desktop, with sample priorities and goals.',
-        mobile: 'Today view of the demo on mobile, with priorities and the bottom navigation bar.',
+        desktop: 'Today view of the Berceon Desk demo on desktop, with the next appointment, priorities and the day’s agenda.',
+        mobile: 'Today view of the demo on mobile, with the next appointment, priorities and the bottom navigation bar.',
       },
       demoGuide: {
         title: 'Try a sample day',
         steps: [
-          ['Open Today (Hoy)', 'Review the tasks and priorities for the sample day.'],
-          ['Go to the calendar (Agenda)', 'Switch days to see appointments alongside tasks.'],
+          ['Open Today (Hoy)', 'See the next appointment and priorities for the sample day. “Organízame el día” suggests a schedule and changes nothing until you approve it.'],
+          ['Go to the calendar (Agenda)', 'On mobile it is under “Más” (More). Switch days to see appointments alongside tasks.'],
           ['Add something', 'Use “Apuntar” or the + button to create a note or task. Reload to restore the sample data.'],
         ],
       },

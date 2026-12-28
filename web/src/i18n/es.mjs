@@ -251,14 +251,14 @@ export default {
       ],
       caption: 'Capturas de la demo pública en escritorio y móvil. Todos los datos son ficticios.',
       shots: {
-        desktop: 'Vista Hoy de la demo de Berceon Desk en escritorio, con prioridades y objetivos de ejemplo.',
-        mobile: 'Vista Hoy de la demo en móvil, con las prioridades y la barra de navegación inferior.',
+        desktop: 'Vista Hoy de la demo de Berceon Desk en escritorio, con la próxima cita, las prioridades y la agenda del día.',
+        mobile: 'Vista Hoy de la demo en móvil, con la próxima cita, las prioridades y la barra de navegación inferior.',
       },
       demoGuide: {
         title: 'Prueba un día de ejemplo',
         steps: [
-          ['Abre Hoy', 'Consulta las tareas y prioridades de la jornada ficticia.'],
-          ['Pasa a Agenda', 'Cambia de día para ver sus citas junto a las tareas.'],
+          ['Abre Hoy', 'Mira la próxima cita y las prioridades de la jornada ficticia. «Organízame el día» propone un horario y no cambia nada hasta que lo apruebas.'],
+          ['Pasa a Agenda', 'En el móvil está dentro de «Más». Cambia de día para ver sus citas junto a las tareas.'],
           ['Apunta algo', 'Crea una nota o una tarea con «Apuntar» o el botón +. Al recargar vuelven los datos de ejemplo.'],
         ],
       },
