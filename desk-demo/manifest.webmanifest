@@ -6,15 +6,16 @@
   "start_url": "/#/hoy",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0E343A",
-  "theme_color": "#0E343A",
+  "background_color": "#0A1028",
+  "theme_color": "#0A1028",
   "icons": [
-    { "src": "/icons/icon-192.png?v=3", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icons/icon-512.png?v=3", "sizes": "512x512", "type": "image/png" },
-    { "src": "/icons/icon-maskable-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/icon-192.png?v=6", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png?v=6", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png?v=6", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
     { "name": "Apuntar", "url": "/#/apuntar" },
-    { "name": "La oficina", "url": "/#/oficina" }
+    { "name": "Hoy", "url": "/#/hoy" },
+    { "name": "Fitness", "url": "/#/fitness" }
   ]
 }

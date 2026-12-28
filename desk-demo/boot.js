@@ -2,8 +2,12 @@
 (function () {
   try {
     // Sin preferencia guardada, Desk arranca en claro (como la maqueta de berceon.es).
-    var t = (JSON.parse(localStorage.getItem('oficina-prefs') || '{}') || {}).theme || 'claro';
+    var p = JSON.parse(localStorage.getItem('oficina-prefs') || '{}') || {};
     var root = document.documentElement;
+    // Con el fondo de paisaje (el de serie), los colores son siempre los de noche.
+    var look = p.look === 'liso' ? 'liso' : 'paisaje';
+    root.setAttribute('data-look', look);
+    var t = look === 'paisaje' ? 'oscuro' : p.theme || 'claro';
     if (t === 'claro') root.setAttribute('data-theme', 'light');
     else if (t === 'oscuro') root.setAttribute('data-theme', 'dark');
     var light = t === 'claro' || (t !== 'oscuro' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
@@ -64,11 +68,11 @@
     if (document.getElementById('boot-fail')) return;
     var box = document.createElement('div');
     box.id = 'boot-fail';
-    box.setAttribute('style', 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:#0E343A;color:#F7F5F0;font:16px -apple-system,system-ui,sans-serif;text-align:center');
+    box.setAttribute('style', 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;background:#0A1028;color:#F3F6FF;font:16px -apple-system,system-ui,sans-serif;text-align:center');
     box.innerHTML = '<div style="font-size:40px">🛠️</div><b style="font-size:19px">Berceon Desk no ha podido abrirse</b>' +
       '<span style="opacity:.75;max-width:320px">Tus datos están a salvo. Pulsa «Reparar» para descargar la última versión.</span>' +
       '<span style="opacity:.6;max-width:320px;font-size:14px">Si no carga aunque tengas internet, puede que tu operador esté bloqueando la conexión (pasa en horario de fútbol): prueba con otra wifi o con la app 1.1.1.1.</span>' +
-      '<button type="button" style="font:inherit;font-weight:600;padding:12px 26px;border:0;border-radius:12px;background:#157F83;color:#fff">Reparar y abrir</button>' +
+      '<button type="button" style="font:inherit;font-weight:600;padding:12px 26px;border:0;border-radius:12px;background:#2F69F5;color:#fff">Reparar y abrir</button>' +
       '<small style="opacity:.45;max-width:320px;word-break:break-word"></small>';
     box.querySelector('small').textContent = why || '';
     box.querySelector('button').addEventListener('click', repair);
